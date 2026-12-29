@@ -15,7 +15,7 @@ class RetrievedQuestionRef(BaseModel):
 class AskRequest(BaseModel):
     query: str = Field(
         ...,
-        min_length=3,
+        min_length=1,
         max_length=1500,
         description="The student's GATE CS technical question or concept inquiry"
     )

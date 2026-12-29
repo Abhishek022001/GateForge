@@ -710,13 +710,13 @@ export async function requestHandler(req, res) {
           const body = await parseJsonBody(req, res);
           if (typeof body?.query !== 'string') {
             res.writeHead(400, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ success: false, error: 'Query must be a string between 3 and 1500 characters.', code: 'INVALID_QUERY' }));
+            res.end(JSON.stringify({ success: false, error: 'Query must be a non-empty string (max 1500 characters).', code: 'INVALID_QUERY' }));
             return;
           }
           const query = body.query.trim();
-          if (query.length < 3 || query.length > 1500) {
+          if (query.length < 1 || query.length > 1500) {
             res.writeHead(400, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ success: false, error: 'Query must be between 3 and 1500 characters.', code: 'INVALID_QUERY' }));
+            res.end(JSON.stringify({ success: false, error: 'Query cannot be empty and must be at most 1500 characters.', code: 'INVALID_QUERY' }));
             return;
           }
 

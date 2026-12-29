@@ -152,14 +152,22 @@ describe('Built-In BM25F RAG Tutor & Vercel Serverless Adapter', () => {
       assert.equal(data.total_in_collection, data.total_found);
     });
 
-    it('POST /api/tutor/ask should reject empty/short queries and invalid top_k with HTTP 400', async () => {
-      const shortRes = await fetch(`${baseUrl}/api/tutor/ask`, {
+    it('POST /api/tutor/ask should reject empty/oversized queries and invalid top_k with HTTP 400', async () => {
+      const emptyRes = await fetch(`${baseUrl}/api/tutor/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query: 'a' }),
+        body: JSON.stringify({ query: '   ' }),
       });
-      assert.equal(shortRes.status, 400);
-      assert.equal((await shortRes.json()).code, 'INVALID_QUERY');
+      assert.equal(emptyRes.status, 400);
+      assert.equal((await emptyRes.json()).code, 'INVALID_QUERY');
+
+      const longRes = await fetch(`${baseUrl}/api/tutor/ask`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: 'x'.repeat(1501) }),
+      });
+      assert.equal(longRes.status, 400);
+      assert.equal((await longRes.json()).code, 'INVALID_QUERY');
 
       const badTopKRes = await fetch(`${baseUrl}/api/tutor/ask`, {
         method: 'POST',
@@ -168,6 +176,19 @@ describe('Built-In BM25F RAG Tutor & Vercel Serverless Adapter', () => {
       });
       assert.equal(badTopKRes.status, 400);
       assert.equal((await badTopKRes.json()).code, 'INVALID_TOP_K');
+    });
+
+    it('POST /api/tutor/ask should accept short CS acronyms like OS and C', async () => {
+      for (const q of ['OS', 'C', 'DP']) {
+        const res = await fetch(`${baseUrl}/api/tutor/ask`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: q }),
+        });
+        assert.equal(res.status, 200, `Expected 200 for short query "${q}"`);
+        const data = await res.json();
+        assert.equal(data.query, q);
+      }
     });
 
     it('tutorService.retrieve should match relevant GATE CS concepts and compute bounded similarity', async () => {

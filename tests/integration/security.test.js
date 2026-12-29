@@ -246,7 +246,7 @@ describe('Security & Request Hardening', () => {
             'x-forwarded-for': fixedIp,
             'x-test-client-ip': `10.0.0.${i}`,
           },
-          body: JSON.stringify({ query: 'a' }), // 400 validation, hits rate limiter first
+          body: JSON.stringify({ query: '   ' }), // 400 validation, hits rate limiter first
         });
         lastStatus = res.status;
         if (i < 20) {

@@ -958,11 +958,11 @@ export class TutorService {
 
   async ask(db, { query, subject = null, top_k = 3 } = {}) {
     if (typeof query !== 'string') {
-      throw new AIError('Query must be a string between 3 and 1500 characters.', 'INVALID_QUERY', 400);
+      throw new AIError('Query must be a non-empty string (max 1500 characters).', 'INVALID_QUERY', 400);
     }
     const trimmedQuery = query.trim();
-    if (trimmedQuery.length < 3 || trimmedQuery.length > 1500) {
-      throw new AIError('Query must be between 3 and 1500 characters.', 'INVALID_QUERY', 400);
+    if (trimmedQuery.length < 1 || trimmedQuery.length > 1500) {
+      throw new AIError('Query cannot be empty and must be at most 1500 characters.', 'INVALID_QUERY', 400);
     }
 
     let resolvedTopK = 3;
