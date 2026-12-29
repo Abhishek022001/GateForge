@@ -6,44 +6,61 @@ import mongoose from 'mongoose';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const SNAPSHOT_DIR = path.resolve(__dirname, '../../data');
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const IS_TEST = process.env.NODE_ENV === 'test';
+const IS_PROD = process.env.NODE_ENV === 'production' || IS_VERCEL;
+const SNAPSHOT_DIR = IS_VERCEL
+  ? '/tmp/gateforge-data'
+  : path.resolve(__dirname, '../../data');
 const SNAPSHOT_FILE = path.join(SNAPSHOT_DIR, 'analytics_snapshot.json');
 
 const SESSION_WINDOW_MS = 30 * 60 * 1000; // 30-minute standard session deduplication
 const LIVE_WINDOW_MS = 75 * 1000; // 75-second sliding window for active live users (3 missed 25s heartbeats)
+const MAX_LIVE_SESSIONS = 5000;
 const SERVER_SALT = process.env.ANALYTICS_SALT || 'gateforge_prod_analytics_v1';
+
+if (IS_PROD && !process.env.ANALYTICS_SALT) {
+  console.warn('[Analytics] ANALYTICS_SALT is not configured in production; using fallback salt.');
+}
 
 // Mongoose Models Cache
 let MetricModel = null;
 let VisitorModel = null;
+let LiveSessionModel = null;
 
 function getMongoModels() {
-  if (MetricModel && VisitorModel) return { MetricModel, VisitorModel };
-  try {
-    if (mongoose.connection && mongoose.connection.readyState === 1) {
-      if (!MetricModel) {
-        const metricSchema = new mongoose.Schema({
-          _id: { type: String, default: 'global_metrics' },
-          totalVisits: { type: Number, default: 0 },
-          uniqueVisitors: { type: Number, default: 0 },
-          updatedAt: { type: Date, default: Date.now },
-        });
-        MetricModel = mongoose.models.GlobalMetric || mongoose.model('GlobalMetric', metricSchema);
-      }
-      if (!VisitorModel) {
-        const visitorSchema = new mongoose.Schema({
-          hash: { type: String, required: true, unique: true, index: true },
-          firstSeen: { type: Date, default: Date.now },
-          lastSeen: { type: Date, default: Date.now, index: true },
-        });
-        VisitorModel = mongoose.models.VisitorHash || mongoose.model('VisitorHash', visitorSchema);
-      }
-      return { MetricModel, VisitorModel };
-    }
-  } catch (err) {
-    // Model initialization deferred until connection ready
+  if (mongoose.connection?.readyState !== 1) {
+    return { MetricModel: null, VisitorModel: null, LiveSessionModel: null };
   }
-  return { MetricModel: null, VisitorModel: null };
+  try {
+    if (!MetricModel) {
+      const metricSchema = new mongoose.Schema({
+        _id: { type: String, default: 'global_metrics' },
+        totalVisits: { type: Number, default: 0 },
+        uniqueVisitors: { type: Number, default: 0 },
+        updatedAt: { type: Date, default: Date.now },
+      });
+      MetricModel = mongoose.models.GlobalMetric || mongoose.model('GlobalMetric', metricSchema);
+    }
+    if (!VisitorModel) {
+      const visitorSchema = new mongoose.Schema({
+        hash: { type: String, required: true, unique: true, index: true },
+        firstSeen: { type: Date, default: Date.now },
+        lastSeen: { type: Date, default: Date.now, index: true },
+      });
+      VisitorModel = mongoose.models.VisitorHash || mongoose.model('VisitorHash', visitorSchema);
+    }
+    if (!LiveSessionModel) {
+      const liveSchema = new mongoose.Schema({
+        key: { type: String, required: true, unique: true, index: true },
+        expiresAt: { type: Date, required: true, index: { expires: 0 } },
+      });
+      LiveSessionModel = mongoose.models.LiveSession || mongoose.model('LiveSession', liveSchema);
+    }
+    return { MetricModel, VisitorModel, LiveSessionModel };
+  } catch (_) {
+    return { MetricModel: null, VisitorModel: null, LiveSessionModel: null };
+  }
 }
 
 class AnalyticsService {
@@ -53,10 +70,24 @@ class AnalyticsService {
     this.inMemoryVisitorCache = new Map(); // Map<hash, lastSeenTimestamp>
     this.liveSessions = new Map(); // Map<sessionKey, lastSeenTimestamp>
     this.saveTimeout = null;
+    this._syncPromise = null;
+    this._syncedFromDb = false;
 
-    this.loadSnapshot();
+    if (!IS_TEST && !IS_VERCEL && !process.env.MONGODB_URI) {
+      this.loadSnapshot();
+    }
     this.setupMongoSync();
-    this.setupLivePruning();
+    if (!IS_VERCEL) {
+      this.setupLivePruning();
+    }
+  }
+
+  async ensureSynced() {
+    if (this._syncedFromDb) return;
+    if (this._syncPromise) return this._syncPromise;
+    if (mongoose.connection?.readyState === 1) {
+      return this.syncFromDb();
+    }
   }
 
   setupLivePruning() {
@@ -89,6 +120,7 @@ class AnalyticsService {
   }
 
   saveSnapshot() {
+    if (IS_TEST || IS_VERCEL || process.env.MONGODB_URI) return;
     try {
       if (!fs.existsSync(SNAPSHOT_DIR)) {
         fs.mkdirSync(SNAPSHOT_DIR, { recursive: true });
@@ -107,11 +139,15 @@ class AnalyticsService {
   }
 
   scheduleSnapshot() {
+    if (IS_TEST || IS_VERCEL || process.env.MONGODB_URI) return;
     if (this.saveTimeout) return;
     this.saveTimeout = setTimeout(() => {
       this.saveTimeout = null;
       this.saveSnapshot();
     }, 5000);
+    if (this.saveTimeout && typeof this.saveTimeout.unref === 'function') {
+      this.saveTimeout.unref();
+    }
   }
 
   setupMongoSync() {
@@ -119,42 +155,62 @@ class AnalyticsService {
       if (mongoose.connection) {
         if (mongoose.connection.readyState === 1) {
           this.syncFromDb();
-        } else {
-          mongoose.connection.on('connected', () => this.syncFromDb());
         }
+        mongoose.connection.on('connected', () => {
+          this._syncedFromDb = false;
+          this.syncFromDb();
+        });
       }
     } catch (_) {}
   }
 
-  async syncFromDb() {
-    const { MetricModel, VisitorModel } = getMongoModels();
-    if (!MetricModel || !VisitorModel) return;
+  syncFromDb() {
+    if (this._syncPromise) return this._syncPromise;
 
-    try {
-      const doc = await MetricModel.findById('global_metrics').lean();
-      if (doc) {
-        this.totalVisits = Math.max(this.totalVisits, doc.totalVisits || 0);
-        this.uniqueVisitorsCount = Math.max(this.uniqueVisitorsCount, doc.uniqueVisitors || 0);
-      } else {
-        const count = await VisitorModel.countDocuments();
-        this.uniqueVisitorsCount = Math.max(this.uniqueVisitorsCount, count);
-        await MetricModel.create({
-          _id: 'global_metrics',
-          totalVisits: this.totalVisits,
-          uniqueVisitors: this.uniqueVisitorsCount,
-        });
+    this._syncPromise = (async () => {
+      const { MetricModel, VisitorModel } = getMongoModels();
+      if (!MetricModel || !VisitorModel) return;
+
+      try {
+        const doc = await MetricModel.findById('global_metrics').lean();
+        if (doc) {
+          this.totalVisits = doc.totalVisits || 0;
+          this.uniqueVisitorsCount = doc.uniqueVisitors || 0;
+        } else {
+          const count = await VisitorModel.countDocuments();
+          const upserted = await MetricModel.findOneAndUpdate(
+            { _id: 'global_metrics' },
+            {
+              $setOnInsert: {
+                _id: 'global_metrics',
+                totalVisits: this.totalVisits,
+                uniqueVisitors: Math.max(this.uniqueVisitorsCount, count),
+                updatedAt: new Date(),
+              },
+            },
+            { upsert: true, new: true }
+          ).lean();
+          if (upserted) {
+            this.totalVisits = upserted.totalVisits || 0;
+            this.uniqueVisitorsCount = upserted.uniqueVisitors || 0;
+          }
+        }
+        console.log(`[Analytics] Synchronized with MongoDB: ${this.uniqueVisitorsCount} unique visitors, ${this.totalVisits} total visits.`);
+        this._syncedFromDb = true;
+      } catch (err) {
+        console.warn('[Analytics] DB sync error:', err.message);
+      } finally {
+        this._syncPromise = null;
       }
-      console.log(`[Analytics] Synchronized with MongoDB: ${this.uniqueVisitorsCount} unique visitors, ${this.totalVisits} total visits.`);
-    } catch (err) {
-      console.warn('[Analytics] DB sync error:', err.message);
-    }
+    })();
+
+    return this._syncPromise;
   }
 
   extractClientInfo(req) {
     if (!req) return { clientIp: '127.0.0.1', userAgent: 'unknown', isBot: false };
 
-    // Real client IP behind Vercel / Cloudflare / Render reverse proxies
-    const xForwardedFor = req.headers['x-forwarded-for'];
+    const xForwardedFor = req.headers?.['x-forwarded-for'];
     let clientIp = '';
     if (xForwardedFor) {
       const parts = String(xForwardedFor).split(',');
@@ -163,13 +219,12 @@ class AnalyticsService {
       }
     }
     if (!clientIp) {
-      clientIp = req.headers['x-real-ip'] || req.socket?.remoteAddress || '127.0.0.1';
+      clientIp = req.headers?.['x-real-ip'] || req.socket?.remoteAddress || '127.0.0.1';
     }
 
-    const userAgent = req.headers['user-agent'] || 'unknown';
-    const lowerAgent = userAgent.toLowerCase();
+    const userAgent = req.headers?.['user-agent'] || 'unknown';
+    const lowerAgent = String(userAgent).toLowerCase();
 
-    // Filter automated internal uptime checks, health-check probes, and crawlers
     const isBot = (
       lowerAgent.includes('bot') ||
       lowerAgent.includes('crawler') ||
@@ -190,19 +245,60 @@ class AnalyticsService {
       .digest('hex');
   }
 
-  registerLive(req, sessionId = null) {
+  deriveSessionKey(req, sessionId = null) {
     const { clientIp, userAgent, isBot } = this.extractClientInfo(req);
-    if (isBot) return;
+    if (isBot) return null;
 
-    let key = '';
     if (sessionId && typeof sessionId === 'string' && sessionId.trim().length > 0) {
       const cleanId = sessionId.trim().slice(0, 64);
-      key = cleanId.startsWith('sess_') ? cleanId : `sess_${cleanId}`;
-    } else {
-      key = `ip_${this.generateHash(clientIp, userAgent)}`;
+      // Hash client-supplied session IDs to keep key format bounded and uniform
+      const keyHash = crypto.createHash('sha256').update(`${cleanId}::${SERVER_SALT}`).digest('hex').slice(0, 32);
+      return `sess_${keyHash}`;
     }
+    return `ip_${this.generateHash(clientIp, userAgent)}`;
+  }
 
+  capLiveSessions() {
+    const now = Date.now();
+    for (const [key, timestamp] of this.liveSessions.entries()) {
+      if (now - timestamp > LIVE_WINDOW_MS) {
+        this.liveSessions.delete(key);
+      }
+    }
+    if (this.liveSessions.size >= MAX_LIVE_SESSIONS) {
+      const excess = this.liveSessions.size - MAX_LIVE_SESSIONS + 1;
+      let removed = 0;
+      for (const k of this.liveSessions.keys()) {
+        this.liveSessions.delete(k);
+        removed++;
+        if (removed >= excess) break;
+      }
+    }
+  }
+
+  registerLive(req, sessionId = null) {
+    const key = this.deriveSessionKey(req, sessionId);
+    if (!key) return null;
+
+    this.capLiveSessions();
+    this.liveSessions.delete(key); // refresh LRU position
     this.liveSessions.set(key, Date.now());
+    return key;
+  }
+
+  async registerLiveAsync(req, sessionId = null) {
+    const key = this.registerLive(req, sessionId);
+    if (!key) return;
+    const { LiveSessionModel } = getMongoModels();
+    if (LiveSessionModel) {
+      try {
+        await LiveSessionModel.updateOne(
+          { key },
+          { $set: { key, expiresAt: new Date(Date.now() + LIVE_WINDOW_MS) } },
+          { upsert: true }
+        );
+      } catch (_) {}
+    }
   }
 
   recordHeartbeat(req, sessionId = null) {
@@ -210,15 +306,42 @@ class AnalyticsService {
     return this.getStats();
   }
 
+  async recordHeartbeatAsync(req, sessionId = null) {
+    await this.registerLiveAsync(req, sessionId);
+    return this.getStatsAsync();
+  }
+
   recordLeave(req, sessionId = null) {
     if (sessionId && typeof sessionId === 'string' && sessionId.trim().length > 0) {
-      const cleanId = sessionId.trim().slice(0, 64);
-      const key = cleanId.startsWith('sess_') ? cleanId : `sess_${cleanId}`;
-      this.liveSessions.delete(key);
+      const key = this.deriveSessionKey(req, sessionId);
+      if (key) this.liveSessions.delete(key);
     }
     const { clientIp, userAgent } = this.extractClientInfo(req);
     this.liveSessions.delete(`ip_${this.generateHash(clientIp, userAgent)}`);
     return this.getLiveCount();
+  }
+
+  async recordLeaveAsync(req, sessionId = null) {
+    const keysToDelete = [];
+    if (sessionId && typeof sessionId === 'string' && sessionId.trim().length > 0) {
+      const key = this.deriveSessionKey(req, sessionId);
+      if (key) {
+        this.liveSessions.delete(key);
+        keysToDelete.push(key);
+      }
+    }
+    const { clientIp, userAgent } = this.extractClientInfo(req);
+    const ipKey = `ip_${this.generateHash(clientIp, userAgent)}`;
+    this.liveSessions.delete(ipKey);
+    keysToDelete.push(ipKey);
+
+    const { LiveSessionModel } = getMongoModels();
+    if (LiveSessionModel && keysToDelete.length > 0) {
+      try {
+        await LiveSessionModel.deleteMany({ key: { $in: keysToDelete } });
+      } catch (_) {}
+    }
+    return this.getLiveCountAsync();
   }
 
   getLiveCount() {
@@ -231,32 +354,94 @@ class AnalyticsService {
     return this.liveSessions.size;
   }
 
-  async recordVisit(req, sessionId = null) {
-    this.registerLive(req, sessionId);
+  async getLiveCountAsync() {
+    const { LiveSessionModel } = getMongoModels();
+    if (LiveSessionModel) {
+      try {
+        return await LiveSessionModel.countDocuments({ expiresAt: { $gt: new Date() } });
+      } catch (_) {}
+    }
+    return this.getLiveCount();
+  }
 
+  async recordVisit(req, sessionId = null) {
     const { clientIp, userAgent, isBot } = this.extractClientInfo(req);
     if (isBot) {
-      return this.getStats();
+      return this.getStatsAsync();
     }
+
+    await this.registerLiveAsync(req, sessionId);
 
     const hash = this.generateHash(clientIp, userAgent);
     const now = Date.now();
-    const lastSeen = this.inMemoryVisitorCache.get(hash);
+    const nowDate = new Date(now);
+    const sessionCutoff = new Date(now - SESSION_WINDOW_MS);
 
-    let isNewVisitor = false;
-    let isNewSession = false;
+    const { MetricModel, VisitorModel } = getMongoModels();
+    if (MetricModel && VisitorModel) {
+      try {
+        // Atomic upsert eliminates TOCTOU duplicate-key races and cold-start double-counting.
+        const result = await VisitorModel.findOneAndUpdate(
+          { hash },
+          {
+            $setOnInsert: {
+              hash,
+              firstSeen: nowDate,
+              lastSeen: nowDate,
+            },
+          },
+          { upsert: true, new: false, includeResultMetadata: true }
+        );
 
-    if (!lastSeen) {
-      isNewVisitor = true;
-      isNewSession = true;
-    } else if (now - lastSeen > SESSION_WINDOW_MS) {
-      isNewSession = true;
+        const isNewVisitor = !result?.lastErrorObject?.updatedExisting;
+        let updatedMetric = null;
+
+        if (isNewVisitor) {
+          updatedMetric = await MetricModel.findByIdAndUpdate(
+            'global_metrics',
+            {
+              $inc: { uniqueVisitors: 1, totalVisits: 1 },
+              $set: { updatedAt: nowDate },
+            },
+            { upsert: true, new: true }
+          ).lean();
+        } else {
+          // Only increment totalVisits if the previous lastSeen is strictly older than SESSION_WINDOW_MS.
+          const updateRes = await VisitorModel.updateOne(
+            { hash, lastSeen: { $lt: sessionCutoff } },
+            { $set: { lastSeen: nowDate } }
+          );
+          if (updateRes?.modifiedCount === 1) {
+            updatedMetric = await MetricModel.findByIdAndUpdate(
+              'global_metrics',
+              {
+                $inc: { totalVisits: 1 },
+                $set: { updatedAt: nowDate },
+              },
+              { upsert: true, new: true }
+            ).lean();
+          } else {
+            updatedMetric = await MetricModel.findById('global_metrics').lean();
+          }
+        }
+
+        if (updatedMetric) {
+          this.uniqueVisitorsCount = updatedMetric.uniqueVisitors || 0;
+          this.totalVisits = updatedMetric.totalVisits || 0;
+        }
+        this.inMemoryVisitorCache.set(hash, now);
+        return this.getStatsAsync();
+      } catch (err) {
+        console.warn('[Analytics] Mongo visit recording warning:', err?.message || err);
+      }
     }
 
-    // Update in-memory session timestamp
-    this.inMemoryVisitorCache.set(hash, now);
+    // In-Memory Fallback (offline / test mode only)
+    const lastSeen = this.inMemoryVisitorCache.get(hash);
+    const isNewVisitor = !lastSeen;
+    const isNewSession = !lastSeen || (now - lastSeen > SESSION_WINDOW_MS);
 
-    // Evict old entries if memory map exceeds 50,000 entries
+    this.inMemoryVisitorCache.set(hash, now);
     if (this.inMemoryVisitorCache.size > 50000) {
       const oldestEntries = Array.from(this.inMemoryVisitorCache.entries()).slice(0, 5000);
       for (const [k] of oldestEntries) {
@@ -264,56 +449,10 @@ class AnalyticsService {
       }
     }
 
-    if (isNewVisitor) {
-      this.uniqueVisitorsCount++;
-    }
-    if (isNewSession) {
-      this.totalVisits++;
-    }
+    if (isNewVisitor) this.uniqueVisitorsCount++;
+    if (isNewSession) this.totalVisits++;
 
-    // Persist to MongoDB if connected
-    const { MetricModel, VisitorModel } = getMongoModels();
-    if (MetricModel && VisitorModel) {
-      try {
-        if (isNewVisitor) {
-          const existingInDb = await VisitorModel.findOne({ hash }).lean();
-          if (!existingInDb) {
-            await VisitorModel.create({ hash, firstSeen: new Date(now), lastSeen: new Date(now) });
-            await MetricModel.findByIdAndUpdate(
-              'global_metrics',
-              {
-                $inc: { uniqueVisitors: 1, totalVisits: isNewSession ? 1 : 0 },
-                $set: { updatedAt: new Date() },
-              },
-              { upsert: true, new: true }
-            );
-          } else {
-            // Already seen in DB previously; adjust in-memory unique visitor count
-            this.uniqueVisitorsCount = Math.max(1, this.uniqueVisitorsCount - 1);
-            if (now - new Date(existingInDb.lastSeen).getTime() > SESSION_WINDOW_MS) {
-              await VisitorModel.updateOne({ hash }, { $set: { lastSeen: new Date(now) } });
-              await MetricModel.findByIdAndUpdate(
-                'global_metrics',
-                { $inc: { totalVisits: 1 }, $set: { updatedAt: new Date() } },
-                { upsert: true, new: true }
-              );
-            }
-          }
-        } else if (isNewSession) {
-          await VisitorModel.updateOne({ hash }, { $set: { lastSeen: new Date(now) } });
-          await MetricModel.findByIdAndUpdate(
-            'global_metrics',
-            { $inc: { totalVisits: 1 }, $set: { updatedAt: new Date() } },
-            { upsert: true, new: true }
-          );
-        }
-      } catch (err) {
-        // Non-blocking fallback
-      }
-    } else {
-      this.scheduleSnapshot();
-    }
-
+    this.scheduleSnapshot();
     return this.getStats();
   }
 
@@ -323,7 +462,17 @@ class AnalyticsService {
       uniqueVisitors: this.uniqueVisitorsCount,
       peopleVisitedSoFar: this.uniqueVisitorsCount,
       totalVisits: this.totalVisits,
-      liveUsers: Math.max(1, live),
+      liveUsers: Math.max(0, live),
+    };
+  }
+
+  async getStatsAsync() {
+    const live = await this.getLiveCountAsync();
+    return {
+      uniqueVisitors: this.uniqueVisitorsCount,
+      peopleVisitedSoFar: this.uniqueVisitorsCount,
+      totalVisits: this.totalVisits,
+      liveUsers: Math.max(0, live),
     };
   }
 }

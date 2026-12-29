@@ -16,6 +16,14 @@ elif root_env.exists():
 else:
     load_dotenv()
 
+_groq_key = os.getenv("GROQ_API_KEY", "").strip()
+_grok_key = os.getenv("GROK_API_KEY", "").strip()
+_default_endpoint = (
+    "https://api.x.ai/v1/chat/completions"
+    if (_grok_key and not _groq_key)
+    else "https://api.groq.com/openai/v1/chat/completions"
+)
+
 class TutorConfig(BaseModel):
     # MongoDB Configuration
     mongodb_uri: str = os.getenv("MONGODB_URI", "mongodb://127.0.0.1:27017/gateforge")
@@ -23,15 +31,12 @@ class TutorConfig(BaseModel):
     mongodb_collection: str = os.getenv("MONGODB_COLLECTION", "questions")
 
     # LLM Provider Configuration (Supports both GROQ and GROK keys)
-    groq_api_key: str = os.getenv("GROQ_API_KEY", "")
-    grok_api_key: str = os.getenv("GROK_API_KEY", "")
-    ai_provider: str = os.getenv("AI_PROVIDER", "groq")
+    groq_api_key: str = _groq_key
+    grok_api_key: str = _grok_key
+    ai_provider: str = os.getenv("AI_PROVIDER", "xai" if (_grok_key and not _groq_key) else "groq")
     ai_model: str = os.getenv("AI_MODEL", "openai/gpt-oss-120b")
-    ai_endpoint: str = os.getenv(
-        "AI_ENDPOINT",
-        "https://api.groq.com/openai/v1/chat/completions"
-    )
-    ai_timeout_seconds: float = float(os.getenv("AI_REQUEST_TIMEOUT_MS", "30000")) / 1000.0
+    ai_endpoint: str = os.getenv("AI_ENDPOINT", "").strip() or _default_endpoint
+    ai_timeout_seconds: float = float(os.getenv("AI_REQUEST_TIMEOUT_MS", "20000")) / 1000.0
 
     # ChromaDB & Embeddings Configuration
     chroma_persist_dir: str = os.getenv(

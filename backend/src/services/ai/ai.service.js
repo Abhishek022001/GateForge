@@ -28,7 +28,8 @@ export class AIService {
   async testConnection(testPrompt = 'Respond with the word OK.') {
     const result = await this.provider.generateText(testPrompt, {
       temperature: 0.2,
-      maxOutputTokens: 200,
+      maxOutputTokens: 512,
+      reasoningEffort: 'low',
     });
 
     return {

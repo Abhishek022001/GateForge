@@ -1,5 +1,6 @@
 process.env.NODE_ENV = 'test';
 process.env.PORT = '0';
+process.env.DISABLE_AUTO_LISTEN = '1';
 
 let server = null;
 let db = null;

@@ -138,6 +138,27 @@
     .safe-area-bottom {
       padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0.5rem));
     }
+    /* Lightweight animation utilities (replaces missing tailwindcss-animate plugin) */
+    @keyframes gfFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes gfPopIn {
+      from { opacity: 0; transform: scale(0.96) translateY(-4px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-in.fade-in {
+      animation: gfFadeIn 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .animate-in.zoom-in-95 {
+      animation: gfPopIn 0.14s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .gf-pop-in {
+      animation: gfPopIn 0.14s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .gf-fade-in {
+      animation: gfFadeIn 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen selection:bg-brand-500/30 selection:text-brand-200 flex flex-col">
@@ -178,11 +199,20 @@
 
     function resolveApiBase() {
       if (typeof window !== 'undefined') {
-        try {
-          const params = new URLSearchParams(window.location.search);
-          const override = params.get('api') || params.get('backend');
-          if (override) return override.replace(/\/+$/, '');
-        } catch (_) {}
+        const hostname = window.location.hostname;
+        const isLocalDev =
+          hostname === 'localhost' ||
+          hostname === '127.0.0.1' ||
+          hostname === '[::1]';
+
+        // Restrict ?api= / ?backend= override to local development to prevent token redirection
+        if (isLocalDev) {
+          try {
+            const params = new URLSearchParams(window.location.search);
+            const override = params.get('api') || params.get('backend');
+            if (override) return override.replace(/\/+$/, '');
+          } catch (_) {}
+        }
 
         if (window.__API_BASE__) return window.__API_BASE__.replace(/\/+$/, '');
         if (window.location.protocol === 'file:') return 'http://localhost:5000';
@@ -190,6 +220,64 @@
       return '';
     }
     const API_BASE = resolveApiBase();
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatReferenceAnswer(ans) {
+      if (ans === null || ans === undefined) return '';
+      if (typeof ans === 'number' || typeof ans === 'boolean') return String(ans);
+      if (typeof ans === 'string') return ans;
+      if (Array.isArray(ans)) return ans.map((item) => formatReferenceAnswer(item)).join(', ');
+      if (typeof ans === 'object') {
+        if ('min' in ans && 'max' in ans && ans.min !== undefined && ans.max !== undefined) {
+          return `${ans.min} to ${ans.max}`;
+        }
+        if ('value' in ans && ans.value !== undefined) {
+          return String(ans.value);
+        }
+        try {
+          return JSON.stringify(ans);
+        } catch (_) {
+          return String(ans);
+        }
+      }
+      return String(ans);
+    }
+
+    async function copyTextSafe(text) {
+      try {
+        if (navigator?.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (_) {}
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function isCurrencyPair(inner, full, endIdx) {
+      if (!/^\d+(?:\.\d+)?\s+[a-zA-Z]/.test(inner)) return false;
+      return /^\d/.test(full.slice(endIdx));
+    }
 
     // Safe JSON fetch wrapper with robust error detection
     async function safeFetchJson(url, options = {}) {
@@ -203,12 +291,12 @@
       if (!data) {
         if (res.status === 404 || res.status === 405) {
           throw new Error(
-            `Service endpoint unavailable (HTTP ${res.status}). Please wait a few moments while the server initializes and try again.`
+            `Service endpoint unavailable (HTTP ${res.status}). Please wait a moment and try again.`
           );
         }
         if (res.status === 502 || res.status === 503 || res.status === 504) {
           throw new Error(
-            'The AI service is temporarily busy or spinning up on Render. Please wait a moment and try again.'
+            'The AI service is temporarily warming up or unavailable. Please wait a moment and try again.'
           );
         }
         if (!res.ok) {
@@ -223,7 +311,6 @@
     const Icons = {
       Cpu: () => <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="4" y="4" width="16" height="16" rx="2" strokeWidth="2"/><rect x="9" y="9" width="6" height="6" strokeWidth="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" strokeWidth="2"/></svg>,
       Compass: () => <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="10" strokeWidth="2"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" strokeWidth="2"/></svg>,
-      Activity: () => <svg className="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" strokeWidth="2"/></svg>,
       Users: () => <svg className="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" strokeWidth="2"/><circle cx="9" cy="7" r="4" strokeWidth="2"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" strokeWidth="2"/></svg>,
       Terminal: () => <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><polyline points="4 17 10 11 4 5" strokeWidth="2"/><line x1="12" y1="19" x2="20" y2="19" strokeWidth="2"/></svg>,
       Database: () => <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><ellipse cx="12" cy="5" rx="9" ry="3" strokeWidth="2"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" strokeWidth="2"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" strokeWidth="2"/></svg>,
@@ -773,12 +860,13 @@
           text = text.replace(/\\\[([\s\S]*?)\\\]/g, '$$$$$1$$$$');
           text = text.replace(/\\\(([\s\S]*?)\\\)/g, '$$$1$$');
 
-          // Auto-wrap raw LaTeX commands if not already inside $...$
-          if (!text.includes('$') && /\\[A-Za-z]+/.test(text)) {
+          // Auto-wrap raw LaTeX commands only (avoids Windows paths / escaped sequences)
+          const latexHint = /\\(?:frac|sqrt|sum|int|prod|lim|log|ln|sin|cos|tan|Theta|Omega|alpha|beta|gamma|delta|lambda|mu|sigma|pi|infty|le|ge|ne|approx|equiv|in|notin|subset|subseteq|cup|cap|to|rightarrow|leftarrow|Rightarrow|forall|exists|cdot|times|div|oplus|binom|pmod|text|mathrm|mathbf|Pi|phi)\b|\\[A-Za-z]{2,}\s*[{_^]/;
+          if (!text.includes('$') && latexHint.test(text)) {
             text = `$${text.trim()}$`;
           }
 
-          const regex = /(\$\$[\s\S]*?\$\$|\$[^\$\n]+?\$)/g;
+          const regex = /(\$\$[\s\S]*?\$\$|\$[^\s\$\n](?:[^\$\n]*?[^\s\$\n])?\$)/g;
           const tokens = [];
           let lastIdx = 0;
           let match;
@@ -791,7 +879,12 @@
             if (tokenStr.startsWith('$$') && tokenStr.endsWith('$$')) {
               tokens.push({ type: 'display', math: tokenStr.slice(2, -2) });
             } else if (tokenStr.startsWith('$') && tokenStr.endsWith('$')) {
-              tokens.push({ type: 'inline', math: tokenStr.slice(1, -1) });
+              const inner = tokenStr.slice(1, -1);
+              if (isCurrencyPair(inner, text, match.index + tokenStr.length)) {
+                tokens.push({ type: 'text', value: tokenStr });
+              } else {
+                tokens.push({ type: 'inline', math: inner });
+              }
             }
             lastIdx = match.index + tokenStr.length;
           }
@@ -801,16 +894,12 @@
           }
 
           if (tokens.length === 0) {
-            return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br/>');
+            return escapeHtml(text).replace(/\n/g, '<br/>');
           }
 
           return tokens.map(token => {
             if (token.type === 'text') {
-              return token.value
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/\n/g, '<br/>');
+              return escapeHtml(token.value).replace(/\n/g, '<br/>');
             }
             try {
               if (typeof katex !== 'undefined' && katex.renderToString) {
@@ -823,11 +912,11 @@
             } catch (kErr) {
               console.warn('KaTeX render failed:', kErr);
             }
-            return token.type === 'display' ? `$$${token.math}$$` : `$${token.math}$`;
+            return escapeHtml(token.type === 'display' ? `$$${token.math}$$` : `$${token.math}$`);
           }).join('');
         } catch (err) {
           console.warn('MathText error:', err);
-          return content;
+          return escapeHtml(content).replace(/\n/g, '<br/>');
         }
       }, [content]);
 
@@ -888,6 +977,15 @@
       }
     }
 
+    function isDemoAccount(user) {
+      if (!user) return false;
+      return Boolean(
+        user.isDemo ||
+          (user.googleId && (user.googleId.startsWith('demo-') || user.googleId.startsWith('demo_'))) ||
+          user.email === 'student@gateforge.ai'
+      );
+    }
+
     // Navigation Bar
     function Navbar({ currentView, onNavigate, apiConnected, onSubmitQuizPrompt, visitorCount, liveUsers }) {
       const [user, setUser] = useState(() => {
@@ -899,10 +997,13 @@
         }
       });
       const [authConfig, setAuthConfig] = useState(null);
+      const [authConfigError, setAuthConfigError] = useState(null);
+      const [isLoadingConfig, setIsLoadingConfig] = useState(false);
       const [isDropdownOpen, setIsDropdownOpen] = useState(false);
       const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
       const [isLoadingAuth, setIsLoadingAuth] = useState(false);
       const [authError, setAuthError] = useState(null);
+      const [gsiStatus, setGsiStatus] = useState('idle');
 
       // Custom Username Step State
       const [authStep, setAuthStep] = useState('prompt'); // 'prompt' | 'choose-username'
@@ -912,42 +1013,73 @@
       // In-dropdown editing
       const [isEditingName, setIsEditingName] = useState(false);
       const [editedName, setEditedName] = useState('');
+      const [isSavingName, setIsSavingName] = useState(false);
+      const [editNameError, setEditNameError] = useState(null);
 
       const dropdownRef = useRef(null);
+      const dropdownTriggerRef = useRef(null);
+      const modalRef = useRef(null);
+      const lastFocusedRef = useRef(null);
       const googleBtnRef = useRef(null);
+
+      const loadAuthConfig = () => {
+        setIsLoadingConfig(true);
+        setAuthConfigError(null);
+        safeFetchJson(`${API_BASE}/api/auth/config`)
+          .then(({ ok, data }) => {
+            if (ok && data && data.success && data.data) {
+              setAuthConfig(data.data);
+            } else {
+              setAuthConfigError('Unable to reach authentication config. Retry or continue with a demo session.');
+            }
+          })
+          .catch(() => {
+            setAuthConfigError('Unable to reach authentication config. Retry or continue with a demo session.');
+          })
+          .finally(() => setIsLoadingConfig(false));
+      };
 
       useEffect(() => {
         const handleClickOutside = (e) => {
           if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
             setIsDropdownOpen(false);
             setIsEditingName(false);
+            setEditNameError(null);
+          }
+        };
+        const handleDropdownKey = (e) => {
+          if (e.key === 'Escape' && isDropdownOpen && !isAuthModalOpen) {
+            if (isEditingName) {
+              setIsEditingName(false);
+              setEditNameError(null);
+            } else {
+              setIsDropdownOpen(false);
+              dropdownTriggerRef.current?.focus();
+            }
           }
         };
         document.addEventListener('mousedown', handleClickOutside);
-        return () => document.removeEventListener('mousedown', handleClickOutside);
-      }, []);
+        document.addEventListener('keydown', handleDropdownKey);
+        return () => {
+          document.removeEventListener('mousedown', handleClickOutside);
+          document.removeEventListener('keydown', handleDropdownKey);
+        };
+      }, [isDropdownOpen, isEditingName, isAuthModalOpen]);
 
       useEffect(() => {
-        // Fetch public auth config
-        fetch(`${API_BASE}/api/auth/config`)
-          .then((r) => r.json())
-          .then((d) => {
-            if (d.success && d.data) setAuthConfig(d.data);
-          })
-          .catch(() => {});
+        loadAuthConfig();
 
-        // Validate active token
+        // Validate active token — ONLY clear auth on HTTP 401 (never on transient 5xx/cold-starts)
         const token = localStorage.getItem('gateforge_auth_token');
         if (token) {
-          fetch(`${API_BASE}/api/auth/me`, {
+          safeFetchJson(`${API_BASE}/api/auth/me`, {
             headers: { Authorization: `Bearer ${token}` },
           })
-            .then((r) => r.json())
-            .then((d) => {
-              if (d.success && d.user) {
-                setUser(d.user);
-                localStorage.setItem('gateforge_auth_user', JSON.stringify(d.user));
-              } else {
+            .then(({ ok, status, data }) => {
+              if (ok && data && data.success && data.user) {
+                setUser(data.user);
+                localStorage.setItem('gateforge_auth_user', JSON.stringify(data.user));
+              } else if (status === 401) {
                 localStorage.removeItem('gateforge_auth_token');
                 localStorage.removeItem('gateforge_auth_user');
                 setUser(null);
@@ -979,13 +1111,86 @@
         setPendingAuth(null);
         setChosenUsername('');
         setAuthError(null);
+        setGsiStatus('idle');
+        setTimeout(() => lastFocusedRef.current?.focus(), 0);
       };
 
-      // Google Identity Services button rendering
+      const openModal = () => {
+        lastFocusedRef.current = document.activeElement;
+        setAuthError(null);
+        setIsAuthModalOpen(true);
+        if (!authConfig && !isLoadingConfig) {
+          loadAuthConfig();
+        }
+      };
+
+      // Modal accessibility: Escape close, focus move & Tab focus trap
+      useEffect(() => {
+        if (!isAuthModalOpen) return;
+        const prevOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
+        const focusTimer = setTimeout(() => {
+          const container = modalRef.current;
+          if (!container) return;
+          const focusable = container.querySelectorAll(
+            'input:not([disabled]), button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          );
+          if (authStep === 'choose-username') {
+            const input = container.querySelector('input');
+            (input || focusable[0])?.focus();
+          } else {
+            focusable[0]?.focus();
+          }
+        }, 10);
+
+        const handleKeyDown = (e) => {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeModal();
+            return;
+          }
+          if (e.key === 'Tab' && modalRef.current) {
+            const focusable = Array.from(
+              modalRef.current.querySelectorAll(
+                'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])'
+              )
+            ).filter((el) => el.offsetParent !== null);
+            if (focusable.length === 0) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        };
+
+        document.addEventListener('keydown', handleKeyDown);
+        return () => {
+          clearTimeout(focusTimer);
+          document.body.style.overflow = prevOverflow;
+          document.removeEventListener('keydown', handleKeyDown);
+        };
+      }, [isAuthModalOpen, authStep]);
+
+      // Google Identity Services polling & responsive width
       useEffect(() => {
         if (!isAuthModalOpen || authStep !== 'prompt' || !authConfig || !authConfig.configured) return;
-        const timer = setTimeout(() => {
+        let cancelled = false;
+        let attempts = 0;
+        let pollTimer = null;
+        setGsiStatus('loading');
+
+        const tryRender = () => {
+          if (cancelled) return;
           if (window.google && window.google.accounts && window.google.accounts.id && googleBtnRef.current) {
+            const availableWidth = googleBtnRef.current.parentElement?.clientWidth || window.innerWidth - 96;
+            const buttonWidth = Math.min(280, Math.max(200, Math.floor(availableWidth)));
+
             googleBtnRef.current.innerHTML = '';
             window.google.accounts.id.initialize({
               client_id: authConfig.googleClientId,
@@ -1013,56 +1218,79 @@
               shape: 'pill',
               text: 'signin_with',
               logo_alignment: 'left',
-              width: 280,
+              width: buttonWidth,
             });
+            setGsiStatus('ready');
+            return;
           }
-        }, 120);
-        return () => clearTimeout(timer);
+          attempts += 1;
+          if (attempts < 20) {
+            pollTimer = setTimeout(tryRender, 200);
+          } else {
+            setGsiStatus('unavailable');
+          }
+        };
+
+        tryRender();
+        return () => {
+          cancelled = true;
+          if (pollTimer) clearTimeout(pollTimer);
+        };
       }, [isAuthModalOpen, authStep, authConfig]);
 
       const handleStartDemo = () => {
         setAuthError(null);
-        const demoGoogleName = 'GATE CS Aspirant';
+        const demoName = 'GATE CS Aspirant';
         setPendingAuth({
           type: 'demo',
           email: 'student@gateforge.ai',
-          picture: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces',
-          defaultGoogleName: demoGoogleName,
+          picture: '',
+          defaultGoogleName: demoName,
         });
-        setChosenUsername(demoGoogleName);
+        setChosenUsername(demoName);
         setAuthStep('choose-username');
       };
 
+      const trimmedChosenUsername = chosenUsername.trim();
+      const isChosenUsernameValid =
+        trimmedChosenUsername.length >= 2 && trimmedChosenUsername.length <= 50;
+
       const handleConfirmLogin = async (finalUsername) => {
         if (!pendingAuth) return;
+        const username = (finalUsername || chosenUsername || pendingAuth.defaultGoogleName).trim();
+        if (username.length < 2 || username.length > 50) {
+          setAuthError('Username must be between 2 and 50 characters.');
+          return;
+        }
+
         setIsLoadingAuth(true);
         setAuthError(null);
-        const username = (finalUsername || chosenUsername || pendingAuth.defaultGoogleName).trim();
 
         try {
           const bodyPayload = {
             customUsername: username,
             ...(pendingAuth.type === 'google'
               ? { credential: pendingAuth.credential }
-              : { isDemo: true, demoUser: { name: username, email: pendingAuth.email, picture: pendingAuth.picture } }),
+              : { isDemo: true, demoUser: { name: username, email: pendingAuth.email, picture: '' } }),
           };
 
-          const res = await fetch(`${API_BASE}/api/auth/google`, {
+          const { ok, data } = await safeFetchJson(`${API_BASE}/api/auth/google`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(bodyPayload),
           });
-          const d = await res.json();
-          if (d.success && d.user) {
-            localStorage.setItem('gateforge_auth_token', d.token);
-            localStorage.setItem('gateforge_auth_user', JSON.stringify(d.user));
-            setUser(d.user);
+          if (ok && data && data.success && data.user) {
+            const storedUser =
+              pendingAuth.type === 'demo' || data.isDemo ? { ...data.user, isDemo: true } : data.user;
+            localStorage.setItem('gateforge_auth_token', data.token);
+            localStorage.setItem('gateforge_auth_user', JSON.stringify(storedUser));
+            setUser(storedUser);
             closeModal();
           } else {
-            setAuthError(d.error || 'Sign in failed. Please try again.');
+            setAuthError(data?.error || 'Sign in failed. Please try again.');
           }
         } catch (err) {
-          setAuthError(err.message || 'Authentication failed.');
+          setAuthError(err?.message || 'Authentication failed. Please try again.');
         } finally {
           setIsLoadingAuth(false);
         }
@@ -1071,10 +1299,17 @@
       const handleSaveEditedName = async () => {
         const token = localStorage.getItem('gateforge_auth_token');
         const newName = (editedName || '').trim();
-        if (!token || !user || !newName || newName.length < 2) return;
+        if (!token || !user) return;
+        if (newName.length < 2 || newName.length > 50) {
+          setEditNameError('Username must be between 2 and 50 characters.');
+          return;
+        }
+        if (isSavingName) return;
 
+        setIsSavingName(true);
+        setEditNameError(null);
         try {
-          const res = await fetch(`${API_BASE}/api/auth/profile`, {
+          const { ok, status, data } = await safeFetchJson(`${API_BASE}/api/auth/profile`, {
             method: 'PATCH',
             headers: {
               'Content-Type': 'application/json',
@@ -1082,13 +1317,22 @@
             },
             body: JSON.stringify({ name: newName }),
           });
-          const d = await res.json();
-          if (d.success && d.user) {
-            setUser(d.user);
-            localStorage.setItem('gateforge_auth_user', JSON.stringify(d.user));
+          if (ok && data && data.success && data.user) {
+            const updatedUser = isDemoAccount(user) ? { ...data.user, isDemo: true } : data.user;
+            setUser(updatedUser);
+            localStorage.setItem('gateforge_auth_user', JSON.stringify(updatedUser));
             setIsEditingName(false);
+            setEditNameError(null);
+          } else if (status === 401) {
+            setEditNameError('Your session has expired. Please sign in again.');
+          } else {
+            setEditNameError(data?.error || 'Could not update username. Please try again.');
           }
-        } catch (_) {}
+        } catch (err) {
+          setEditNameError(err?.message || 'Failed to save username. Please try again.');
+        } finally {
+          setIsSavingName(false);
+        }
       };
 
       const handleLogout = async () => {
@@ -1105,7 +1349,11 @@
         localStorage.removeItem('gateforge_auth_user');
         setUser(null);
         setIsDropdownOpen(false);
+        setIsEditingName(false);
+        setEditNameError(null);
       };
+
+      const userIsDemo = isDemoAccount(user);
 
       return (
         <>
@@ -1131,7 +1379,7 @@
                 {/* Live Active Presence Badge */}
                 <div
                   className="flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono shadow-sm transition-all hover:bg-emerald-500/15"
-                  title="Current active live users on GateForge"
+                  title="Current active live users on GATEForge"
                 >
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -1189,7 +1437,7 @@
                         : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
                     }`}
                   >
-                    <Icons.Compass />
+                    <Icons.Layers />
                     <span>AI Patterns</span>
                   </button>
 
@@ -1229,12 +1477,25 @@
                   </button>
                 )}
 
-                {/* Google Authentication Pill / Profile Dropdown */}
+                {/* Authentication Pill / Profile Dropdown */}
                 <div className="relative" ref={dropdownRef}>
                   {user ? (
                     <div>
                       <button
-                        onClick={() => setIsDropdownOpen((v) => !v)}
+                        ref={dropdownTriggerRef}
+                        type="button"
+                        onClick={() =>
+                          setIsDropdownOpen((v) => {
+                            const next = !v;
+                            if (!next) {
+                              setIsEditingName(false);
+                              setEditNameError(null);
+                            }
+                            return next;
+                          })
+                        }
+                        aria-expanded={isDropdownOpen}
+                        aria-haspopup="menu"
                         className="flex items-center space-x-1.5 sm:space-x-2 pl-1 pr-2 sm:pr-2.5 py-1 rounded-full bg-slate-900 border border-slate-700 hover:border-slate-600 transition-all text-xs font-medium text-slate-200 shadow-sm cursor-pointer"
                         title={user.name}
                       >
@@ -1246,29 +1507,32 @@
                             referrerPolicy="no-referrer"
                           />
                         ) : (
-                          <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-[10px]">
-                            {user.name.charAt(0).toUpperCase()}
+                          <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-tr from-brand-600 to-indigo-500 text-white flex items-center justify-center font-bold text-[10px]">
+                            {(user.name || 'G').charAt(0).toUpperCase()}
                           </div>
                         )}
-                        <span className="max-w-[70px] sm:max-w-[100px] truncate hidden xs:inline font-sans font-semibold text-xs">
+                        <span className="max-w-[70px] sm:max-w-[100px] truncate hidden sm:inline font-sans font-semibold text-xs">
                           {user.name.split(' ')[0]}
                         </span>
                         <Icons.ChevronDown />
                       </button>
 
                       {isDropdownOpen && (
-                        <div className="absolute right-0 mt-2 w-72 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl z-50 p-3.5 text-xs animate-in fade-in zoom-in-95 duration-100 backdrop-blur-lg">
+                        <div
+                          role="menu"
+                          className="absolute right-0 mt-2 w-72 max-w-[calc(100vw-1.5rem)] bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl z-50 p-3.5 text-xs gf-pop-in backdrop-blur-lg"
+                        >
                           <div className="flex items-center space-x-3 pb-3 border-b border-slate-800">
                             {user.picture ? (
                               <img
                                 src={user.picture}
                                 alt={user.name}
-                                className="w-10 h-10 rounded-full object-cover border border-slate-700"
+                                className="w-10 h-10 rounded-full object-cover border border-slate-700 flex-shrink-0"
                                 referrerPolicy="no-referrer"
                               />
                             ) : (
-                              <div className="w-10 h-10 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-sm">
-                                {user.name.charAt(0).toUpperCase()}
+                              <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-600 to-indigo-500 text-white flex items-center justify-center font-bold text-sm flex-shrink-0">
+                                {(user.name || 'G').charAt(0).toUpperCase()}
                               </div>
                             )}
                             <div className="flex-1 min-w-0">
@@ -1281,58 +1545,110 @@
                           <div className="pt-2 pb-1">
                             {isEditingName ? (
                               <div className="space-y-1.5">
-                                <label className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">
-                                  Edit Username
+                                <label
+                                  htmlFor="navbar-edit-username-spa"
+                                  className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider"
+                                >
+                                  Edit Username (2–50 chars)
                                 </label>
                                 <div className="flex items-center space-x-1.5">
                                   <input
+                                    id="navbar-edit-username-spa"
                                     type="text"
                                     value={editedName}
-                                    onChange={(e) => setEditedName(e.target.value)}
+                                    onChange={(e) => {
+                                      setEditedName(e.target.value);
+                                      if (editNameError) setEditNameError(null);
+                                    }}
+                                    onKeyDown={(e) => {
+                                      if (e.key === 'Enter') {
+                                        e.preventDefault();
+                                        handleSaveEditedName();
+                                      } else if (e.key === 'Escape') {
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                        setIsEditingName(false);
+                                        setEditNameError(null);
+                                      }
+                                    }}
                                     maxLength={50}
-                                    className="flex-1 px-2.5 py-1 rounded-lg bg-slate-950 border border-brand-500/60 text-white text-xs outline-none focus:border-brand-400"
+                                    disabled={isSavingName}
+                                    className="flex-1 min-w-0 px-2.5 py-1 rounded-lg bg-slate-950 border border-brand-500/60 text-white text-xs outline-none focus:border-brand-400 disabled:opacity-60"
                                     autoFocus
                                   />
                                   <button
+                                    type="button"
                                     onClick={handleSaveEditedName}
-                                    className="p-1.5 rounded-lg bg-brand-600 text-white hover:bg-brand-500 transition cursor-pointer"
+                                    disabled={isSavingName || editedName.trim().length < 2 || editedName.trim().length > 50}
+                                    className="p-1.5 rounded-lg bg-brand-600 text-white hover:bg-brand-500 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                                     title="Save username"
+                                    aria-label="Save username"
                                   >
-                                    <Icons.Check />
+                                    {isSavingName ? (
+                                      <div className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                                    ) : (
+                                      <Icons.Check />
+                                    )}
                                   </button>
                                   <button
-                                    onClick={() => setIsEditingName(false)}
-                                    className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white transition cursor-pointer"
+                                    type="button"
+                                    onClick={() => {
+                                      setIsEditingName(false);
+                                      setEditNameError(null);
+                                    }}
+                                    disabled={isSavingName}
+                                    className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white transition cursor-pointer disabled:opacity-40"
                                     title="Cancel"
+                                    aria-label="Cancel username edit"
                                   >
                                     <Icons.X />
                                   </button>
                                 </div>
+                                {editNameError && (
+                                  <p className="text-[11px] text-rose-300 leading-snug" role="alert">
+                                    {editNameError}
+                                  </p>
+                                )}
                               </div>
                             ) : (
                               <button
+                                type="button"
                                 onClick={() => {
                                   setEditedName(user.name);
+                                  setEditNameError(null);
                                   setIsEditingName(true);
                                 }}
-                                className="w-full py-1 text-[11px] text-brand-400 hover:text-brand-300 flex items-center justify-between transition cursor-pointer"
+                                className="w-full py-1 text-[11px] text-brand-400 hover:text-brand-300 flex items-center justify-between gap-2 transition cursor-pointer"
                               >
-                                <span className="flex items-center space-x-1">
+                                <span className="flex items-center space-x-1 min-w-0 flex-1">
                                   <Icons.Pencil />
-                                  <span>Custom Username: <strong>{user.name}</strong></span>
+                                  <span className="truncate">
+                                    Handle: <strong className="text-slate-200">{user.name}</strong>
+                                  </span>
                                 </span>
-                                <span className="text-[10px] text-slate-500 underline">Change</span>
+                                <span className="text-[10px] text-slate-400 underline flex-shrink-0">Change</span>
                               </button>
                             )}
                           </div>
 
-                          <div className="my-2.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between text-[11px] text-emerald-300">
-                            <span className="flex items-center space-x-1.5 font-medium">
-                              <Icons.ShieldCheck />
-                              <span>Google Verified</span>
-                            </span>
-                            <Icons.CheckCircle2 />
-                          </div>
+                          {/* Truthful account type badge */}
+                          {userIsDemo ? (
+                            <div className="my-2.5 px-2.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/25 flex items-center justify-between text-[11px] text-amber-300">
+                              <span className="flex items-center space-x-1.5 font-medium">
+                                <Icons.Sparkles />
+                                <span>Demo Session</span>
+                              </span>
+                              <span className="text-[10px] font-mono text-amber-400/90">Guest</span>
+                            </div>
+                          ) : (
+                            <div className="my-2.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between text-[11px] text-emerald-300">
+                              <span className="flex items-center space-x-1.5 font-medium">
+                                <Icons.ShieldCheck />
+                                <span>Google Verified</span>
+                              </span>
+                              <Icons.CheckCircle2 />
+                            </div>
+                          )}
 
                           <div className="grid grid-cols-2 gap-2 my-2.5 p-2 bg-slate-950/60 rounded-xl border border-slate-800/80 text-center font-mono">
                             <div>
@@ -1350,6 +1666,7 @@
                           </div>
 
                           <button
+                            type="button"
                             onClick={handleLogout}
                             className="w-full mt-1 px-3 py-2 rounded-xl text-rose-300 hover:bg-rose-500/10 hover:border-rose-500/30 border border-transparent transition-all flex items-center justify-center space-x-2 font-medium cursor-pointer"
                           >
@@ -1361,9 +1678,10 @@
                     </div>
                   ) : (
                     <button
-                      onClick={() => setIsAuthModalOpen(true)}
+                      type="button"
+                      onClick={openModal}
                       className="flex items-center space-x-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-slate-600 transition-all text-xs font-semibold text-white shadow-sm cursor-pointer group"
-                      title="Sign in with Google"
+                      title="Sign in"
                     >
                       <Icons.Google />
                       <span className="hidden sm:inline">Sign In</span>
@@ -1376,10 +1694,23 @@
 
           {/* Auth Modal with 2-Step Choose Username flow */}
           {isAuthModalOpen && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-150">
-              <div className="relative w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl text-slate-100">
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm gf-fade-in"
+              onClick={(e) => {
+                if (e.target === e.currentTarget) closeModal();
+              }}
+            >
+              <div
+                ref={modalRef}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="auth-modal-title-spa"
+                className="relative w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-7 shadow-2xl text-slate-100"
+              >
                 <button
+                  type="button"
                   onClick={closeModal}
+                  aria-label="Close sign in dialog"
                   className="absolute top-4 right-4 p-1.5 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
                 >
                   <Icons.X />
@@ -1391,7 +1722,7 @@
                       <div className="w-12 h-12 mx-auto mb-3 rounded-2xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-brand-500/20">
                         <Icons.Cpu />
                       </div>
-                      <h3 className="text-xl font-extrabold tracking-tight text-white font-sans">
+                      <h3 id="auth-modal-title-spa" className="text-xl font-extrabold tracking-tight text-white font-sans">
                         Welcome to GATEForge
                       </h3>
                       <p className="text-xs text-slate-400 mt-1.5 max-w-xs mx-auto">
@@ -1400,14 +1731,38 @@
                     </div>
 
                     {authError && (
-                      <div className="mb-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+                      <div role="alert" className="mb-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
                         {authError}
                       </div>
                     )}
 
+                    {authConfigError && (
+                      <div className="mb-4 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs flex items-center justify-between gap-2">
+                        <span>{authConfigError}</span>
+                        <button
+                          type="button"
+                          onClick={loadAuthConfig}
+                          disabled={isLoadingConfig}
+                          className="px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 font-mono text-[11px] flex-shrink-0 cursor-pointer disabled:opacity-50"
+                        >
+                          {isLoadingConfig ? '...' : 'Retry'}
+                        </button>
+                      </div>
+                    )}
+
                     {authConfig && authConfig.configured && (
-                      <div className="flex flex-col items-center justify-center my-4">
-                        <div ref={googleBtnRef} className="min-h-[44px] flex items-center justify-center" />
+                      <div className="flex flex-col items-center justify-center my-4 w-full">
+                        <div ref={googleBtnRef} className="min-h-[44px] w-full flex items-center justify-center" />
+                        {gsiStatus === 'loading' && (
+                          <p className="text-[11px] text-slate-400 font-mono mt-1.5">
+                            Loading Google Sign-In...
+                          </p>
+                        )}
+                        {gsiStatus === 'unavailable' && (
+                          <p className="text-[11px] text-amber-300/90 mt-1.5 text-center">
+                            Google Sign-In could not load (check network/ad blocker). You can still use the demo account below.
+                          </p>
+                        )}
                         <div className="relative w-full my-5 flex items-center justify-center">
                           <div className="absolute inset-0 flex items-center">
                             <div className="w-full border-t border-slate-800"></div>
@@ -1420,6 +1775,7 @@
                     )}
 
                     <button
+                      type="button"
                       onClick={handleStartDemo}
                       disabled={isLoadingAuth}
                       className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-semibold text-xs shadow-lg shadow-brand-600/20 transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50"
@@ -1429,7 +1785,7 @@
                     </button>
 
                     <p className="mt-4 text-[11px] text-center text-slate-500">
-                      By continuing, you acknowledge GATEForge's focus on focused, distraction-free GATE CS preparation.
+                      By continuing, you acknowledge GATEForge's focus on distraction-free GATE CS preparation.
                     </p>
                   </>
                 ) : (
@@ -1439,73 +1795,87 @@
                         {pendingAuth && pendingAuth.picture ? (
                           <img
                             src={pendingAuth.picture}
-                            alt="Avatar"
+                            alt="Profile avatar"
                             className="w-full h-full rounded-full object-cover"
                             referrerPolicy="no-referrer"
                           />
                         ) : (
-                          <div className="w-full h-full rounded-full bg-brand-600 flex items-center justify-center font-bold text-white text-lg">
-                            {(pendingAuth?.defaultGoogleName || 'U').charAt(0).toUpperCase()}
+                          <div className="w-full h-full rounded-full bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center font-bold text-white text-lg">
+                            {(trimmedChosenUsername || pendingAuth?.defaultGoogleName || 'G').charAt(0).toUpperCase()}
                           </div>
                         )}
                       </div>
-                      <h3 className="text-lg font-extrabold tracking-tight text-white font-sans">
+                      <h3 id="auth-modal-title-spa" className="text-lg font-extrabold tracking-tight text-white font-sans">
                         Choose Your Username
                       </h3>
                       <p className="text-xs text-slate-400 mt-1 max-w-xs mx-auto">
-                        Your Google account name is pre-filled below. You can customize how your handle appears across GATEForge.
+                        {pendingAuth?.type === 'google'
+                          ? 'Your Google account name is pre-filled below. You can customize how your handle appears across GATEForge.'
+                          : 'Choose the display name shown for your demo session across GATEForge.'}
                       </p>
                     </div>
 
                     {authError && (
-                      <div className="mb-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+                      <div role="alert" className="mb-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
                         {authError}
                       </div>
                     )}
 
                     <div className="space-y-4 mb-6">
                       <div>
-                        <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                          Choose Username
+                        <label htmlFor="auth-choose-username-spa" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                          Display Username (2–50 characters)
                         </label>
                         <div className="relative">
                           <input
+                            id="auth-choose-username-spa"
                             type="text"
                             value={chosenUsername}
-                            onChange={(e) => setChosenUsername(e.target.value)}
+                            onChange={(e) => {
+                              setChosenUsername(e.target.value);
+                              if (authError) setAuthError(null);
+                            }}
                             onKeyDown={(e) => {
-                              if (e.key === 'Enter' && chosenUsername.trim()) {
+                              if (e.key === 'Enter' && isChosenUsernameValid && !isLoadingAuth) {
                                 handleConfirmLogin(chosenUsername);
                               }
                             }}
-                            placeholder="e.g. Abhishek GATE, CS_Rank1"
+                            placeholder="e.g. CS_Rank1, Aarav GATE"
                             maxLength={50}
-                            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-white text-sm font-sans transition-all outline-none"
-                            autoFocus
+                            className="w-full pl-3.5 pr-14 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-white text-sm font-sans transition-all outline-none"
                           />
                           {pendingAuth && chosenUsername !== pendingAuth.defaultGoogleName && (
                             <button
                               type="button"
                               onClick={() => setChosenUsername(pendingAuth.defaultGoogleName)}
-                              className="absolute right-2.5 top-2.5 text-[11px] text-brand-400 hover:text-brand-300 transition font-mono"
-                              title="Reset to Google account name"
+                              className="absolute right-2.5 top-2.5 text-[11px] text-brand-400 hover:text-brand-300 transition font-mono cursor-pointer"
+                              title="Reset to default name"
                             >
                               Reset
                             </button>
                           )}
                         </div>
                         <div className="flex items-center justify-between text-[11px] text-slate-400 mt-1.5 px-0.5">
-                          <span>Google Account: <strong className="text-slate-300">{pendingAuth?.defaultGoogleName}</strong></span>
-                          <span>{chosenUsername.length}/50</span>
+                          <span className="truncate pr-2">
+                            {pendingAuth?.type === 'google' ? 'Google Account: ' : 'Default: '}
+                            <strong className="text-slate-300">{pendingAuth?.defaultGoogleName}</strong>
+                          </span>
+                          <span className="flex-shrink-0">{trimmedChosenUsername.length}/50</span>
                         </div>
+                        {trimmedChosenUsername.length > 0 && trimmedChosenUsername.length < 2 && (
+                          <p className="text-[11px] text-amber-300 mt-1 px-0.5">
+                            Please enter at least 2 characters.
+                          </p>
+                        )}
                       </div>
                     </div>
 
                     <div className="flex flex-col space-y-2">
                       <button
+                        type="button"
                         onClick={() => handleConfirmLogin(chosenUsername)}
-                        disabled={!chosenUsername.trim() || isLoadingAuth}
-                        className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-semibold text-xs shadow-lg shadow-brand-600/20 transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50"
+                        disabled={!isChosenUsernameValid || isLoadingAuth}
+                        className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-semibold text-xs shadow-lg shadow-brand-600/20 transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         {isLoadingAuth ? (
                           <div className="w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin" />
@@ -1519,11 +1889,12 @@
 
                       {pendingAuth && chosenUsername !== pendingAuth.defaultGoogleName && (
                         <button
+                          type="button"
                           onClick={() => handleConfirmLogin(pendingAuth.defaultGoogleName)}
                           disabled={isLoadingAuth}
-                          className="w-full py-2 px-4 rounded-xl bg-slate-800/60 hover:bg-slate-800 text-slate-400 hover:text-slate-200 text-xs font-medium transition cursor-pointer"
+                          className="w-full py-2 px-4 rounded-xl bg-slate-800/60 hover:bg-slate-800 text-slate-400 hover:text-slate-200 text-xs font-medium transition cursor-pointer disabled:opacity-50"
                         >
-                          Use Google Name ({pendingAuth.defaultGoogleName})
+                          Use {pendingAuth.type === 'google' ? 'Google Name' : 'Default Name'} ({pendingAuth.defaultGoogleName})
                         </button>
                       )}
                     </div>
@@ -1534,7 +1905,7 @@
           )}
 
           {/* Sleek Mobile Bottom Navigation Bar (md:hidden) */}
-          <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur-xl border-t border-slate-800/80 px-2 pt-1.5 pb-2 safe-area-bottom flex items-center justify-around shadow-2xl">
+          <nav aria-label="Mobile navigation" className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur-xl border-t border-slate-800/80 px-2 pt-1.5 pb-2 safe-area-bottom flex items-center justify-around shadow-2xl">
             <button
               onClick={() => onNavigate('home')}
               className={`flex flex-col items-center justify-center flex-1 py-1 rounded-xl transition cursor-pointer ${
@@ -1571,7 +1942,7 @@
                 currentView === 'patterns' ? 'text-purple-400 font-bold bg-purple-500/10' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              <Icons.Brain />
+              <Icons.Layers />
               <span className="text-[10px] mt-0.5 font-medium tracking-tight">Patterns</span>
             </button>
 
@@ -5577,17 +5948,26 @@
       const [selectedSubject, setSelectedSubject] = useState('All Subjects');
       const [subjects, setSubjects] = useState([]);
       const [isLoading, setIsLoading] = useState(false);
+      const [retryStatus, setRetryStatus] = useState(null);
       const [health, setHealth] = useState(null);
+      const [healthFailed, setHealthFailed] = useState(false);
       const [expandedRef, setExpandedRef] = useState(null);
       const [copiedId, setCopiedId] = useState(null);
+      const [copyFailedId, setCopyFailedId] = useState(null);
       const chatBottomRef = useRef(null);
       const textareaRef = useRef(null);
+      const activeRequestRef = useRef(null);
 
-      const handleCopy = (text, id) => {
-        if (navigator?.clipboard?.writeText) {
-          navigator.clipboard.writeText(text);
+      const handleCopy = async (text, id) => {
+        const ok = await copyTextSafe(text);
+        if (ok) {
+          setCopyFailedId(null);
           setCopiedId(id);
-          setTimeout(() => setCopiedId(null), 2000);
+          setTimeout(() => setCopiedId((curr) => (curr === id ? null : curr)), 2000);
+        } else {
+          setCopiedId(null);
+          setCopyFailedId(id);
+          setTimeout(() => setCopyFailedId((curr) => (curr === id ? null : curr)), 2500);
         }
       };
 
@@ -5600,38 +5980,73 @@
       ];
 
       useEffect(() => {
-        fetch(`${API_BASE}/api/tutor/health`)
-          .then(r => r.json())
-          .then(data => setHealth(data))
+        let mounted = true;
+        safeFetchJson(`${API_BASE}/api/tutor/health`)
+          .then(({ ok, data }) => {
+            if (!mounted) return;
+            if (ok && data) {
+              setHealth(data);
+              setHealthFailed(false);
+            } else {
+              setHealthFailed(true);
+            }
+          })
+          .catch(() => {
+            if (mounted) setHealthFailed(true);
+          });
+
+        safeFetchJson(`${API_BASE}/api/tutor/subjects`)
+          .then(({ ok, data }) => {
+            if (mounted && ok && Array.isArray(data)) setSubjects(data);
+          })
           .catch(() => {});
 
-        fetch(`${API_BASE}/api/tutor/subjects`)
-          .then(r => r.json())
-          .then(list => { if (Array.isArray(list)) setSubjects(list); })
-          .catch(() => {});
+        return () => {
+          mounted = false;
+          activeRequestRef.current?.abort();
+          activeRequestRef.current = null;
+        };
       }, []);
 
       useEffect(() => {
         chatBottomRef.current?.scrollIntoView({ behavior: 'smooth' });
       }, [messages, isLoading]);
 
-      const handleSend = async (queryText) => {
+      const handleNewChat = () => {
+        activeRequestRef.current?.abort();
+        activeRequestRef.current = null;
+        setIsLoading(false);
+        setRetryStatus(null);
+        setExpandedRef(null);
+        setMessages([]);
+      };
+
+      const handleSend = async (queryText, opts = {}) => {
         const q = (queryText || inputQuery).trim();
         if (!q || isLoading) return;
 
-        const userMsg = {
-          id: 'usr-' + Date.now(),
-          sender: 'user',
-          text: q,
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        };
+        activeRequestRef.current?.abort();
+        const controller = new AbortController();
+        activeRequestRef.current = controller;
 
-        setMessages(prev => [...prev, userMsg]);
-        setInputQuery('');
-        if (textareaRef.current) {
-          textareaRef.current.style.height = 'auto';
+        if (opts.isRetry && opts.replaceErrorId) {
+          setMessages((prev) => prev.filter((m) => m.id !== opts.replaceErrorId));
+        } else {
+          const userMsg = {
+            id: 'usr-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            sender: 'user',
+            text: q,
+            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          };
+          setMessages((prev) => [...prev, userMsg]);
+          setInputQuery('');
+          if (textareaRef.current) {
+            textareaRef.current.style.height = 'auto';
+          }
         }
+
         setIsLoading(true);
+        setRetryStatus(null);
 
         try {
           const payload = {
@@ -5645,23 +6060,73 @@
           let data = null;
           let lastErr = null;
           const maxRetries = 2;
+          const perAttemptTimeoutMs = 55000;
 
           for (let attempt = 0; attempt <= maxRetries; attempt++) {
+            if (controller.signal.aborted) {
+              throw new DOMException('Request aborted', 'AbortError');
+            }
+
+            const attemptController = new AbortController();
+            let timedOut = false;
+            const timeoutId = setTimeout(() => {
+              timedOut = true;
+              attemptController.abort();
+            }, perAttemptTimeoutMs);
+            const onExternalAbort = () => attemptController.abort();
+            controller.signal.addEventListener('abort', onExternalAbort, { once: true });
+
             try {
               const res = await fetch(`${API_BASE}/api/tutor/ask`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload),
+                signal: attemptController.signal,
               });
 
+              const rawText = await res.text();
+              let parsedData = null;
+              try {
+                parsedData = rawText ? JSON.parse(rawText) : null;
+              } catch (_) {}
+
               if (!res.ok) {
-                const errData = await res.json().catch(() => ({}));
+                const errData = parsedData || {};
+
+                // Surface LLM unavailability immediately without hammering retries (preserves retrieved_references)
+                if (errData.code === 'TUTOR_LLM_UNAVAILABLE') {
+                  const llmErr = new Error(
+                    errData.error ||
+                      errData.message ||
+                      'AI generation is temporarily unavailable, but related GATE questions were found below.'
+                  );
+                  llmErr.retrievedReferences = Array.isArray(errData.retrieved_references)
+                    ? errData.retrieved_references
+                    : undefined;
+                  throw llmErr;
+                }
+
                 const isWarmingUp =
                   errData.code === 'TUTOR_SERVICE_WARMING_UP' ||
-                  ((res.status === 502 || res.status === 503 || res.status === 504) && !errData.error);
+                  ((res.status === 502 || res.status === 503) && !errData.error);
+                const isGatewayTimeout = res.status === 504;
 
-                if (isWarmingUp && attempt < maxRetries) {
-                  await new Promise((r) => setTimeout(r, (attempt + 1) * 3500));
+                if ((isWarmingUp && attempt < maxRetries) || (isGatewayTimeout && attempt < 1)) {
+                  const nextAttempt = attempt + 2;
+                  setRetryStatus(
+                    `Retrying AI Tutor (${nextAttempt}/${maxRetries + 1}) — ${isGatewayTimeout ? 'timeout recovery' : 'service warming up'}...`
+                  );
+                  await new Promise((resolve, reject) => {
+                    const delayTimer = setTimeout(resolve, (attempt + 1) * 3000);
+                    controller.signal.addEventListener(
+                      'abort',
+                      () => {
+                        clearTimeout(delayTimer);
+                        reject(new DOMException('Request aborted', 'AbortError'));
+                      },
+                      { once: true }
+                    );
+                  });
                   continue;
                 }
 
@@ -5681,39 +6146,87 @@
                   const item = errData.detail[0];
                   msg = typeof item === 'string' ? item : (item.msg || JSON.stringify(item));
                 } else if (res.status === 502 || res.status === 503 || res.status === 504) {
-                  msg = 'The AI Tutor cloud service is currently waking up or busy on Render. Please wait 15–20 seconds and ask again.';
+                  msg = 'The AI Tutor service is temporarily warming up or unavailable. Please wait a moment and try again.';
                 } else {
-                  msg = `Server responded with ${res.status}`;
+                  msg = `Server responded with HTTP ${res.status}`;
                 }
-                throw new Error(msg);
+                const httpErr = new Error(msg);
+                httpErr.isHttpError = true;
+                httpErr.retrievedReferences = Array.isArray(errData.retrieved_references)
+                  ? errData.retrieved_references
+                  : undefined;
+                throw httpErr;
               }
 
-              data = await res.json();
+              if (!parsedData) {
+                const emptyErr = new Error('Received an empty response from the AI Tutor service. Please try again.');
+                emptyErr.isHttpError = true;
+                throw emptyErr;
+              }
+
+              data = parsedData;
               break;
             } catch (retryErr) {
+              if (controller.signal.aborted) {
+                throw retryErr?.name === 'AbortError' ? retryErr : new DOMException('Request aborted', 'AbortError');
+              }
+              if (timedOut) {
+                const toErr = new Error('AI Tutor timed out waiting for a response. Please try again or narrow your question.');
+                toErr.isHttpError = true;
+                throw toErr;
+              }
+              if (retryErr?.isHttpError || retryErr?.retrievedReferences !== undefined) {
+                throw retryErr;
+              }
               lastErr = retryErr;
               const errMsg = (retryErr?.message || '').toLowerCase();
-              if (attempt < maxRetries && (errMsg.includes('waking up') || errMsg.includes('failed to fetch'))) {
-                await new Promise((r) => setTimeout(r, (attempt + 1) * 3500));
+              if (attempt < maxRetries && (errMsg.includes('failed to fetch') || errMsg.includes('networkerror'))) {
+                setRetryStatus(`Retrying AI Tutor (${attempt + 2}/${maxRetries + 1}) — reconnecting...`);
+                await new Promise((resolve, reject) => {
+                  const delayTimer = setTimeout(resolve, (attempt + 1) * 3000);
+                  controller.signal.addEventListener(
+                    'abort',
+                    () => {
+                      clearTimeout(delayTimer);
+                      reject(new DOMException('Request aborted', 'AbortError'));
+                    },
+                    { once: true }
+                  );
+                });
                 continue;
               }
               throw retryErr;
+            } finally {
+              clearTimeout(timeoutId);
+              controller.signal.removeEventListener('abort', onExternalAbort);
             }
           }
 
+          if (controller.signal.aborted || activeRequestRef.current !== controller) return;
           if (!data) throw lastErr || new Error('Failed to retrieve tutor response.');
+
+          const isFallbackWarning = Boolean(
+            data.model_used && String(data.model_used).startsWith('error-fallback')
+          );
+
           const tutorMsg = {
-            id: 'tut-' + Date.now(),
+            id: (isFallbackWarning ? 'err-' : 'tut-') + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
             sender: 'tutor',
-            text: data.answer,
+            text: isFallbackWarning
+              ? 'AI generation encountered a temporary provider error. Any matching GATE PYQs retrieved are shown below.'
+              : data.answer,
             timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
             isGrounded: data.is_grounded,
             references: data.retrieved_references,
             latencyMs: data.latency_ms,
             modelUsed: data.model_used,
+            error: isFallbackWarning,
+            queryToRetry: isFallbackWarning ? q : undefined,
           };
-          setMessages(prev => [...prev, tutorMsg]);
+          setMessages((prev) => [...prev, tutorMsg]);
         } catch (err) {
+          if (err?.name === 'AbortError' || controller.signal.aborted) return;
+
           const errorText =
             typeof err === 'string'
               ? err
@@ -5725,120 +6238,168 @@
               ? err.error.message
               : typeof err?.detail === 'string'
               ? err.detail
-              : (err && typeof err === 'object')
-              ? JSON.stringify(err)
               : 'Failed to reach AI Tutor. Please wait a moment and try again.';
           const errorMsg = {
-            id: 'err-' + Date.now(),
+            id: 'err-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
             sender: 'tutor',
             text: errorText,
             timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            isGrounded: Boolean(err?.retrievedReferences && err.retrievedReferences.length > 0),
+            references: err?.retrievedReferences,
             error: true,
             queryToRetry: q,
           };
-          setMessages(prev => [...prev, errorMsg]);
+          setMessages((prev) => [...prev, errorMsg]);
         } finally {
-          setIsLoading(false);
+          if (activeRequestRef.current === controller) {
+            activeRequestRef.current = null;
+            setIsLoading(false);
+            setRetryStatus(null);
+          }
         }
       };
 
       const renderFormattedText = (rawText) => {
         if (!rawText) return null;
 
-        let text = rawText;
-        // Normalize \[ ... \] to $$ ... $$ and \( ... \) to $ ... $
-        text = text.replace(/\\\[([\s\S]*?)\\\]/g, (_, c) => '\n\n$$\n' + c.trim() + '\n$$\n\n');
-        text = text.replace(/\\\(([\s\S]*?)\\\)/g, (_, c) => ' $' + c.trim() + '$ ');
-        text = text.replace(/\\\[[^\]]*$/, '');
-        text = text.replace(/\\\([^\)]*$/, '');
-
+        let text = rawText.replace(/\r\n?/g, '\n');
         const blockTokens = [];
 
-        // 1. Code blocks: ```lang ... ```
-        text = text.replace(/```([a-zA-Z0-9_\-\+]*)\n([\s\S]*?)```/g, (_, lang, code) => {
+        // 1. Extract fenced code blocks FIRST (supports ``` and ~~~, optional trailing spaces)
+        text = text.replace(/(```|~~~)([a-zA-Z0-9_\-\+]*)[ \t]*\n([\s\S]*?)\1/g, (_, _fence, lang, code) => {
           const idx = blockTokens.length;
-          blockTokens.push({ type: 'code', lang: lang || 'text', code: code.trim() });
+          blockTokens.push({ type: 'code', lang: lang || 'text', code: code.replace(/\n$/, '') });
           return `\n\n__BLOCK_PLACEHOLDER_${idx}__\n\n`;
         });
 
-        // 2. Display math blocks: $$ ... $$
+        // 2. Normalize LaTeX delimiters ONLY outside code blocks
+        text = text.replace(/\\\[([\s\S]*?)\\\]/g, (_, c) => '\n\n$$\n' + c.trim() + '\n$$\n\n');
+        text = text.replace(/\\\(([\s\S]*?)\\\)/g, (_, c) => '$' + c.trim() + '$');
+        text = text.replace(/\\\[[^\]]*$/, '');
+        text = text.replace(/\\\([^\)]*$/, '');
+
+        // 3. Display math blocks: $$ ... $$
         text = text.replace(/\$\$([\s\S]*?)\$\$/g, (_, math) => {
           const idx = blockTokens.length;
           blockTokens.push({ type: 'display_math', math: math.trim() });
           return `\n\n__BLOCK_PLACEHOLDER_${idx}__\n\n`;
         });
 
-        // Inline formatter (handles $...$, `code`, **bold**, *italics*)
+        // Recursive inline parser with token protection for code & math (supports **bold $x$**)
         const renderInline = (lineText, keyPrefix) => {
           if (!lineText) return null;
 
-          const inlineMathParts = lineText.split(/(\$[^\$\n]+?\$)/g);
-          return inlineMathParts.map((part, pIdx) => {
-            if (part.startsWith('$') && part.endsWith('$') && part.length > 2) {
-              const mathContent = part.slice(1, -1).trim();
-              try {
-                if (typeof katex !== 'undefined' && katex.renderToString) {
-                  const html = katex.renderToString(mathContent, {
-                    displayMode: false,
-                    throwOnError: false,
-                    output: 'htmlAndMathml',
-                  });
-                  return (
+          const inlineTokens = [];
+          let protectedLine = lineText.replace(/`([^`\n]+)`/g, (_, codeVal) => {
+            const idx = inlineTokens.length;
+            inlineTokens.push({ type: 'code', value: codeVal });
+            return `\uE000${idx}\uE001`;
+          });
+
+          protectedLine = protectedLine.replace(
+            /\$([^\s\$\n](?:[^\$\n]*?[^\s\$\n])?)\$/g,
+            (fullMatch, mathInner, offset) => {
+              if (isCurrencyPair(mathInner, protectedLine, offset + fullMatch.length)) {
+                return fullMatch;
+              }
+              const idx = inlineTokens.length;
+              inlineTokens.push({ type: 'math', value: mathInner.trim() });
+              return `\uE000${idx}\uE001`;
+            }
+          );
+
+          const renderProtectedText = (segment, segKey) => {
+            const out = [];
+            const tokRe = /\uE000(\d+)\uE001/g;
+            let last = 0;
+            let m;
+            let partCounter = 0;
+
+            while ((m = tokRe.exec(segment)) !== null) {
+              if (m.index > last) {
+                out.push(segment.slice(last, m.index));
+              }
+              const tok = inlineTokens[parseInt(m[1], 10)];
+              const tk = `${segKey}-tok-${partCounter++}`;
+              if (tok.type === 'code') {
+                out.push(
+                  <code
+                    key={tk}
+                    className="px-1.5 py-0.5 rounded bg-slate-800 text-violet-300 font-mono text-xs border border-slate-700/60"
+                  >
+                    {tok.value}
+                  </code>
+                );
+              } else {
+                let html = '';
+                try {
+                  if (typeof katex !== 'undefined' && katex.renderToString) {
+                    html = katex.renderToString(tok.value, {
+                      displayMode: false,
+                      throwOnError: false,
+                      output: 'htmlAndMathml',
+                    });
+                  }
+                } catch (_) {}
+                if (html) {
+                  out.push(
                     <span
-                      key={`${keyPrefix}-m-${pIdx}`}
-                      className="px-1 text-indigo-300 font-mono text-sm inline-block"
+                      key={tk}
+                      className="px-0.5 text-indigo-200 align-baseline"
                       dangerouslySetInnerHTML={{ __html: html }}
                     />
                   );
-                }
-              } catch (_) {}
-              return (
-                <code key={`${keyPrefix}-rawm-${pIdx}`} className="text-violet-300 font-mono text-xs px-1">
-                  {part}
-                </code>
-              );
-            }
-
-            // Inline Code `...`
-            const codeParts = part.split(/(`[^`\n]+?`)/g);
-            return codeParts.map((cPart, cIdx) => {
-              if (cPart.startsWith('`') && cPart.endsWith('`') && cPart.length > 2) {
-                return (
-                  <code
-                    key={`${keyPrefix}-c-${pIdx}-${cIdx}`}
-                    className="px-1.5 py-0.5 rounded bg-slate-800 text-violet-300 font-mono text-xs border border-slate-700/60"
-                  >
-                    {cPart.slice(1, -1)}
-                  </code>
-                );
-              }
-
-              // Bold **...**
-              const boldParts = cPart.split(/(\*\*[^\*\n]+?\*\*)/g);
-              return boldParts.map((bPart, bIdx) => {
-                if (bPart.startsWith('**') && bPart.endsWith('**') && bPart.length > 4) {
-                  return (
-                    <strong key={`${keyPrefix}-b-${pIdx}-${cIdx}-${bIdx}`} className="font-bold text-white">
-                      {bPart.slice(2, -2)}
-                    </strong>
+                } else {
+                  out.push(
+                    <code key={tk} className="text-violet-300 font-mono text-xs px-1">
+                      ${tok.value}$
+                    </code>
                   );
                 }
+              }
+              last = m.index + m[0].length;
+            }
+            if (last < segment.length) {
+              out.push(segment.slice(last));
+            }
+            return out;
+          };
 
-                // Italics *...*
-                const itParts = bPart.split(/(\*[^\*\n]+?\*)/g);
-                return itParts.map((itPart, itIdx) => {
-                  if (itPart.startsWith('*') && itPart.endsWith('*') && itPart.length > 2) {
-                    return (
-                      <em key={`${keyPrefix}-it-${itIdx}`} className="text-slate-300 italic">
-                        {itPart.slice(1, -1)}
-                      </em>
-                    );
-                  }
-                  return itPart;
-                });
-              });
-            });
-          });
+          const renderEmphasis = (str, emphKey) => {
+            const result = [];
+            const re = /(\*\*[^\*]+?\*\*|\*[^\*\s](?:[^\*]*?[^\*\s])?\*)/g;
+            let last = 0;
+            let m;
+            let i = 0;
+
+            while ((m = re.exec(str)) !== null) {
+              if (m.index > last) {
+                result.push(...renderProtectedText(str.slice(last, m.index), `${emphKey}-p-${i}`));
+              }
+              const matched = m[0];
+              const ek = `${emphKey}-e-${i++}`;
+              if (matched.startsWith('**') && matched.endsWith('**')) {
+                result.push(
+                  <strong key={ek} className="font-bold text-white">
+                    {renderEmphasis(matched.slice(2, -2), `${ek}-b`)}
+                  </strong>
+                );
+              } else {
+                result.push(
+                  <em key={ek} className="text-slate-300 italic">
+                    {renderEmphasis(matched.slice(1, -1), `${ek}-i`)}
+                  </em>
+                );
+              }
+              last = m.index + matched.length;
+            }
+            if (last < str.length) {
+              result.push(...renderProtectedText(str.slice(last), `${emphKey}-tail-${i}`));
+            }
+            return result;
+          };
+
+          return renderEmphasis(protectedLine, keyPrefix);
         };
 
         const lines = text.split('\n');
@@ -5867,13 +6428,12 @@
         const flushTbl = () => {
           if (tableLines.length > 0) {
             const tKey = `tbl-${elements.length}`;
-            const parseRow = (line) => {
-              return line
+            const parseRow = (line) =>
+              line
                 .replace(/^\|/, '')
                 .replace(/\|$/, '')
                 .split('|')
                 .map((c) => c.trim());
-            };
 
             const rows = tableLines.map(parseRow);
             const isSep = (r) => r.length > 0 && r.every((c) => /^:?-+:?$/.test(c));
@@ -5948,7 +6508,6 @@
           const rawLine = lines[i];
           const trimmed = rawLine.trim();
 
-          // Check for table rows (| col1 | col2 |)
           if (trimmed.startsWith('|') && trimmed.endsWith('|')) {
             flushBq();
             flushLst();
@@ -5990,7 +6549,7 @@
                   )}
                 </div>
               );
-            } else if (block.type === 'code' && block.code) {
+            } else if (block.type === 'code' && block.code !== undefined) {
               elements.push(
                 <div key={`code-blk-${i}`} className="my-3 rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
                   {block.lang && block.lang !== 'text' && (
@@ -6097,9 +6656,9 @@
       };
 
       return (
-        <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-violet-500/30 selection:text-white">
-          {/* 1. Slim Modern Top Utility Bar (~44px) - Replaces the bulky 140px Double Header */}
-          <header className="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-16 z-30 px-4 py-2.5">
+        <div className="flex-1 bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-violet-500/30 selection:text-white">
+          {/* Slim Top Utility Bar aligned with h-14 mobile / h-16 desktop header */}
+          <header className="border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md sticky top-14 sm:top-16 z-30 px-4 py-2.5">
             <div className="max-w-4xl mx-auto flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 {onBackToHome && (
@@ -6108,23 +6667,36 @@
                     onClick={onBackToHome}
                     className="p-1.5 -ml-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 transition cursor-pointer"
                     title="Back to Home"
+                    aria-label="Back to Home"
                   >
                     <Icons.ArrowLeft />
                   </button>
                 )}
                 <div className="flex items-center gap-2">
                   <span className="font-semibold text-sm text-slate-200 tracking-tight">AI Tutor</span>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 text-[11px] font-mono">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    {health?.questions_indexed ?? 386} PYQs Grounded
-                  </span>
+                  {health?.questions_indexed != null ? (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 text-[11px] font-mono">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      {health.questions_indexed} PYQs Grounded
+                    </span>
+                  ) : healthFailed ? (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/25 text-[11px] font-mono">
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                      Status Unavailable
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-800/70 text-slate-400 border border-slate-700/60 text-[11px] font-mono">
+                      <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-pulse" />
+                      Connecting...
+                    </span>
+                  )}
                 </div>
               </div>
 
               {messages.length > 0 && (
                 <button
                   type="button"
-                  onClick={() => setMessages([])}
+                  onClick={handleNewChat}
                   className="text-xs font-mono text-slate-400 hover:text-rose-400 px-2.5 py-1 rounded-lg hover:bg-slate-900 border border-slate-800/80 transition cursor-pointer flex items-center gap-1.5"
                   title="Start fresh conversation"
                 >
@@ -6135,10 +6707,9 @@
             </div>
           </header>
 
-          {/* 2. Main Canvas Area */}
-          <main className="flex-1 max-w-3xl w-full mx-auto px-4 pt-6 pb-40 flex flex-col">
+          {/* Main Canvas Area */}
+          <main className="flex-1 max-w-3xl w-full mx-auto px-4 pt-6 pb-56 md:pb-44 flex flex-col">
             {messages.length === 0 ? (
-              /* Empty / Welcome State (Clean & Centered like Claude / ChatGPT) */
               <div className="my-auto py-12 text-center max-w-xl mx-auto flex flex-col items-center">
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-violet-600/20 to-indigo-600/20 border border-violet-500/30 flex items-center justify-center mb-4 text-violet-400 shadow-lg shadow-violet-500/10">
                   <Icons.Brain />
@@ -6171,33 +6742,29 @@
                 </div>
               </div>
             ) : (
-              /* Conversation Thread (Open Canvas, Unboxed Responses) */
               <div className="space-y-6">
                 {messages.map((msg) => (
                   <div key={msg.id}>
                     {msg.sender === 'user' ? (
-                      /* User Prompt: Muted Dark-Glass Capsule on Right (No Avatars, No Loud Blue) */
                       <div className="flex justify-end my-3">
                         <div className="max-w-[85%] sm:max-w-[78%] rounded-3xl bg-slate-800/90 border border-slate-700/60 px-5 py-3 text-slate-100 text-sm sm:text-base leading-relaxed shadow-sm">
                           <div className="whitespace-pre-wrap break-words">{msg.text}</div>
                         </div>
                       </div>
                     ) : (
-                      /* Assistant Response: Pure Unboxed Canvas (Like ChatGPT / Claude) */
                       <div className="my-6">
-                        {/* Subtle Diagnostic / Grounding Status Line */}
                         {!msg.error && (
                           <div className="flex flex-wrap items-center gap-2 mb-3 text-xs text-slate-400 font-mono">
                             {msg.isGrounded ? (
                               <span className="inline-flex items-center gap-1 text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-0.5 rounded-full text-[11px] font-medium">
-                                <Icons.CheckCircle2 /> Grounded in {msg.references?.length ?? 2} GATE PYQs
+                                <Icons.CheckCircle2 /> Grounded in {msg.references?.length ?? 0} GATE PYQs
                               </span>
                             ) : (
                               <span className="inline-flex items-center gap-1 text-amber-400 bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 rounded-full text-[11px] font-medium">
                                 <Icons.AlertCircle /> Core Concept (No direct PYQ matches)
                               </span>
                             )}
-                            {msg.latencyMs && (
+                            {msg.latencyMs != null && (
                               <span className="text-slate-500 text-[11px]">
                                 • {msg.latencyMs}ms • {msg.modelUsed || 'groq'}
                               </span>
@@ -6205,7 +6772,6 @@
                           </div>
                         )}
 
-                        {/* Response Body or Error Card */}
                         {msg.error ? (
                           <div className="space-y-3">
                             <div className="flex items-start gap-2.5 text-rose-300 text-xs sm:text-sm bg-rose-950/40 border border-rose-500/30 rounded-2xl p-4 leading-relaxed">
@@ -6218,9 +6784,11 @@
                             {msg.queryToRetry && (
                               <button
                                 type="button"
-                                onClick={() => handleSend(msg.queryToRetry)}
+                                onClick={() =>
+                                  handleSend(msg.queryToRetry, { isRetry: true, replaceErrorId: msg.id })
+                                }
                                 disabled={isLoading}
-                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono font-medium text-slate-200 transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono font-medium text-slate-200 transition-colors cursor-pointer disabled:opacity-50"
                               >
                                 <Icons.RotateCcw />
                                 <span>Retry Question</span>
@@ -6228,12 +6796,12 @@
                             )}
                           </div>
                         ) : (
-                          <div className="text-slate-100 leading-relaxed text-sm sm:text-base prose-invert max-w-none">
+                          <div className="text-slate-100 leading-relaxed text-sm sm:text-base max-w-none">
                             {renderFormattedText(msg.text)}
                           </div>
                         )}
 
-                        {/* Collapsible Retrieved PYQ Drawer */}
+                        {/* Collapsible Retrieved PYQ Drawer (also shown on retryable LLM fallback errors) */}
                         {msg.references && msg.references.length > 0 && (
                           <div className="mt-5 pt-3 border-t border-slate-800/60">
                             <div className="text-xs font-mono font-semibold text-indigo-300 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
@@ -6241,10 +6809,13 @@
                             </div>
                             <div className="space-y-2">
                               {msg.references.map((ref) => {
-                                const isExpanded = expandedRef === ref.id;
+                                const refKey = `${msg.id}-${ref.id}`;
+                                const isExpanded = expandedRef === refKey;
+                                const formattedAnswer = formatReferenceAnswer(ref.correct_answer);
+                                const hasAnswer = formattedAnswer !== '';
                                 return (
                                   <div
-                                    key={ref.id}
+                                    key={refKey}
                                     className="rounded-xl bg-slate-900/60 border border-slate-800/90 p-3 text-xs"
                                   >
                                     <div className="flex items-center justify-between gap-2">
@@ -6257,43 +6828,46 @@
                                             {ref.subject}
                                           </span>
                                         )}
-                                        {ref.year && (
+                                        {ref.year != null && ref.year !== '' && (
                                           <span className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px]">
                                             GATE {ref.year}
                                           </span>
                                         )}
-                                        <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-mono">
-                                          {(ref.similarity_score * 100).toFixed(0)}% Match
-                                        </span>
+                                        {Number.isFinite(ref.similarity_score) && (
+                                          <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-mono">
+                                            {(ref.similarity_score * 100).toFixed(0)}% Match
+                                          </span>
+                                        )}
                                       </div>
                                       <button
                                         type="button"
-                                        onClick={() => setExpandedRef(isExpanded ? null : ref.id)}
-                                        className="text-slate-400 hover:text-slate-200 transition p-1 cursor-pointer font-mono text-xs"
+                                        onClick={() => setExpandedRef(isExpanded ? null : refKey)}
+                                        className="text-slate-400 hover:text-slate-200 transition p-1 cursor-pointer font-mono text-xs flex-shrink-0"
+                                        aria-expanded={isExpanded}
                                         title={isExpanded ? 'Collapse' : 'Expand full question'}
                                       >
                                         {isExpanded ? '▲ Hide' : '▼ Details'}
                                       </button>
                                     </div>
 
-                                    <p className="mt-2 text-slate-300 line-clamp-2">
-                                      {ref.question}
-                                    </p>
+                                    <div className={`mt-2 text-slate-300 ${isExpanded ? '' : 'line-clamp-2'}`}>
+                                      <MathText content={ref.question} />
+                                    </div>
 
                                     {isExpanded && (
                                       <div className="mt-3 pt-3 border-t border-slate-800/80 space-y-2 text-slate-300">
-                                        {ref.correct_answer && (
+                                        {hasAnswer && (
                                           <p>
                                             <strong className="text-emerald-400">Official Answer:</strong>{' '}
-                                            {String(ref.correct_answer)}
+                                            <MathText content={formattedAnswer} />
                                           </p>
                                         )}
                                         {ref.explanation && (
                                           <div>
                                             <strong className="text-indigo-400">Verified Explanation:</strong>
-                                            <p className="mt-1 text-slate-400 whitespace-pre-wrap">
-                                              {ref.explanation}
-                                            </p>
+                                            <div className="mt-1 text-slate-400 leading-relaxed">
+                                              <MathText content={ref.explanation} />
+                                            </div>
                                           </div>
                                         )}
                                       </div>
@@ -6305,7 +6879,6 @@
                           </div>
                         )}
 
-                        {/* Post-Response Action Row (Copy) */}
                         {!msg.error && (
                           <div className="mt-3.5 flex items-center gap-3 text-xs text-slate-400">
                             <button
@@ -6318,6 +6891,11 @@
                                 <>
                                   <Icons.Check />
                                   <span className="text-emerald-400">Copied</span>
+                                </>
+                              ) : copyFailedId === msg.id ? (
+                                <>
+                                  <Icons.AlertCircle />
+                                  <span className="text-rose-400">Copy failed</span>
                                 </>
                               ) : (
                                 <>
@@ -6333,11 +6911,13 @@
                   </div>
                 ))}
 
-                {/* Subtle Loading Animation */}
                 {isLoading && (
                   <div className="flex items-center gap-3 my-4 text-xs font-mono text-slate-400 py-2">
                     <span className="animate-spin text-violet-400 font-mono">⟳</span>
-                    <span>Searching ChromaDB vector store & synthesizing grounded explanation...</span>
+                    <span>
+                      {retryStatus ||
+                        'Searching GATE CS knowledge base & synthesizing grounded explanation...'}
+                    </span>
                   </div>
                 )}
 
@@ -6346,11 +6926,10 @@
             )}
           </main>
 
-          {/* 3. Floating Command Island (Option A: Integrated Subject Dropdown + Auto-Resize Input + Circular Send) */}
-          <footer className="fixed bottom-0 left-0 right-0 z-40 px-4 pb-4 pt-6 bg-gradient-to-t from-slate-950 via-slate-950/90 to-transparent pointer-events-none">
+          {/* Floating Command Island — lifted above mobile bottom nav so nav is never blocked */}
+          <footer className="fixed bottom-[calc(3.85rem+env(safe-area-inset-bottom,0px))] md:bottom-0 left-0 right-0 z-30 md:z-40 px-3 sm:px-4 pb-2 md:pb-4 pt-4 md:pt-6 bg-gradient-to-t from-slate-950 via-slate-950/90 to-transparent pointer-events-none">
             <div className="max-w-3xl mx-auto pointer-events-auto">
               <div className="rounded-3xl bg-slate-900/95 border border-slate-700/80 shadow-2xl shadow-black/60 backdrop-blur-xl p-2.5 sm:p-3 transition-all focus-within:border-slate-500/80 focus-within:ring-2 focus-within:ring-violet-500/20">
-                {/* Auto-growing Textarea */}
                 <textarea
                   ref={textareaRef}
                   rows="1"
@@ -6370,13 +6949,12 @@
                   className="w-full bg-transparent px-3 py-1.5 text-sm sm:text-base text-slate-100 placeholder-slate-400 focus:outline-none resize-none font-sans max-h-44 leading-relaxed"
                 />
 
-                {/* Bottom Controls inside the Pill */}
                 <div className="flex items-center justify-between pt-1 px-1">
-                  {/* Option A: Sleek Subject Dropdown Pill */}
                   <div className="relative inline-flex items-center">
                     <select
                       value={selectedSubject}
                       onChange={(e) => setSelectedSubject(e.target.value)}
+                      aria-label="Filter grounding search by subject"
                       className="appearance-none bg-slate-800/80 hover:bg-slate-800 border border-slate-700/70 hover:border-slate-600 text-xs font-mono text-slate-300 rounded-full pl-3 pr-7 py-1 focus:outline-none cursor-pointer transition-colors shadow-sm"
                       title="Filter grounding search by subject"
                     >
@@ -6390,13 +6968,13 @@
                     <span className="text-[10px] text-slate-400 pointer-events-none absolute right-2.5">▼</span>
                   </div>
 
-                  {/* Circular Send Button */}
                   <button
                     type="button"
                     onClick={() => handleSend()}
                     disabled={!inputQuery.trim() || isLoading}
                     className="w-8 h-8 rounded-full bg-gradient-to-tr from-brand-600 to-violet-600 hover:from-brand-500 hover:to-violet-500 disabled:opacity-30 disabled:cursor-not-allowed text-white flex items-center justify-center transition-all shadow-md shadow-violet-500/25 cursor-pointer flex-shrink-0"
                     title="Send inquiry (Enter)"
+                    aria-label="Send question"
                   >
                     {isLoading ? (
                       <span className="animate-spin text-xs">⟳</span>
@@ -6407,9 +6985,8 @@
                 </div>
               </div>
 
-              {/* Minimal Disclaimer */}
-              <p className="text-center text-[11px] text-slate-500 font-sans mt-2 tracking-tight">
-                GateForge AI Tutor is grounded in official GATE PYQs. Verify critical derivations.
+              <p className="text-center text-[11px] text-slate-500 font-sans mt-1.5 md:mt-2 tracking-tight hidden sm:block">
+                GATEForge AI Tutor is grounded in official GATE PYQs. Verify critical derivations.
               </p>
             </div>
           </footer>

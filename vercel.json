@@ -1,9 +1,22 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm ci && npm --prefix frontend ci && npm --prefix backend ci",
+  "buildCommand": "npm run build",
   "outputDirectory": "frontend/dist",
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 120,
+      "includeFiles": "backend/src/data/officialImportedPyqs.json"
+    }
+  },
   "rewrites": [
     {
       "source": "/api/:match*",
-      "destination": "https://gateforge-backend.onrender.com/api/:match*"
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/health",
+      "destination": "/api/index.js"
     },
     {
       "source": "/(.*)",

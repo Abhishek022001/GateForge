@@ -42,7 +42,9 @@ export class QuestionAnalysisService {
 
     const response = await aiService.generateStructured(prompt, {
       temperature: 0.2,
-      timeoutMs: 35000,
+      timeoutMs: options.timeoutMs || 20000,
+      maxRetries: options.maxRetries ?? 1,
+      deadlineMs: options.deadlineMs,
     });
 
     // Validate structured output

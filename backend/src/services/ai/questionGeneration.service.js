@@ -38,9 +38,9 @@ export class QuestionGenerationService {
   }
 
   /**
-   * Generates an original GATE CS question using Gemini with structured prompt & options normalization.
+   * Generates an original GATE CS question using the configured AI provider with structured prompt & options normalization.
    */
-  async generateQuestion(context) {
+  async generateQuestion(context, options = {}) {
     if (!this.ai.isConfigured()) {
       throw new AIError('AI provider is not configured. Please set GROQ_API_KEY.', 'AI_NOT_CONFIGURED', 503);
     }
@@ -53,7 +53,9 @@ export class QuestionGenerationService {
 
     const response = await this.ai.generateStructured(prompt, {
       temperature: 0.3,
-      timeoutMs: 50000,
+      timeoutMs: options.timeoutMs || 20000,
+      maxRetries: options.maxRetries ?? 1,
+      deadlineMs: options.deadlineMs,
     });
 
     const rawData = response.data;
@@ -67,10 +69,26 @@ export class QuestionGenerationService {
 
     if (targetType === 'NAT') {
       normalizedOptions = [];
-      const num = typeof rawData.correctAnswer === 'number'
-        ? rawData.correctAnswer
-        : parseFloat(String(rawData.correctAnswer).replace(/[^\d.-]/g, ''));
-      normalizedAnswer = !isNaN(num) ? num : rawData.correctAnswer;
+      const rawAns = rawData.correctAnswer;
+      if (typeof rawAns === 'number') {
+        normalizedAnswer = Number.isFinite(rawAns) ? rawAns : rawAns;
+      } else if (typeof rawAns === 'string') {
+        const cleaned = rawAns.trim().replace(/,/g, '');
+        if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(cleaned)) {
+          const parsed = Number(cleaned);
+          normalizedAnswer = Number.isFinite(parsed) ? parsed : rawAns.trim();
+        } else {
+          const fracMatch = cleaned.match(/^([+-]?\d+)\s*\/\s*([+-]?\d+)$/);
+          if (fracMatch) {
+            const num = Number(fracMatch[1]);
+            const den = Number(fracMatch[2]);
+            normalizedAnswer = den !== 0 && Number.isFinite(num / den) ? num / den : rawAns.trim();
+          } else {
+            // Preserve unparseable value so structural validation rejects it honestly
+            normalizedAnswer = rawAns.trim();
+          }
+        }
+      }
     } else {
       // MCQ or MSQ
       if (Array.isArray(rawData.options)) {
@@ -232,10 +250,18 @@ export class QuestionGenerationService {
     const attemptRecords = [];
     let currentRetryFeedback = undefined;
     let lastProvider = this.ai.getProviderName();
-    let lastModel = 'gemini';
+    let lastModel = this.ai.getModelName?.() || 'openai/gpt-oss-120b';
+    const requestDeadlineMs =
+      typeof request.deadlineMs === 'number' && Number.isFinite(request.deadlineMs)
+        ? request.deadlineMs
+        : pipelineStartTime + 95000;
 
-    // 3. Controlled Automatic Regeneration Loop (Bounded by maxAttempts)
+    // 3. Controlled Automatic Regeneration Loop (Bounded by maxAttempts and deadline budget)
     for (let attempt = 1; attempt <= this.maxAttempts; attempt++) {
+      if (Date.now() + 2000 >= requestDeadlineMs) {
+        console.warn(`[AI Generation] Deadline budget reached before attempt ${attempt}; stopping cleanly.`);
+        break;
+      }
       console.log(`[AI Generation] Attempt ${attempt}/${this.maxAttempts} for ${request.subject} (${targetType})`);
 
       // 3a. Prepare generation payload (with retry feedback if regenerating)
@@ -260,7 +286,11 @@ export class QuestionGenerationService {
       let genResult;
       const tGenStart = Date.now();
       try {
-        genResult = await this.generateQuestion(generationPayload);
+        genResult = await this.generateQuestion(generationPayload, {
+          timeoutMs: 20000,
+          maxRetries: 1,
+          deadlineMs: requestDeadlineMs,
+        });
         generationMs += (Date.now() - tGenStart);
         lastProvider = genResult.provider || lastProvider;
         lastModel = genResult.model || lastModel;
@@ -329,6 +359,9 @@ export class QuestionGenerationService {
             requestedTopic: generationPayload.topic,
             requestedDifficulty: targetDifficulty,
             requestedConcepts: generationPayload.concepts,
+            timeoutMs: 20000,
+            maxRetries: 1,
+            deadlineMs: requestDeadlineMs,
           }
         );
         semanticVerificationMs += (Date.now() - tVerStart);
@@ -376,17 +409,6 @@ export class QuestionGenerationService {
         console.log(`[AI Generation] Attempt ${attempt} explanation repaired in-place using verifier's corrected explanation`);
         generatedQuestion.explanation = semanticResult.correctedExplanation.trim();
         semanticResult.explanationConsistent = true;
-        semanticResult.valid = true;
-      }
-
-      // If candidate is solvable, correct, and unambiguous, accept it (relaxed quality checks)
-      if (
-        !semanticResult.valid &&
-        semanticResult.questionSolvable === true &&
-        semanticResult.answerCorrect === true &&
-        !semanticResult.ambiguityDetected
-      ) {
-        console.log(`[AI Generation] Candidate is solvable and correct (relaxed quality criteria). Accepting.`);
         semanticResult.valid = true;
       }
 
@@ -551,7 +573,8 @@ export class QuestionGenerationService {
 
     const result = await this.ai.generateStructured(testPrompt, {
       temperature: 0.1,
-      timeoutMs: 30000,
+      timeoutMs: 18000,
+      maxRetries: 1,
       systemInstruction: 'You are an AI service tester. Output valid JSON matching the requested structure.',
     });
 

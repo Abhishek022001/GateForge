@@ -18,8 +18,8 @@ from ai_tutor.models import (
     IngestResponse,
     RetrievedQuestionRef,
 )
-from ai_tutor.rag_service import rag_service
-from ai_tutor.ingest import ingest_questions, get_embedding_model
+from ai_tutor.rag_service import rag_service, TutorLLMUnavailableError
+from ai_tutor.ingest import ingest_questions, get_embedding_model, normalize_subject
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
 logger = logging.getLogger("ai_tutor.main")
@@ -56,11 +56,11 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# CORS Middleware
+# CORS Middleware (never combine wildcard allow_origins with allow_credentials=True)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -107,6 +107,17 @@ async def ask_tutor(request: AskRequest) -> AskResponse:
     try:
         response = await rag_service.ask(request)
         return response
+    except TutorLLMUnavailableError as e:
+        logger.warning(f"Tutor LLM unavailable: {e}")
+        return JSONResponse(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            content={
+                "success": False,
+                "error": str(e),
+                "code": "TUTOR_LLM_UNAVAILABLE",
+                "retrieved_references": [r.model_dump() for r in e.retrieved_references],
+            },
+        )
     except Exception as e:
         logger.exception(f"Unhandled error in ask_tutor: {e}")
         raise HTTPException(
@@ -138,29 +149,30 @@ def get_supported_subjects() -> List[str]:
         result = rag_service.collection.get(include=["metadatas"])
         subjects = set()
         for meta in result.get("metadatas", []):
-            subj = meta.get("subject")
-            if subj and isinstance(subj, str) and subj.strip():
-                subjects.add(subj.strip())
+            subj = normalize_subject(meta.get("subject"))
+            if subj:
+                subjects.add(subj)
         if subjects:
             return sorted(list(subjects))
     except Exception as e:
         logger.warning(f"Could not extract subjects from ChromaDB: {e}")
-    
+
     # Standard GATE CS subjects fallback
-    return [
+    return sorted([
         "Algorithms",
+        "Compiler Design",
         "Computer Networks",
         "Computer Organization and Architecture",
+        "DBMS",
         "Data Structures",
-        "Database Management Systems",
+        "Digital Logic",
         "Discrete Mathematics",
         "Engineering Mathematics",
+        "General Aptitude",
         "Operating Systems",
+        "Programming",
         "Theory of Computation",
-        "Compiler Design",
-        "Digital Logic",
-        "General Aptitude"
-    ]
+    ])
 
 if __name__ == "__main__":
     uvicorn.run(

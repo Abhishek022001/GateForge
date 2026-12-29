@@ -3,17 +3,27 @@
  * Checkpoint 3C.4 (ESM)
  */
 
+function parseStrictBoolean(value) {
+  if (typeof value === 'boolean') return { valid: true, value };
+  if (typeof value === 'string') {
+    const normalized = value.trim().toLowerCase();
+    if (normalized === 'true') return { valid: true, value: true };
+    if (normalized === 'false') return { valid: true, value: false };
+  }
+  return { valid: false, value: undefined };
+}
+
 export function validateSemanticVerificationOutput(output) {
   const errors = [];
 
-  if (!output || typeof output !== 'object') {
+  if (!output || typeof output !== 'object' || Array.isArray(output)) {
     return {
       isValid: false,
       errors: ['Verifier output must be a valid JSON object.'],
     };
   }
 
-  const booleanFields = [
+  const requiredBooleanFields = [
     'valid',
     'questionSolvable',
     'answerCorrect',
@@ -21,32 +31,80 @@ export function validateSemanticVerificationOutput(output) {
     'conceptMatch',
     'questionTypeValid',
     'ambiguityDetected',
-    'difficultyMatch',
   ];
 
-  for (const field of booleanFields) {
-    if (typeof output[field] === 'string') {
-      output[field] = output[field].toLowerCase() === 'true';
-    } else if (typeof output[field] !== 'boolean') {
-      output[field] = Boolean(output[field]);
+  const parsedBooleans = {};
+  for (const field of requiredBooleanFields) {
+    if (output[field] === undefined || output[field] === null) {
+      errors.push(`Missing required boolean field "${field}".`);
+      continue;
+    }
+    const parsed = parseStrictBoolean(output[field]);
+    if (!parsed.valid) {
+      errors.push(`Field "${field}" must be a boolean.`);
+    } else {
+      parsedBooleans[field] = parsed.value;
     }
   }
 
-  if (!Array.isArray(output.issues)) {
-    output.issues = output.issues ? [String(output.issues)] : [];
+  // difficultyMatch is advisory per verification prompt: reject malformed values, do not fabricate if omitted
+  let parsedDifficultyMatch = undefined;
+  if (output.difficultyMatch !== undefined && output.difficultyMatch !== null) {
+    const parsed = parseStrictBoolean(output.difficultyMatch);
+    if (!parsed.valid) {
+      errors.push('Field "difficultyMatch" must be a boolean when provided.');
+    } else {
+      parsedDifficultyMatch = parsed.value;
+    }
   }
 
-  if (output.independentAnswer === undefined || output.independentAnswer === null) {
-    output.independentAnswer = output.answer || output.candidateAnswer || output.correctAnswer || 'A';
+  // issues array validation
+  let issues = [];
+  if (output.issues !== undefined && output.issues !== null) {
+    if (!Array.isArray(output.issues)) {
+      errors.push('Field "issues" must be an array of strings.');
+    } else {
+      issues = output.issues.map((item) => String(item));
+    }
   }
 
-  if (typeof output.confidence === 'string') {
+  // independentAnswer is strictly required — never fabricate fallback answers like 'A'
+  const rawIndAnswer = output.independentAnswer;
+  const hasIndAnswer =
+    rawIndAnswer !== undefined &&
+    rawIndAnswer !== null &&
+    (typeof rawIndAnswer === 'string'
+      ? rawIndAnswer.trim().length > 0
+      : Array.isArray(rawIndAnswer)
+        ? rawIndAnswer.length > 0
+        : typeof rawIndAnswer === 'number'
+          ? Number.isFinite(rawIndAnswer)
+          : true);
+
+  if (!hasIndAnswer) {
+    errors.push('Missing or empty required field "independentAnswer".');
+  }
+
+  // confidence is strictly required and must be a finite number in [0, 1] — never fabricate 0.95
+  let confidence = undefined;
+  if (output.confidence === undefined || output.confidence === null) {
+    errors.push('Missing required numeric field "confidence".');
+  } else if (typeof output.confidence === 'number') {
+    if (!Number.isFinite(output.confidence) || output.confidence < 0 || output.confidence > 1) {
+      errors.push('Field "confidence" must be a finite number between 0 and 1.');
+    } else {
+      confidence = output.confidence;
+    }
+  } else if (typeof output.confidence === 'string' && /^\s*\d+(\.\d+)?\s*$/.test(output.confidence)) {
     const parsed = parseFloat(output.confidence);
-    output.confidence = !isNaN(parsed) ? parsed : 0.95;
-  } else if (typeof output.confidence !== 'number' || isNaN(output.confidence)) {
-    output.confidence = 0.95;
+    if (!Number.isFinite(parsed) || parsed < 0 || parsed > 1) {
+      errors.push('Field "confidence" must be a finite number between 0 and 1.');
+    } else {
+      confidence = parsed;
+    }
+  } else {
+    errors.push('Field "confidence" must be a finite number between 0 and 1.');
   }
-  output.confidence = Math.max(0, Math.min(1, output.confidence));
 
   if (errors.length > 0) {
     return {
@@ -55,46 +113,48 @@ export function validateSemanticVerificationOutput(output) {
     };
   }
 
+  const correctedExplanation =
+    typeof output.correctedExplanation === 'string' && output.correctedExplanation.trim().length > 0
+      ? output.correctedExplanation.trim()
+      : null;
+
   // Integrity Check: "valid" can only be true if all required criteria pass
-  // Note: explanation is considered valid if explanationConsistent is true OR a valid correctedExplanation is supplied.
+  // Explanation is valid if explanationConsistent is true OR a valid correctedExplanation is supplied.
   const hasValidExplanation =
-    output.explanationConsistent === true ||
-    (typeof output.correctedExplanation === 'string' && output.correctedExplanation.trim().length >= 15);
+    parsedBooleans.explanationConsistent === true ||
+    (correctedExplanation !== null && correctedExplanation.length >= 15);
 
   const passesAllCriteria =
-    output.questionSolvable === true &&
-    output.answerCorrect === true &&
+    parsedBooleans.questionSolvable === true &&
+    parsedBooleans.answerCorrect === true &&
     hasValidExplanation &&
-    output.conceptMatch === true &&
-    output.questionTypeValid === true &&
-    output.ambiguityDetected === false;
+    parsedBooleans.conceptMatch === true &&
+    parsedBooleans.questionTypeValid === true &&
+    parsedBooleans.ambiguityDetected === false;
 
-  let effectiveValid = output.valid;
-  const issues = [...output.issues];
-
-  if (output.valid && !passesAllCriteria) {
+  let effectiveValid = parsedBooleans.valid;
+  if (parsedBooleans.valid && !passesAllCriteria) {
     effectiveValid = false;
     issues.push('Sanity check: "valid" was set to true despite failing one or more verification criteria.');
   }
 
   const sanitized = {
     valid: effectiveValid,
-    questionSolvable: output.questionSolvable,
-    answerCorrect: output.answerCorrect,
-    explanationConsistent: output.explanationConsistent,
-    conceptMatch: output.conceptMatch,
-    questionTypeValid: output.questionTypeValid,
-    ambiguityDetected: output.ambiguityDetected,
-    difficultyMatch: output.difficultyMatch,
+    questionSolvable: parsedBooleans.questionSolvable,
+    answerCorrect: parsedBooleans.answerCorrect,
+    explanationConsistent: parsedBooleans.explanationConsistent,
+    conceptMatch: parsedBooleans.conceptMatch,
+    questionTypeValid: parsedBooleans.questionTypeValid,
+    ambiguityDetected: parsedBooleans.ambiguityDetected,
+    difficultyMatch: parsedDifficultyMatch,
     issues,
-    independentAnswer: output.independentAnswer,
-    confidence: Number(output.confidence.toFixed(4)),
-    correctedExplanation: typeof output.correctedExplanation === 'string' && output.correctedExplanation.trim().length > 0
-      ? output.correctedExplanation.trim()
-      : null,
-    verifiedDifficulty: typeof output.verifiedDifficulty === 'string' && output.verifiedDifficulty.trim().length > 0
-      ? output.verifiedDifficulty.trim()
-      : undefined,
+    independentAnswer: rawIndAnswer,
+    confidence: Number(confidence.toFixed(4)),
+    correctedExplanation,
+    verifiedDifficulty:
+      typeof output.verifiedDifficulty === 'string' && output.verifiedDifficulty.trim().length > 0
+        ? output.verifiedDifficulty.trim()
+        : undefined,
   };
 
   return {

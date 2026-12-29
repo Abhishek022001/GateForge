@@ -20,7 +20,6 @@ export class OfficialGateSourceService {
     this.minRequestIntervalMs = 500;
     this.lastRequestTime = 0;
     this.defaultTimeoutMs = 15000;
-    this.ensureDownloadDir();
   }
 
   ensureDownloadDir() {

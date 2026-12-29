@@ -48,7 +48,9 @@ export class SemanticVerificationService {
     try {
       response = await this.ai.generateStructured(prompt, {
         temperature: 0.1,
-        timeoutMs: 50000,
+        timeoutMs: options?.timeoutMs || 20000,
+        maxRetries: options?.maxRetries ?? 1,
+        deadlineMs: options?.deadlineMs,
       });
     } catch (err) {
       if (err instanceof AIError) {

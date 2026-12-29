@@ -1,0 +1,25 @@
+# Environment & secrets
+.env
+.env.*
+*.env
+**/.env
+**/.env.*
+
+# Local/dev-only directories & artifacts
+ai_tutor
+tests
+scratch
+docs
+backend/src/data/sessions
+backend/data/sessions
+backend/data/gate_downloads
+backend/data/raw_user_qps
+backend/data/analytics_snapshot.json
+backend/public/figures
+
+# Logs & temporary files
+*.log
+**/*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db

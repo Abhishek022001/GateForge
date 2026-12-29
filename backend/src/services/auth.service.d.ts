@@ -24,14 +24,27 @@ export interface IAuthResult {
 
 export declare class AuthService {
   getConfig(): { googleClientId: string; configured: boolean };
-  verifyGoogleCredential(credential: string): Promise<any>;
-  upsertUser(profile: any): Promise<IUserProfile>;
-  createSession(user: IUserProfile): string;
+  isDemoLoginAllowed(): boolean;
+  verifyGoogleCredential(credential: string): Promise<{
+    googleId: string;
+    email: string;
+    name: string;
+    picture: string;
+    emailVerified: boolean;
+  }>;
+  upsertUser(profile: {
+    googleId: string;
+    email: string;
+    name: string;
+    picture?: string;
+  }): Promise<IUserProfile>;
+  createSession(user: IUserProfile, options?: { isDemo?: boolean; ttlMs?: number }): string;
+  createSessionAsync(user: IUserProfile, options?: { isDemo?: boolean; ttlMs?: number }): Promise<string>;
   loginWithGoogle(credential: string, customUsername?: string): Promise<IAuthResult>;
-  loginWithDemo(demoData?: { name?: string; email?: string; picture?: string }): Promise<IAuthResult>;
+  loginWithDemo(demoData?: { customUsername?: string; name?: string }): Promise<IAuthResult>;
   updateUserProfile(userId: string, updates: { name: string }): Promise<IUserProfile>;
   getUserByToken(token: string): Promise<IUserProfile | null>;
-  logout(token: string): boolean;
+  logout(token: string): Promise<boolean>;
   incrementUserStats(userId: string, statKey: keyof IUserStats, incrementBy?: number): Promise<void>;
 }
 

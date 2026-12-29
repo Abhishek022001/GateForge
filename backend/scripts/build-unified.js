@@ -17,7 +17,11 @@ const frontendCandidates = [
 const frontendDir = frontendCandidates.find((dir) => fs.existsSync(dir));
 const hasFrontendModules = frontendDir && fs.existsSync(path.join(frontendDir, 'node_modules'));
 
-if (frontendDir && hasFrontendModules && process.env.SKIP_FRONTEND_BUILD !== 'true') {
+const skipFrontendBuild =
+  process.env.SKIP_FRONTEND_BUILD === 'true' ||
+  Boolean(process.env.VERCEL);
+
+if (frontendDir && hasFrontendModules && !skipFrontendBuild) {
   console.log(`[Unified Build] Found frontend directory with dependencies at: ${frontendDir}`);
   try {
     console.log('[Unified Build] Running frontend build (Vite)...');

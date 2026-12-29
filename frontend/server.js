@@ -25,8 +25,12 @@ const server = http.createServer((req, res) => {
   const parsedUrl = new URL(req.url, `http://${req.headers.host}`);
   let pathname = parsedUrl.pathname;
 
-  // Proxy /api requests to backend server on PORT 5000 if accessed via 5173
-  if (pathname.startsWith('/api')) {
+  // Proxy API and static figure requests to backend server on PORT 5000 if accessed via 5173
+  if (
+    pathname.startsWith('/api') ||
+    pathname.startsWith('/figures') ||
+    pathname.startsWith('/static/figures')
+  ) {
     const proxyReq = http.request(
       `http://localhost:${BACKEND_PORT}${req.url}`,
       {

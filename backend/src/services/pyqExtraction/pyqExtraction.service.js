@@ -4,7 +4,6 @@
 
 import { sourceRegistry } from '../gateSources/sourceRegistry.js';
 import { officialGateSourceService } from '../gateSources/officialGateSource.js';
-import { extractPdfText } from './pdfExtractor.js';
 import { segmentQuestions } from './questionSegmenter.js';
 import { geminiExtractionFallback } from './geminiExtractionFallback.js';
 import { extractFiguresForSource } from './figureExtractor.js';
@@ -35,6 +34,7 @@ export class PyqExtractionService {
       throw new Error(`Could not read downloaded PDF buffer for source '${sourceId}'.`);
     }
 
+    const { extractPdfText } = await import('./pdfExtractor.js');
     const pdfResult = await extractPdfText(buffer);
     if (pdfResult.status === 'FAILED') {
       throw new Error(`PDF text extraction failed: ${pdfResult.error}`);

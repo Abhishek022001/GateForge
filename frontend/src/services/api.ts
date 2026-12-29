@@ -9,20 +9,47 @@ import {
   IAIPracticeSessionSubmitResponse,
 } from '../types/question';
 
+export class ApiError extends Error {
+  status?: number;
+  code?: string;
+  data?: any;
+
+  constructor(message: string, options?: { status?: number; code?: string; data?: any }) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = options?.status;
+    this.code = options?.code;
+    this.data = options?.data;
+  }
+}
+
 export const getApiBaseUrl = (): string => {
   if (typeof window !== 'undefined') {
-    // 1. Query parameter override (?api=https://my-backend.onrender.com)
-    try {
-      const urlParams = new URLSearchParams(window.location.search);
-      const apiParam = urlParams.get('api') || urlParams.get('backend');
-      if (apiParam) {
-        return apiParam.replace(/\/+$/, '');
-      }
-    } catch (_) {}
+    const hostname = window.location.hostname;
+    const isLocalDev =
+      import.meta.env.DEV ||
+      hostname === 'localhost' ||
+      hostname === '127.0.0.1' ||
+      hostname === '[::1]';
+
+    // 1. Query parameter override (?api=http://localhost:5000) — restricted to local/dev environments
+    if (isLocalDev) {
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const apiParam = urlParams.get('api') || urlParams.get('backend');
+        if (apiParam) {
+          return apiParam.replace(/\/+$/, '');
+        }
+      } catch (_) {}
+    }
 
     // 2. Global window override
     if ((window as any).__API_BASE__) {
       return ((window as any).__API_BASE__ as string).replace(/\/+$/, '');
+    }
+
+    if (window.location.protocol === 'file:') {
+      return 'http://localhost:5000';
     }
   }
   return import.meta.env.VITE_API_URL || '';
@@ -73,21 +100,40 @@ class ApiService {
     const url = `${this.getBaseUrl()}${endpoint}`;
     try {
       const response = await fetch(url, {
+        ...options,
         headers: {
           'Content-Type': 'application/json',
           ...options?.headers,
         },
-        ...options,
       });
 
+      const rawText = await response.text();
+      let parsed: any = null;
+      try {
+        parsed = rawText ? JSON.parse(rawText) : null;
+      } catch (_) {}
+
       if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(
-          errorData.error || `HTTP error! status: ${response.status} (${response.statusText})`
-        );
+        const errorMessage =
+          parsed?.error ||
+          parsed?.message ||
+          (response.status === 502 || response.status === 503 || response.status === 504
+            ? 'The service is temporarily warming up or unavailable. Please wait a moment and try again.'
+            : `HTTP error! status: ${response.status} (${response.statusText || 'Request failed'})`);
+        throw new ApiError(errorMessage, {
+          status: response.status,
+          code: parsed?.code,
+          data: parsed,
+        });
       }
 
-      return await response.json();
+      if (parsed === null) {
+        throw new ApiError('Received an invalid or empty response from the server. Please try again.', {
+          status: response.status,
+        });
+      }
+
+      return parsed as T;
     } catch (error) {
       console.error(`API Error on [${endpoint}]:`, error);
       throw error;
@@ -339,75 +385,165 @@ class ApiService {
     );
   }
 
-  async askTutor(query: string, subject?: string, top_k = 3): Promise<IAskResponse> {
+  async askTutor(
+    query: string,
+    subject?: string,
+    top_k = 3,
+    options?: {
+      signal?: AbortSignal;
+      onRetry?: (nextAttempt: number, totalAttempts: number, reason: string) => void;
+    }
+  ): Promise<IAskResponse> {
     const payload: any = { query, top_k };
     if (subject && subject !== 'All Subjects') {
       payload.subject = subject;
     }
 
     const maxRetries = 2;
+    const perAttemptTimeoutMs = 55000;
     let lastError: any = null;
 
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
+      if (options?.signal?.aborted) {
+        const abortErr = new DOMException('Request aborted', 'AbortError');
+        throw abortErr;
+      }
+
+      const attemptController = new AbortController();
+      let timedOut = false;
+      const timeoutId = setTimeout(() => {
+        timedOut = true;
+        attemptController.abort();
+      }, perAttemptTimeoutMs);
+
+      const handleExternalAbort = () => attemptController.abort();
+      options?.signal?.addEventListener('abort', handleExternalAbort, { once: true });
+
       try {
         const res = await fetch(`${this.getBaseUrl()}/api/tutor/ask`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
+          signal: attemptController.signal,
         });
 
+        const rawText = await res.text();
+        let errData: any = null;
+        try {
+          errData = rawText ? JSON.parse(rawText) : null;
+        } catch (_) {}
+
         if (!res.ok) {
-          const errData = await res.json().catch(() => ({}));
+          const parsedData = errData || {};
 
-          // If the service is warming up or experiencing cold start, wait and auto-retry
+          // Surface LLM unavailability immediately without hammering retries (preserves retrieved_references)
+          if (parsedData.code === 'TUTOR_LLM_UNAVAILABLE') {
+            throw new ApiError(
+              parsedData.error ||
+                parsedData.message ||
+                'AI generation is temporarily unavailable, but related GATE questions were found below.',
+              { status: res.status, code: parsedData.code, data: parsedData }
+            );
+          }
+
+          // Transient cold-start / gateway errors
           const isWarmingUp =
-            errData.code === 'TUTOR_SERVICE_WARMING_UP' ||
-            ((res.status === 502 || res.status === 503 || res.status === 504) && !errData.error);
+            parsedData.code === 'TUTOR_SERVICE_WARMING_UP' ||
+            ((res.status === 502 || res.status === 503) && !parsedData.error);
+          const isGatewayTimeout = res.status === 504;
 
-          if (isWarmingUp && attempt < maxRetries) {
-            await new Promise((r) => setTimeout(r, (attempt + 1) * 3500));
+          if ((isWarmingUp && attempt < maxRetries) || (isGatewayTimeout && attempt < 1)) {
+            const nextAttempt = attempt + 2;
+            options?.onRetry?.(
+              nextAttempt,
+              maxRetries + 1,
+              isGatewayTimeout ? 'timeout recovery' : 'service warming up'
+            );
+            await new Promise((resolve, reject) => {
+              const delayTimer = setTimeout(resolve, (attempt + 1) * 3000);
+              options?.signal?.addEventListener(
+                'abort',
+                () => {
+                  clearTimeout(delayTimer);
+                  reject(new DOMException('Request aborted', 'AbortError'));
+                },
+                { once: true }
+              );
+            });
             continue;
           }
 
           let msg = '';
-          if (typeof errData.error === 'string') {
-            msg = errData.error;
-            if (errData.detail && typeof errData.detail === 'string' && !msg.includes(errData.detail)) {
-              msg += ` (${errData.detail})`;
+          if (typeof parsedData.error === 'string') {
+            msg = parsedData.error;
+            if (parsedData.detail && typeof parsedData.detail === 'string' && !msg.includes(parsedData.detail)) {
+              msg += ` (${parsedData.detail})`;
             }
-          } else if (typeof errData?.error?.message === 'string') {
-            msg = errData.error.message;
-          } else if (typeof errData.message === 'string') {
-            msg = errData.message;
-          } else if (typeof errData.detail === 'string') {
-            msg = errData.detail;
-          } else if (Array.isArray(errData.detail) && errData.detail.length > 0) {
-            const item = errData.detail[0];
-            msg = typeof item === 'string' ? item : (item.msg || JSON.stringify(item));
+          } else if (typeof parsedData?.error?.message === 'string') {
+            msg = parsedData.error.message;
+          } else if (typeof parsedData.message === 'string') {
+            msg = parsedData.message;
+          } else if (typeof parsedData.detail === 'string') {
+            msg = parsedData.detail;
+          } else if (Array.isArray(parsedData.detail) && parsedData.detail.length > 0) {
+            const item = parsedData.detail[0];
+            msg = typeof item === 'string' ? item : item.msg || JSON.stringify(item);
           } else if (res.status === 502 || res.status === 503 || res.status === 504) {
-            msg = 'The AI Tutor cloud service is currently waking up or busy on Render. Please wait 15–20 seconds and ask again.';
+            msg = 'The AI Tutor service is temporarily warming up or unavailable. Please wait a moment and try again.';
           } else {
             msg = `AI Tutor request failed with HTTP ${res.status}`;
           }
-          throw new Error(msg);
+          throw new ApiError(msg, { status: res.status, code: parsedData.code, data: parsedData });
         }
 
-        return await res.json();
+        if (!errData) {
+          throw new ApiError('Received an empty response from the AI Tutor service. Please try again.', {
+            status: res.status,
+          });
+        }
+
+        return errData as IAskResponse;
       } catch (err: any) {
+        if (options?.signal?.aborted) {
+          throw err?.name === 'AbortError' ? err : new DOMException('Request aborted', 'AbortError');
+        }
+        if (timedOut) {
+          throw new ApiError(
+            'AI Tutor timed out waiting for a response. Please try again or narrow your question.',
+            { status: 504, code: 'TUTOR_TIMEOUT' }
+          );
+        }
+        if (err instanceof ApiError) {
+          throw err;
+        }
         lastError = err;
         const errMsg = (err?.message || '').toLowerCase();
         const canRetry =
           attempt < maxRetries &&
-          (errMsg.includes('waking up') || errMsg.includes('failed to fetch') || errMsg.includes('networkerror'));
+          (errMsg.includes('failed to fetch') || errMsg.includes('networkerror'));
         if (canRetry) {
-          await new Promise((r) => setTimeout(r, (attempt + 1) * 3500));
+          options?.onRetry?.(attempt + 2, maxRetries + 1, 'reconnecting');
+          await new Promise((resolve, reject) => {
+            const delayTimer = setTimeout(resolve, (attempt + 1) * 3000);
+            options?.signal?.addEventListener(
+              'abort',
+              () => {
+                clearTimeout(delayTimer);
+                reject(new DOMException('Request aborted', 'AbortError'));
+              },
+              { once: true }
+            );
+          });
           continue;
         }
         throw err;
+      } finally {
+        clearTimeout(timeoutId);
+        options?.signal?.removeEventListener('abort', handleExternalAbort);
       }
     }
 
-    throw lastError || new Error('AI Tutor request failed');
+    throw lastError || new ApiError('AI Tutor request failed');
   }
 
   async getTutorHealth(): Promise<ITutorHealth> {
@@ -520,6 +656,7 @@ export interface IUserProfile {
   email: string;
   name: string;
   picture?: string;
+  isDemo?: boolean;
   createdAt?: string;
   lastLoginAt?: string;
   stats?: {
@@ -534,6 +671,7 @@ export interface IAuthResult {
   user: IUserProfile;
   token: string;
   isDemo?: boolean;
+  error?: string;
 }
 
 export interface IAuthConfig {

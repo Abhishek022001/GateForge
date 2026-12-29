@@ -1,7 +1,61 @@
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { startTestServer, stopTestServer, getBaseUrl } from '../setup/testServer.js';
+import https from 'node:https';
+import { EventEmitter } from 'node:events';
+import { startTestServer, stopTestServer } from '../setup/testServer.js';
 import { authService } from '../../backend/src/services/auth.service.js';
+
+function withMockedHttpsGet(mockImpl, fn) {
+  const originalGet = https.get;
+  https.get = mockImpl;
+  return Promise.resolve()
+    .then(fn)
+    .finally(() => {
+      https.get = originalGet;
+    });
+}
+
+function createFakeHttpsGet({ statusCode = 200, body = '', error = null, triggerTimeout = false }) {
+  return (_url, _opts, cb) => {
+    const req = new EventEmitter();
+    req.destroy = () => {};
+    process.nextTick(() => {
+      if (triggerTimeout) {
+        req.emit('timeout');
+        return;
+      }
+      if (error) {
+        req.emit('error', error);
+        return;
+      }
+      const res = new EventEmitter();
+      res.statusCode = statusCode;
+      cb(res);
+      if (body !== '') {
+        res.emit('data', Buffer.from(body));
+      }
+      res.emit('end');
+    });
+    return req;
+  };
+}
+
+function withEnv(overrides, fn) {
+  const prev = {};
+  for (const [k, v] of Object.entries(overrides)) {
+    prev[k] = process.env[k];
+    if (v === undefined) delete process.env[k];
+    else process.env[k] = v;
+  }
+  return Promise.resolve()
+    .then(fn)
+    .finally(() => {
+      for (const [k, v] of Object.entries(prev)) {
+        if (v === undefined) delete process.env[k];
+        else process.env[k] = v;
+      }
+    });
+}
 
 describe('Authentication & Google OAuth System', () => {
   let baseUrl;
@@ -30,6 +84,19 @@ describe('Authentication & Google OAuth System', () => {
   });
 
   describe('POST /api/auth/google', () => {
+    it('should return 400 INVALID_JSON when request body is malformed JSON', async () => {
+      const res = await fetch(`${baseUrl}/api/auth/google`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: '{ malformed json',
+      });
+
+      assert.equal(res.status, 400);
+      const data = await res.json();
+      assert.equal(data.success, false);
+      assert.equal(data.code, 'INVALID_JSON');
+    });
+
     it('should return 400 when credential token is missing in non-demo mode', async () => {
       const res = await fetch(`${baseUrl}/api/auth/google`, {
         method: 'POST',
@@ -44,69 +111,231 @@ describe('Authentication & Google OAuth System', () => {
       assert.ok(data.error.includes('Google credential token is required'));
     });
 
-    it('should return 401 when invalid google credential is provided', async () => {
-      const res = await fetch(`${baseUrl}/api/auth/google`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ credential: 'invalid.bogus.jwt.token' }),
-      });
+    it('should return 401 when invalid google credential is provided (mocked tokeninfo)', async () => {
+      await withMockedHttpsGet(
+        createFakeHttpsGet({
+          statusCode: 400,
+          body: JSON.stringify({ error: 'invalid_token', error_description: 'Invalid Value' }),
+        }),
+        async () => {
+          const res = await fetch(`${baseUrl}/api/auth/google`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ credential: 'invalid.bogus.jwt.token' }),
+          });
 
-      assert.equal(res.status, 401, 'Invalid Google token should return 401');
-      const data = await res.json();
-      assert.equal(data.success, false);
-      assert.equal(data.code, 'AUTH_FAILED');
+          assert.equal(res.status, 401, 'Invalid Google token should return 401');
+          const data = await res.json();
+          assert.equal(data.success, false);
+          assert.equal(data.code, 'AUTH_FAILED');
+        }
+      );
     });
 
-    it('should support 1-click Demo Aspirant login with valid session token and profile', async () => {
-      const res = await fetch(`${baseUrl}/api/auth/google`, {
+    it('should fail closed with 503 AUTH_NOT_CONFIGURED when GOOGLE_CLIENT_ID is missing in production', async () => {
+      await withEnv({ VERCEL: '1', GOOGLE_CLIENT_ID: '' }, async () => {
+        const res = await fetch(`${baseUrl}/api/auth/google`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ credential: 'some.valid.shaped.jwt' }),
+        });
+
+        assert.equal(res.status, 503);
+        const data = await res.json();
+        assert.equal(data.success, false);
+        assert.equal(data.code, 'AUTH_NOT_CONFIGURED');
+      });
+    });
+
+    it('should reject unverified Google email and mismatched audience with 401', async () => {
+      await withEnv({ GOOGLE_CLIENT_ID: 'expected-client-id.apps.googleusercontent.com' }, async () => {
+        await withMockedHttpsGet(
+          createFakeHttpsGet({
+            statusCode: 200,
+            body: JSON.stringify({
+              sub: '12345',
+              email: 'unverified@example.com',
+              email_verified: 'false',
+              aud: 'expected-client-id.apps.googleusercontent.com',
+            }),
+          }),
+          async () => {
+            const res = await fetch(`${baseUrl}/api/auth/google`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ credential: 'token-unverified' }),
+            });
+            assert.equal(res.status, 401);
+            const data = await res.json();
+            assert.equal(data.code, 'EMAIL_NOT_VERIFIED');
+          }
+        );
+
+        await withMockedHttpsGet(
+          createFakeHttpsGet({
+            statusCode: 200,
+            body: JSON.stringify({
+              sub: '12345',
+              email: 'verified@example.com',
+              email_verified: 'true',
+              aud: 'wrong-client-id.apps.googleusercontent.com',
+            }),
+          }),
+          async () => {
+            const res = await fetch(`${baseUrl}/api/auth/google`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ credential: 'token-wrong-aud' }),
+            });
+            assert.equal(res.status, 401);
+            const data = await res.json();
+            assert.equal(data.code, 'AUTH_FAILED');
+          }
+        );
+      });
+    });
+
+    it('should map upstream Google tokeninfo 500, network error, and timeout to 503', async () => {
+      await withEnv({ GOOGLE_CLIENT_ID: 'expected-client-id.apps.googleusercontent.com' }, async () => {
+        await withMockedHttpsGet(createFakeHttpsGet({ statusCode: 500, body: 'Server Error' }), async () => {
+          const res = await fetch(`${baseUrl}/api/auth/google`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ credential: 'token-500' }),
+          });
+          assert.equal(res.status, 503);
+          const data = await res.json();
+          assert.equal(data.code, 'AUTH_UPSTREAM_UNAVAILABLE');
+        });
+
+        await withMockedHttpsGet(createFakeHttpsGet({ error: new Error('ECONNRESET') }), async () => {
+          const res = await fetch(`${baseUrl}/api/auth/google`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ credential: 'token-neterr' }),
+          });
+          assert.equal(res.status, 503);
+          const data = await res.json();
+          assert.equal(data.code, 'AUTH_UPSTREAM_UNAVAILABLE');
+        });
+
+        await withMockedHttpsGet(createFakeHttpsGet({ triggerTimeout: true }), async () => {
+          const res = await fetch(`${baseUrl}/api/auth/google`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ credential: 'token-timeout' }),
+          });
+          assert.equal(res.status, 503);
+          const data = await res.json();
+          assert.equal(data.code, 'AUTH_UPSTREAM_TIMEOUT');
+        });
+      });
+    });
+
+    it('should block demo login with 403 DEMO_LOGIN_DISABLED when VERCEL=1', async () => {
+      await withEnv({ VERCEL: '1', ALLOW_DEMO_LOGIN: undefined }, async () => {
+        const res = await fetch(`${baseUrl}/api/auth/google`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ isDemo: true, customUsername: 'BlockedDemo' }),
+        });
+
+        assert.equal(res.status, 403);
+        const data = await res.json();
+        assert.equal(data.success, false);
+        assert.equal(data.code, 'DEMO_LOGIN_DISABLED');
+      });
+    });
+
+    it('should allow demo login when VERCEL=1 and ALLOW_DEMO_LOGIN=true', async () => {
+      await withEnv({ VERCEL: '1', ALLOW_DEMO_LOGIN: 'true' }, async () => {
+        const res = await fetch(`${baseUrl}/api/auth/google`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ isDemo: true, customUsername: 'AllowedDemoUser' }),
+        });
+
+        assert.equal(res.status, 200);
+        const data = await res.json();
+        assert.equal(data.success, true);
+        assert.equal(data.user.name, 'AllowedDemoUser');
+        assert.match(data.user.email, /^demo-[0-9a-f]+@demo\.gateforge\.local$/);
+      });
+    });
+
+    it('should isolate demo accounts and ignore arbitrary client email and picture', async () => {
+      const res1 = await fetch(`${baseUrl}/api/auth/google`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           isDemo: true,
           demoUser: {
             name: 'Test GATE CS Aspirant',
-            email: 'aspirant.test@gateforge.ai',
+            email: 'spoofed.admin@gateforge.ai',
+            picture: 'https://evil.example/avatar.png',
           },
         }),
       });
 
-      assert.equal(res.status, 200, 'Demo login should return 200');
-      const data = await res.json();
-      assert.equal(data.success, true);
-      assert.ok(data.token, 'Session token should be returned');
-      assert.ok(data.token.startsWith('gf_auth_'), 'Token should use gf_auth_ prefix');
-      assert.ok(data.user, 'User profile should be present');
-      assert.equal(data.user.email, 'aspirant.test@gateforge.ai');
-      assert.equal(data.user.name, 'Test GATE CS Aspirant');
-      assert.equal(data.isDemo, true);
+      assert.equal(res1.status, 200, 'Demo login should return 200');
+      const data1 = await res1.json();
+      assert.equal(data1.success, true);
+      assert.ok(data1.token.startsWith('gf_auth_'), 'Token should use gf_auth_ prefix');
+      assert.equal(data1.user.name, 'Test GATE CS Aspirant');
+      assert.match(data1.user.email, /^demo-[0-9a-f]+@demo\.gateforge\.local$/);
+      assert.notEqual(data1.user.email, 'spoofed.admin@gateforge.ai');
+      assert.equal(data1.user.picture, '');
+      assert.equal(data1.isDemo, true);
+
+      const res2 = await fetch(`${baseUrl}/api/auth/google`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          isDemo: true,
+          customUsername: 'SecondIsolatedUser',
+        }),
+      });
+      assert.equal(res2.status, 200);
+      const data2 = await res2.json();
+      assert.notEqual(data1.user.id, data2.user.id, 'Demo users must not share an account');
+      assert.notEqual(data1.user.email, data2.user.email, 'Demo emails must be isolated');
 
       // Save for subsequent tests
-      demoToken = data.token;
-      demoUser = data.user;
+      demoToken = data1.token;
+      demoUser = data1.user;
     });
 
-    it('should support choosing a custom username during login', async () => {
+    it('should support choosing a custom username and stripping control characters', async () => {
       const res = await fetch(`${baseUrl}/api/auth/google`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           isDemo: true,
-          customUsername: 'Air1Aspirant',
-          demoUser: {
-            name: 'Default Google Name',
-            email: 'air1@gateforge.ai',
-          },
+          customUsername: 'Air1\u0000\u0007   Aspirant\n',
         }),
       });
 
       assert.equal(res.status, 200);
       const data = await res.json();
       assert.equal(data.success, true);
-      assert.equal(data.user.name, 'Air1Aspirant', 'Custom username should override default name');
+      assert.equal(data.user.name, 'Air1 Aspirant');
 
-      // Update demo session reference
       demoToken = data.token;
       demoUser = data.user;
+    });
+
+    it('should reject 1-char, 51-char, and non-string customUsername with 400 INVALID_USERNAME', async () => {
+      const badValues = ['a', 'x'.repeat(51), 12345, ['ab'], { name: 'ab' }];
+      for (const bad of badValues) {
+        const res = await fetch(`${baseUrl}/api/auth/google`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ isDemo: true, customUsername: bad }),
+        });
+        assert.equal(res.status, 400, `Expected 400 for customUsername=${JSON.stringify(bad)}`);
+        const data = await res.json();
+        assert.equal(data.code, 'INVALID_USERNAME');
+      }
     });
   });
 
@@ -131,6 +360,16 @@ describe('Authentication & Google OAuth System', () => {
       assert.equal(data.code, 'INVALID_SESSION');
     });
 
+    it('should return 401 when session token has expired', async () => {
+      const expiredToken = authService.createSession(demoUser, { isDemo: true, ttlMs: -1000 });
+      const res = await fetch(`${baseUrl}/api/auth/me`, {
+        headers: { Authorization: `Bearer ${expiredToken}` },
+      });
+      assert.equal(res.status, 401);
+      const data = await res.json();
+      assert.equal(data.code, 'INVALID_SESSION');
+    });
+
     it('should return 200 with authenticated user profile when valid token supplied', async () => {
       assert.ok(demoToken, 'Demo token should be established');
       const res = await fetch(`${baseUrl}/api/auth/me`, {
@@ -148,7 +387,7 @@ describe('Authentication & Google OAuth System', () => {
   });
 
   describe('PATCH /api/auth/profile', () => {
-    it('should update user display name and return updated profile', async () => {
+    it('should update user display name, strip control chars, and return updated profile', async () => {
       assert.ok(demoToken, 'Demo token should be established');
       const res = await fetch(`${baseUrl}/api/auth/profile`, {
         method: 'PATCH',
@@ -156,7 +395,7 @@ describe('Authentication & Google OAuth System', () => {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${demoToken}`,
         },
-        body: JSON.stringify({ name: 'Custom GATE Topper' }),
+        body: JSON.stringify({ name: 'Custom\u0000  GATE\tTopper' }),
       });
 
       assert.equal(res.status, 200);
@@ -164,7 +403,6 @@ describe('Authentication & Google OAuth System', () => {
       assert.equal(data.success, true);
       assert.equal(data.user.name, 'Custom GATE Topper');
 
-      // Verify me endpoint also returns updated name
       const meRes = await fetch(`${baseUrl}/api/auth/me`, {
         headers: { Authorization: `Bearer ${demoToken}` },
       });
@@ -172,21 +410,24 @@ describe('Authentication & Google OAuth System', () => {
       assert.equal(meData.user.name, 'Custom GATE Topper');
     });
 
-    it('should reject invalid or empty username with 400', async () => {
+    it('should reject empty, 1-char, 51-char, and non-string usernames with 400 INVALID_USERNAME', async () => {
       assert.ok(demoToken);
-      const res = await fetch(`${baseUrl}/api/auth/profile`, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${demoToken}`,
-        },
-        body: JSON.stringify({ name: '   ' }),
-      });
+      const badNames = ['   ', 'a', 'z'.repeat(51), 999, ['abc'], { a: 1 }, null];
+      for (const bad of badNames) {
+        const res = await fetch(`${baseUrl}/api/auth/profile`, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${demoToken}`,
+          },
+          body: JSON.stringify({ name: bad }),
+        });
 
-      assert.equal(res.status, 400);
-      const data = await res.json();
-      assert.equal(data.success, false);
-      assert.equal(data.code, 'INVALID_USERNAME');
+        assert.equal(res.status, 400, `Expected 400 for name=${JSON.stringify(bad)}`);
+        const data = await res.json();
+        assert.equal(data.success, false);
+        assert.equal(data.code, 'INVALID_USERNAME');
+      }
     });
   });
 
@@ -203,7 +444,6 @@ describe('Authentication & Google OAuth System', () => {
       const logoutData = await logoutRes.json();
       assert.equal(logoutData.success, true);
 
-      // Verify token is now invalidated
       const meRes = await fetch(`${baseUrl}/api/auth/me`, {
         headers: { Authorization: `Bearer ${demoToken}` },
       });
@@ -227,7 +467,6 @@ describe('Authentication & Google OAuth System', () => {
 
     it('incrementUserStats should update user question and session counters', async () => {
       const demoResult = await authService.loginWithDemo({
-        email: 'stats.test@gateforge.ai',
         name: 'Stats Student',
       });
 

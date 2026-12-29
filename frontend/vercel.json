@@ -2,7 +2,11 @@
   "rewrites": [
     {
       "source": "/api/:match*",
-      "destination": "https://gateforge-backend.onrender.com/api/:match*"
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/health",
+      "destination": "/api/index.js"
     },
     {
       "source": "/(.*)",

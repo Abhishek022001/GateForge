@@ -1,5 +1,6 @@
 import http from 'node:http';
 import https from 'node:https';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,7 +25,8 @@ import { pyqExtractionService } from './services/pyqExtraction/pyqExtraction.ser
 import { pyqValidationService } from './services/pyqExtraction/pyqValidation.service.js';
 import { officialPyqImportService } from './services/pyqExtraction/officialPyqImport.service.js';
 import { pyqEnrichmentService } from './services/pyqExtraction/pyqEnrichment.service.js';
-import { practiceSessionService } from './services/ai/practiceSession.service.js';
+import { practiceSessionService, isValidSessionId } from './services/ai/practiceSession.service.js';
+import { tutorService } from './services/ai/tutor.service.js';
 import { analyticsService } from './services/analytics.service.js';
 import { connectToDatabase } from './config/db.js';
 import { AIError } from './services/ai/ai.interface.js';
@@ -38,11 +40,13 @@ const __dirname = path.dirname(__filename);
 class QuestionDatabase {
   constructor() {
     this.questions = new Map();
+    this.version = 0;
     this.seedIfEmpty();
   }
 
   seedIfEmpty() {
     this.questions.clear();
+    this.version++;
     for (const q of SEED_QUESTIONS) {
       this.questions.set(q.id, {
         ...q,
@@ -203,6 +207,7 @@ class QuestionDatabase {
       updatedAt: new Date().toISOString(),
     };
     this.questions.set(id, question);
+    this.version++;
     return question;
   }
 
@@ -215,6 +220,7 @@ class QuestionDatabase {
       updatedAt: new Date().toISOString(),
     };
     this.questions.set(id, updated);
+    this.version++;
     return updated;
   }
 
@@ -225,26 +231,115 @@ class QuestionDatabase {
 
 const db = new QuestionDatabase();
 
+// Environment & Auth Helpers
+function isProdEnv() {
+  return process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL);
+}
+
+function isAdminAuthorized(req) {
+  const configuredKey = (process.env.ADMIN_API_KEY || '').trim();
+  if (!configuredKey) return false;
+  const rawHeader = req.headers['x-admin-api-key'];
+  const providedKey = typeof rawHeader === 'string' ? rawHeader.trim() : '';
+  if (!providedKey) return false;
+  const a = Buffer.from(configuredKey, 'utf8');
+  const b = Buffer.from(providedKey, 'utf8');
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
+function requireProdOrAdmin(req, res, routeLabel) {
+  if (!isProdEnv()) return true;
+  const configuredKey = (process.env.ADMIN_API_KEY || '').trim();
+  if (!configuredKey) {
+    res.writeHead(403, { 'Content-Type': 'application/json' });
+    res.end(
+      JSON.stringify({
+        success: false,
+        error: `The ${routeLabel} endpoint is disabled in production mode.`,
+        code: 'ENDPOINT_DISABLED_IN_PRODUCTION',
+      })
+    );
+    return false;
+  }
+  if (!isAdminAuthorized(req)) {
+    res.writeHead(401, { 'Content-Type': 'application/json' });
+    res.end(
+      JSON.stringify({
+        success: false,
+        error: 'Valid x-admin-api-key header is required.',
+        code: 'UNAUTHORIZED',
+      })
+    );
+    return false;
+  }
+  return true;
+}
+
+function safeDecodeURIComponent(value) {
+  try {
+    return { ok: true, value: decodeURIComponent(value) };
+  } catch (_) {
+    return { ok: false, value: '' };
+  }
+}
+
+function getClientIp(req) {
+  if (process.env.NODE_ENV === 'test' && req.headers['x-test-client-ip']) {
+    return String(req.headers['x-test-client-ip']).trim();
+  }
+  const xff = req.headers['x-forwarded-for'];
+  if (xff) {
+    const first = String(xff).split(',')[0].trim();
+    if (first) return first;
+  }
+  return (req.headers['x-real-ip'] || req.socket?.remoteAddress || 'unknown').toString();
+}
+
 // CORS Headers Helper
 function setCorsHeaders(res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, x-session-id');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, x-session-id, x-admin-api-key');
 }
 
 // Security: Strict upper bound on request body size (default 2MB)
 const MAX_BODY_SIZE_BYTES = parseInt(process.env.MAX_BODY_SIZE_BYTES || '2097152', 10) || 2097152;
 
-// Security: In-Memory Sliding Window Rate Limiter for Expensive AI Endpoints
+// Security: Bounded In-Memory Sliding Window Rate Limiter for Expensive AI Endpoints
 class SimpleRateLimiter {
-  constructor(windowMs = 60000, maxRequests = 20) {
+  constructor(windowMs = 60000, maxRequests = 20, maxClients = 10000) {
     this.windowMs = windowMs;
     this.maxRequests = maxRequests;
+    this.maxClients = maxClients;
     this.clients = new Map();
+  }
+
+  prune(now) {
+    for (const [key, timestamps] of this.clients.entries()) {
+      const recent = timestamps.filter((t) => now - t < this.windowMs);
+      if (recent.length === 0) {
+        this.clients.delete(key);
+      } else {
+        this.clients.set(key, recent);
+      }
+    }
+    if (this.clients.size >= this.maxClients) {
+      const excess = this.clients.size - this.maxClients + 1;
+      let removed = 0;
+      for (const k of this.clients.keys()) {
+        this.clients.delete(k);
+        removed++;
+        if (removed >= excess) break;
+      }
+    }
   }
 
   isRateLimited(clientId) {
     const now = Date.now();
+    if (this.clients.size > 1000) {
+      this.prune(now);
+    }
     const clientRecord = this.clients.get(clientId) || [];
     const recent = clientRecord.filter((t) => now - t < this.windowMs);
 
@@ -261,71 +356,103 @@ class SimpleRateLimiter {
 
 const aiRateLimiter = new SimpleRateLimiter(60000, 20);
 
-// JSON Body Parser Helper with strict size bounds
+function rejectPayloadTooLarge(res, maxSizeBytes, reject) {
+  const err = new Error(`Payload too large. Maximum allowed request body size is ${maxSizeBytes} bytes.`);
+  err.statusCode = 413;
+  err.status = 413;
+  err.code = 'PAYLOAD_TOO_LARGE';
+  if (res && !res.headersSent) {
+    res.writeHead(413, { 'Content-Type': 'application/json', 'Connection': 'close' });
+    res.end(
+      JSON.stringify({
+        success: false,
+        error: err.message,
+        code: 'PAYLOAD_TOO_LARGE',
+      })
+    );
+  }
+  reject(err);
+}
+
+// JSON Body Parser Helper with strict size bounds & serverless pre-parsed body support
 function parseJsonBody(req, res = null, maxSizeBytes = MAX_BODY_SIZE_BYTES) {
   return new Promise((resolve, reject) => {
+    if (req.body !== undefined) {
+      if (typeof req.body === 'string') {
+        if (Buffer.byteLength(req.body, 'utf8') > maxSizeBytes) {
+          return rejectPayloadTooLarge(res, maxSizeBytes, reject);
+        }
+        if (!req.body.trim()) return resolve({});
+        try {
+          return resolve(JSON.parse(req.body));
+        } catch (_) {
+          const parseErr = new Error('Invalid JSON format.');
+          parseErr.statusCode = 400;
+          parseErr.status = 400;
+          parseErr.code = 'INVALID_JSON';
+          return reject(parseErr);
+        }
+      }
+      if (Buffer.isBuffer(req.body)) {
+        if (req.body.length > maxSizeBytes) {
+          return rejectPayloadTooLarge(res, maxSizeBytes, reject);
+        }
+        const text = req.body.toString('utf8');
+        if (!text.trim()) return resolve({});
+        try {
+          return resolve(JSON.parse(text));
+        } catch (_) {
+          const parseErr = new Error('Invalid JSON format.');
+          parseErr.statusCode = 400;
+          parseErr.status = 400;
+          parseErr.code = 'INVALID_JSON';
+          return reject(parseErr);
+        }
+      }
+      const parsedObj = req.body || {};
+      try {
+        if (Buffer.byteLength(JSON.stringify(parsedObj), 'utf8') > maxSizeBytes) {
+          return rejectPayloadTooLarge(res, maxSizeBytes, reject);
+        }
+      } catch (_) {}
+      return resolve(parsedObj);
+    }
+
     const contentLengthHeader = req.headers['content-length'];
     if (contentLengthHeader) {
       const contentLength = parseInt(contentLengthHeader, 10);
       if (!isNaN(contentLength) && contentLength > maxSizeBytes) {
-        const err = new Error(`Payload too large. Maximum allowed request body size is ${maxSizeBytes} bytes.`);
-        err.statusCode = 413;
-        err.status = 413;
-        err.code = 'PAYLOAD_TOO_LARGE';
-        if (res && !res.headersSent) {
-          res.writeHead(413, { 'Content-Type': 'application/json', 'Connection': 'close' });
-          res.end(
-            JSON.stringify({
-              success: false,
-              error: err.message,
-              code: 'PAYLOAD_TOO_LARGE',
-            })
-          );
-        }
-        reject(err);
-        return;
+        return rejectPayloadTooLarge(res, maxSizeBytes, reject);
       }
     }
 
-    let body = '';
+    const chunks = [];
     let receivedBytes = 0;
     let aborted = false;
 
     req.on('data', (chunk) => {
       if (aborted) return;
-      receivedBytes += chunk.length;
+      const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+      receivedBytes += buf.length;
       if (receivedBytes > maxSizeBytes) {
         aborted = true;
-        const err = new Error(`Payload too large. Maximum allowed request body size is ${maxSizeBytes} bytes.`);
-        err.statusCode = 413;
-        err.status = 413;
-        err.code = 'PAYLOAD_TOO_LARGE';
-        if (res && !res.headersSent) {
-          res.writeHead(413, { 'Content-Type': 'application/json', 'Connection': 'close' });
-          res.end(
-            JSON.stringify({
-              success: false,
-              error: err.message,
-              code: 'PAYLOAD_TOO_LARGE',
-            })
-          );
-        }
-        req.destroy();
-        reject(err);
+        if (typeof req.pause === 'function') req.pause();
+        rejectPayloadTooLarge(res, maxSizeBytes, reject);
         return;
       }
-      body += chunk.toString();
+      chunks.push(buf);
     });
 
     req.on('end', () => {
       if (aborted) return;
+      const body = Buffer.concat(chunks).toString('utf8');
       if (!body.trim()) {
         resolve({});
         return;
       }
       try {
         resolve(JSON.parse(body));
-      } catch (err) {
+      } catch (_) {
         const parseErr = new Error('Invalid JSON format.');
         parseErr.statusCode = 400;
         parseErr.status = 400;
@@ -374,6 +501,21 @@ function proxyToTutorService(req, res, urlObj) {
     ...req.headers,
     host: targetBase.host,
   };
+  delete forwardedHeaders.authorization;
+  delete forwardedHeaders.Authorization;
+  delete forwardedHeaders['x-admin-api-key'];
+
+  let preParsedPayload = null;
+  if (req.body !== undefined) {
+    if (Buffer.isBuffer(req.body)) {
+      preParsedPayload = req.body;
+    } else if (typeof req.body === 'string') {
+      preParsedPayload = Buffer.from(req.body, 'utf8');
+    } else {
+      preParsedPayload = Buffer.from(JSON.stringify(req.body), 'utf8');
+    }
+    forwardedHeaders['content-length'] = String(preParsedPayload.length);
+  }
 
   const options = {
     hostname: targetBase.hostname,
@@ -385,35 +527,41 @@ function proxyToTutorService(req, res, urlObj) {
   };
 
   const proxyReq = transport.request(options, (proxyRes) => {
-    setCorsHeaders(res);
     if (proxyRes.statusCode === 502 || proxyRes.statusCode === 503) {
+      proxyRes.resume();
+      if (res.headersSent) return;
       res.writeHead(503, { 'Content-Type': 'application/json' });
       return res.end(
         JSON.stringify({
           success: false,
-          error: 'The AI Tutor cloud service is currently waking up or initializing on Render. Please wait 15-30 seconds and try your question again.',
+          error: 'The AI Tutor cloud service is currently waking up or initializing. Please wait 15-30 seconds and try your question again.',
           code: 'TUTOR_SERVICE_WARMING_UP',
         })
       );
     }
-    res.writeHead(proxyRes.statusCode, proxyRes.headers);
+    const cleanHeaders = { ...proxyRes.headers };
+    for (const h of Object.keys(cleanHeaders)) {
+      if (h.toLowerCase().startsWith('access-control-')) {
+        delete cleanHeaders[h];
+      }
+    }
+    res.writeHead(proxyRes.statusCode, cleanHeaders);
     proxyRes.pipe(res);
   });
 
   proxyReq.on('error', (err) => {
     if (res.headersSent) return;
-    setCorsHeaders(res);
     res.writeHead(503, { 'Content-Type': 'application/json' });
     const isLocal = ['localhost', '127.0.0.1', '0.0.0.0'].includes(targetBase.hostname);
     const errorMsg = isLocal
-      ? 'AI Tutor service is not connected. In Render, please set the TUTOR_SERVICE_URL environment variable in your gateforge Node service to point to your gateforge-tutor service (e.g. https://gateforge-tutor.onrender.com).'
-      : 'AI Tutor service is currently offline or unreachable. Please verify gateforge-tutor is live on Render.';
+      ? 'AI Tutor service is not connected. Set TUTOR_SERVICE_URL or unset it to use the built-in Node RAG tutor.'
+      : 'AI Tutor service is currently offline or unreachable.';
     res.end(
       JSON.stringify({
         success: false,
         error: errorMsg,
         code: 'TUTOR_SERVICE_OFFLINE',
-        detail: err.message,
+        ...(isProdEnv() ? {} : { detail: err.message }),
       })
     );
   });
@@ -421,7 +569,6 @@ function proxyToTutorService(req, res, urlObj) {
   proxyReq.on('timeout', () => {
     proxyReq.destroy();
     if (res.headersSent) return;
-    setCorsHeaders(res);
     res.writeHead(504, { 'Content-Type': 'application/json' });
     res.end(
       JSON.stringify({
@@ -432,11 +579,21 @@ function proxyToTutorService(req, res, urlObj) {
     );
   });
 
-  req.pipe(proxyReq);
+  if (preParsedPayload !== null) {
+    if (preParsedPayload.length > 0 && req.method !== 'GET' && req.method !== 'HEAD') {
+      proxyReq.write(preParsedPayload);
+    }
+    proxyReq.end();
+  } else {
+    req.pipe(proxyReq);
+  }
 }
 
-// Keep-Alive Heartbeat: Pings remote AI Tutor service every 10 minutes to prevent cloud free-tier spin-down
+// Keep-Alive Heartbeat: Disabled by default so free-tier instances can scale to zero without draining monthly hours
 function initTutorHeartbeat() {
+  if (process.env.ENABLE_TUTOR_HEARTBEAT !== 'true' || process.env.VERCEL) {
+    return;
+  }
   const serviceUrlStr = process.env.TUTOR_SERVICE_URL;
   if (!serviceUrlStr) return;
 
@@ -480,8 +637,8 @@ function initTutorHeartbeat() {
   } catch (_) {}
 }
 
-// HTTP Server Handler
-const server = http.createServer(async (req, res) => {
+// HTTP Request Handler (Shared by standalone Node server and Vercel Serverless entrypoint)
+export async function requestHandler(req, res) {
   setCorsHeaders(res);
 
   if (req.method === 'OPTIONS') {
@@ -504,35 +661,173 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  const urlObj = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
-  const pathname = urlObj.pathname;
-  console.log(`[API] ${req.method} ${pathname}`);
-
-  // Proxy /api/tutor/* requests to Python FastAPI Tutor Service
-  if (pathname.startsWith('/api/tutor/')) {
-    proxyToTutorService(req, res, urlObj);
-    return;
-  }
-
-  // Static Figures Route
-  if (req.method === 'GET' && (pathname.startsWith('/figures/') || pathname.startsWith('/static/figures/'))) {
-    const filename = path.basename(pathname);
-    const figuresDir = path.resolve(__dirname, '../public/figures');
-    const figPath = path.join(figuresDir, filename);
-    if (fs.existsSync(figPath) && fs.statSync(figPath).isFile()) {
-      res.writeHead(200, {
-        'Content-Type': 'image/png',
-        'Cache-Control': 'public, max-age=86400',
-        'Access-Control-Allow-Origin': '*',
-      });
-      fs.createReadStream(figPath).pipe(res);
+  try {
+    let urlObj;
+    try {
+      urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+    } catch (_) {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'Malformed request URL.', code: 'INVALID_URI' }));
       return;
-    } else {
+    }
+    const pathname = urlObj.pathname;
+    console.log(`[API] ${req.method} ${pathname}`);
+
+    // AI Tutor Routing: Use built-in Node RAG Engine unless external TUTOR_SERVICE_URL is explicitly configured
+    if (pathname.startsWith('/api/tutor/')) {
+      if (process.env.TUTOR_SERVICE_URL || process.env.TUTOR_FORCE_PROXY === 'true') {
+        proxyToTutorService(req, res, urlObj);
+        return;
+      }
+
+      if (req.method === 'GET' && pathname === '/api/tutor/health') {
+        const health = tutorService.getHealth(db);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify(health));
+        return;
+      }
+
+      if (req.method === 'GET' && pathname === '/api/tutor/subjects') {
+        const subjects = tutorService.getSubjects(db);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify(subjects));
+        return;
+      }
+
+      if (req.method === 'POST' && pathname === '/api/tutor/ask') {
+        if (aiRateLimiter.isRateLimited(getClientIp(req))) {
+          res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': '60' });
+          res.end(
+            JSON.stringify({
+              success: false,
+              error: 'Rate limit exceeded: Maximum 20 AI requests per minute. Please try again shortly.',
+              code: 'RATE_LIMIT_EXCEEDED',
+            })
+          );
+          return;
+        }
+        try {
+          const body = await parseJsonBody(req, res);
+          if (typeof body?.query !== 'string') {
+            res.writeHead(400, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ success: false, error: 'Query must be a string between 3 and 1500 characters.', code: 'INVALID_QUERY' }));
+            return;
+          }
+          const query = body.query.trim();
+          if (query.length < 3 || query.length > 1500) {
+            res.writeHead(400, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ success: false, error: 'Query must be between 3 and 1500 characters.', code: 'INVALID_QUERY' }));
+            return;
+          }
+
+          let topK = 3;
+          if (body.top_k !== undefined && body.top_k !== null) {
+            if (typeof body.top_k !== 'number' || !Number.isInteger(body.top_k) || body.top_k < 1 || body.top_k > 5) {
+              res.writeHead(400, { 'Content-Type': 'application/json' });
+              res.end(JSON.stringify({ success: false, error: 'Field "top_k" must be an integer between 1 and 5.', code: 'INVALID_TOP_K' }));
+              return;
+            }
+            topK = body.top_k;
+          }
+
+          const subject = typeof body.subject === 'string' && body.subject.trim() ? body.subject.trim() : null;
+          const result = await tutorService.ask(db, {
+            query,
+            subject,
+            top_k: topK,
+          });
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify(result));
+        } catch (err) {
+          if (res.headersSent) return;
+          const status = err.statusCode || err.status || (err instanceof AIError ? err.status : 500);
+          const code = err.code || (err instanceof AIError ? err.code : 'TUTOR_ERROR');
+          const refs = err.retrieved_references ?? err.retrievedReferences ?? err.details?.retrieved_references;
+          const payload = {
+            success: false,
+            error: err.message || 'Tutor request failed.',
+            code,
+            ...(Array.isArray(refs) && (status === 502 || status === 503) ? { retrieved_references: refs } : {}),
+          };
+          res.writeHead(status, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify(payload));
+        }
+        return;
+      }
+
+      if (req.method === 'POST' && pathname === '/api/tutor/ingest') {
+        if (!requireProdOrAdmin(req, res, '/api/tutor/ingest')) return;
+        if (aiRateLimiter.isRateLimited(getClientIp(req))) {
+          res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': '60' });
+          res.end(
+            JSON.stringify({
+              success: false,
+              error: 'Rate limit exceeded. Please try again shortly.',
+              code: 'RATE_LIMIT_EXCEEDED',
+            })
+          );
+          return;
+        }
+        const report = tutorService.buildIndex(db);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify(report));
+        return;
+      }
+
+      res.writeHead(404, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: `Unknown tutor endpoint: ${pathname}` }));
+      return;
+    }
+
+    // Static Figures Route (local/standalone fallback; Vercel CDN serves frontend/public/figures directly)
+    if ((req.method === 'GET' || req.method === 'HEAD') && (pathname.startsWith('/figures/') || pathname.startsWith('/static/figures/'))) {
+      const decoded = safeDecodeURIComponent(pathname);
+      if (!decoded.ok) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Malformed figure path.', code: 'INVALID_URI' }));
+        return;
+      }
+      const filename = path.basename(decoded.value);
+      const figuresDir = path.resolve(__dirname, '../public/figures');
+      const figPath = path.resolve(figuresDir, filename);
+      if (
+        figPath.startsWith(figuresDir + path.sep) &&
+        fs.existsSync(figPath) &&
+        fs.statSync(figPath).isFile()
+      ) {
+        const ext = path.extname(figPath).toLowerCase();
+        const figMimeTypes = {
+          '.png': 'image/png',
+          '.jpg': 'image/jpeg',
+          '.jpeg': 'image/jpeg',
+          '.gif': 'image/gif',
+          '.svg': 'image/svg+xml',
+          '.webp': 'image/webp',
+        };
+        res.writeHead(200, {
+          'Content-Type': figMimeTypes[ext] || 'application/octet-stream',
+          'Cache-Control': 'public, max-age=86400',
+        });
+        if (req.method === 'HEAD') {
+          res.end();
+          return;
+        }
+        const stream = fs.createReadStream(figPath);
+        stream.on('error', () => {
+          if (!res.headersSent) {
+            res.writeHead(404, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ success: false, error: 'Figure not found' }));
+          } else {
+            res.end();
+          }
+        });
+        stream.pipe(res);
+        return;
+      }
       res.writeHead(404, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ success: false, error: 'Figure not found' }));
       return;
     }
-  }
 
   // Health Endpoint (Keep-alive pings & uptime monitoring)
   if ((req.method === 'GET' || req.method === 'HEAD') && (pathname === '/api/health' || pathname === '/health')) {
@@ -573,14 +868,24 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'POST' && pathname === '/api/auth/google') {
     try {
       const body = await parseJsonBody(req, res);
-      const customUsername = (body?.customUsername || body?.username || '').trim();
+      const rawCustomUsername = body?.customUsername !== undefined ? body.customUsername : body?.username;
+      if (rawCustomUsername !== undefined && rawCustomUsername !== null && typeof rawCustomUsername !== 'string') {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(
+          JSON.stringify({
+            success: false,
+            error: 'Username must be a string between 2 and 50 characters.',
+            code: 'INVALID_USERNAME',
+          })
+        );
+        return;
+      }
+      const customUsername = typeof rawCustomUsername === 'string' ? rawCustomUsername.trim() : '';
 
       if (body?.isDemo) {
-        const demoUser = { ...(body?.demoUser || {}) };
-        if (customUsername) {
-          demoUser.name = customUsername;
-        }
-        const result = await authService.loginWithDemo(demoUser);
+        const result = await authService.loginWithDemo({
+          customUsername: customUsername || (typeof body?.demoUser?.name === 'string' ? body.demoUser.name : undefined),
+        });
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify(result));
         return;
@@ -603,12 +908,14 @@ const server = http.createServer(async (req, res) => {
       res.end(JSON.stringify(result));
     } catch (err) {
       if (res.headersSent) return;
-      res.writeHead(401, { 'Content-Type': 'application/json' });
+      const status = err.statusCode || err.status || 401;
+      const code = err.code || 'AUTH_FAILED';
+      res.writeHead(status, { 'Content-Type': 'application/json' });
       res.end(
         JSON.stringify({
           success: false,
           error: err.message || 'Google authentication failed.',
-          code: 'AUTH_FAILED',
+          code,
         })
       );
     }
@@ -633,7 +940,13 @@ const server = http.createServer(async (req, res) => {
       }
 
       const body = await parseJsonBody(req, res);
-      const newName = (body?.name || body?.username || '').trim();
+      const rawName = body?.name !== undefined ? body.name : body?.username;
+      if (typeof rawName !== 'string') {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Username must be between 2 and 50 characters.', code: 'INVALID_USERNAME' }));
+        return;
+      }
+      const newName = rawName.replace(/[\t\n\r]+/g, ' ').replace(/[\u0000-\u001F\u007F]/g, '').replace(/\s+/g, ' ').trim();
       if (!newName || newName.length < 2 || newName.length > 50) {
         res.writeHead(400, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ success: false, error: 'Username must be between 2 and 50 characters.', code: 'INVALID_USERNAME' }));
@@ -645,8 +958,10 @@ const server = http.createServer(async (req, res) => {
       res.end(JSON.stringify({ success: true, user: updated }));
     } catch (err) {
       if (res.headersSent) return;
-      res.writeHead(400, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ success: false, error: err.message, code: 'UPDATE_FAILED' }));
+      const status = err.statusCode || err.status || 400;
+      const code = err.code || 'UPDATE_FAILED';
+      res.writeHead(status, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: err.message, code }));
     }
     return;
   }
@@ -689,12 +1004,13 @@ const server = http.createServer(async (req, res) => {
       );
     } catch (err) {
       if (res.headersSent) return;
-      res.writeHead(500, { 'Content-Type': 'application/json' });
+      const status = err.statusCode || err.status || 500;
+      res.writeHead(status, { 'Content-Type': 'application/json' });
       res.end(
         JSON.stringify({
           success: false,
           error: err.message || 'Failed to retrieve user profile.',
-          code: 'AUTH_ERROR',
+          code: err.code || 'AUTH_ERROR',
         })
       );
     }
@@ -709,7 +1025,7 @@ const server = http.createServer(async (req, res) => {
         const body = await parseJsonBody(req, res).catch(() => ({}));
         token = body?.token || '';
       }
-      authService.logout(token);
+      await authService.logout(token);
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(
         JSON.stringify({
@@ -719,8 +1035,9 @@ const server = http.createServer(async (req, res) => {
       );
     } catch (err) {
       if (res.headersSent) return;
-      res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ success: true }));
+      const status = err.statusCode || err.status || 500;
+      res.writeHead(status, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: err.message || 'Logout failed.', code: err.code || 'LOGOUT_FAILED' }));
     }
     return;
   }
@@ -752,7 +1069,7 @@ const server = http.createServer(async (req, res) => {
   // POST /api/ai/test - Development-Only AI Connection Test
   if (req.method === 'POST' && pathname === '/api/ai/test') {
     // Security Guard: Restrict test endpoint in production environments
-    if (process.env.NODE_ENV === 'production') {
+    if (isProdEnv()) {
       res.writeHead(403, { 'Content-Type': 'application/json' });
       res.end(
         JSON.stringify({
@@ -815,7 +1132,7 @@ const server = http.createServer(async (req, res) => {
 
   // POST /api/ai/generation/test - Task 3C.1 Question Generation Pipeline Test
   if (req.method === 'POST' && pathname === '/api/ai/generation/test') {
-    if (process.env.NODE_ENV === 'production') {
+    if (isProdEnv()) {
       res.writeHead(403, { 'Content-Type': 'application/json' });
       res.end(
         JSON.stringify({
@@ -891,7 +1208,7 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    const clientIp = (req.headers['x-test-client-ip'] || req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown').toString();
+    const clientIp = getClientIp(req);
     if (aiRateLimiter.isRateLimited(clientIp)) {
       res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': '60' });
       res.end(
@@ -951,11 +1268,17 @@ const server = http.createServer(async (req, res) => {
   // POST /api/ai/practice/session/:sessionId/submit - Checkpoint 4B Multi-Question Session Submission
   const practiceSessionSubmitMatch = pathname.match(/^\/api\/ai\/practice\/session\/([^/]+)\/submit$/);
   if (req.method === 'POST' && practiceSessionSubmitMatch) {
-    const sessionId = decodeURIComponent(practiceSessionSubmitMatch[1]);
+    const decoded = safeDecodeURIComponent(practiceSessionSubmitMatch[1]);
+    if (!decoded.ok || !isValidSessionId(decoded.value)) {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'Invalid practice session ID.', code: 'INVALID_SESSION_ID' }));
+      return;
+    }
+    const sessionId = decoded.value;
 
     try {
       const body = await parseJsonBody(req, res);
-      const submissionResult = practiceSessionService.submitMultiQuestionSession(
+      const submissionResult = await practiceSessionService.submitMultiQuestionSessionAsync(
         sessionId,
         body.answers || {}
       );
@@ -988,39 +1311,59 @@ const server = http.createServer(async (req, res) => {
   // GET /api/ai/practice/session/:sessionId - Retrieve active session & progress from server cache
   const practiceSessionGetMatch = pathname.match(/^\/api\/ai\/practice\/session\/([^/]+)$/);
   if (req.method === 'GET' && practiceSessionGetMatch) {
-    const sessionId = decodeURIComponent(practiceSessionGetMatch[1]);
-    const session = practiceSessionService.getSanitizedSession(sessionId);
-
-    if (!session) {
-      res.writeHead(404, { 'Content-Type': 'application/json' });
-      res.end(
-        JSON.stringify({
-          success: false,
-          error: 'Practice session not found or has expired. Please generate a new practice set.',
-          code: 'SESSION_NOT_FOUND',
-        })
-      );
+    const decoded = safeDecodeURIComponent(practiceSessionGetMatch[1]);
+    if (!decoded.ok || !isValidSessionId(decoded.value)) {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'Invalid practice session ID.', code: 'INVALID_SESSION_ID' }));
       return;
     }
+    const sessionId = decoded.value;
+    try {
+      const session = await practiceSessionService.getSanitizedSessionAsync(sessionId);
 
-    res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(
-      JSON.stringify({
-        success: true,
-        data: session,
-      })
-    );
+      if (!session) {
+        res.writeHead(404, { 'Content-Type': 'application/json' });
+        res.end(
+          JSON.stringify({
+            success: false,
+            error: 'Practice session not found or has expired. Please generate a new practice set.',
+            code: 'SESSION_NOT_FOUND',
+          })
+        );
+        return;
+      }
+
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(
+        JSON.stringify({
+          success: true,
+          data: session,
+        })
+      );
+    } catch (err) {
+      if (res.headersSent) return;
+      const status = err.statusCode || err.status || (err instanceof AIError ? err.status : 500);
+      const code = err.code || (err instanceof AIError ? err.code : 'SESSION_FETCH_FAILED');
+      res.writeHead(status, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: err.message || 'Failed to retrieve practice session.', code }));
+    }
     return;
   }
 
   // PATCH /api/ai/practice/session/:sessionId/progress - Live progress caching sync
   const practiceSessionProgressMatch = pathname.match(/^\/api\/ai\/practice\/session\/([^/]+)\/progress$/);
   if (req.method === 'PATCH' && practiceSessionProgressMatch) {
-    const sessionId = decodeURIComponent(practiceSessionProgressMatch[1]);
+    const decoded = safeDecodeURIComponent(practiceSessionProgressMatch[1]);
+    if (!decoded.ok || !isValidSessionId(decoded.value)) {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'Invalid practice session ID.', code: 'INVALID_SESSION_ID' }));
+      return;
+    }
+    const sessionId = decoded.value;
 
     try {
       const body = await parseJsonBody(req, res);
-      const updated = practiceSessionService.updateSessionProgress(sessionId, {
+      const updated = await practiceSessionService.updateSessionProgressAsync(sessionId, {
         answers: body?.answers,
         currentIndex: body?.currentIndex,
       });
@@ -1046,12 +1389,14 @@ const server = http.createServer(async (req, res) => {
       );
     } catch (err) {
       if (res.headersSent) return;
-      res.writeHead(400, { 'Content-Type': 'application/json' });
+      const status = err.statusCode || err.status || (err instanceof AIError ? err.status : 400);
+      const code = err.code || (err instanceof AIError ? err.code : 'PROGRESS_UPDATE_FAILED');
+      res.writeHead(status, { 'Content-Type': 'application/json' });
       res.end(
         JSON.stringify({
           success: false,
           error: err.message || 'Failed to update progress.',
-          code: 'PROGRESS_UPDATE_FAILED',
+          code,
         })
       );
     }
@@ -1072,7 +1417,7 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    const clientIp = (req.headers['x-test-client-ip'] || req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown').toString();
+    const clientIp = getClientIp(req);
     if (aiRateLimiter.isRateLimited(clientIp)) {
       res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': '60' });
       res.end(
@@ -1354,7 +1699,7 @@ const server = http.createServer(async (req, res) => {
       }
 
       // 5. Create Ephemeral Multi-Question Session
-      const sessionResult = practiceSessionService.createMultiQuestionSession(
+      const sessionResult = await practiceSessionService.createMultiQuestionSessionAsync(
         {
           subject,
           topic,
@@ -1414,12 +1759,24 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    if (aiRateLimiter.isRateLimited(getClientIp(req))) {
+      res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': '60' });
+      res.end(
+        JSON.stringify({
+          success: false,
+          error: 'Rate limit exceeded: Maximum 20 AI requests per minute. Please try again shortly.',
+          code: 'RATE_LIMIT_EXCEEDED',
+        })
+      );
+      return;
+    }
+
     try {
       const body = await parseJsonBody(req, res);
       const result = await questionGenerationService.generateQuestionWithContext(body, db);
 
       if (result.status === 'VERIFIED' && result.question) {
-        const sessionQuestionId = practiceSessionService.createSession(result.question);
+        const sessionQuestionId = await practiceSessionService.createSessionAsync(result.question);
         const sanitizedQuestion = practiceSessionService.getSanitizedQuestion(result.question, sessionQuestionId);
 
         res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -1476,11 +1833,17 @@ const server = http.createServer(async (req, res) => {
   // POST /api/ai/practice/:sessionQuestionId/answer - Checkpoint 4A Safe Answer Submission & Evaluation
   const practiceAnswerMatch = pathname.match(/^\/api\/ai\/practice\/([^/]+)\/answer$/);
   if (req.method === 'POST' && practiceAnswerMatch) {
-    const sessionQuestionId = decodeURIComponent(practiceAnswerMatch[1]);
+    const decoded = safeDecodeURIComponent(practiceAnswerMatch[1]);
+    if (!decoded.ok || !isValidSessionId(decoded.value)) {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'Invalid practice session question ID.', code: 'INVALID_SESSION_ID' }));
+      return;
+    }
+    const sessionQuestionId = decoded.value;
 
     try {
       const body = await parseJsonBody(req, res);
-      const evaluation = practiceSessionService.evaluateAnswer(sessionQuestionId, body.answer);
+      const evaluation = await practiceSessionService.evaluateAnswerAsync(sessionQuestionId, body.answer);
 
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(
@@ -1510,7 +1873,7 @@ const server = http.createServer(async (req, res) => {
   // POST /api/pyq/extract/:sourceId - Temporary Development Endpoint for Official GATE PYQ Extraction
   const pyqExtractMatch = pathname.match(/^\/api\/pyq\/extract\/([^/]+)$/);
   if (req.method === 'POST' && pyqExtractMatch) {
-    if (process.env.NODE_ENV === 'production') {
+    if (isProdEnv()) {
       res.writeHead(403, { 'Content-Type': 'application/json' });
       res.end(
         JSON.stringify({
@@ -1522,7 +1885,13 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    const sourceId = decodeURIComponent(pyqExtractMatch[1]);
+    const decodedSource = safeDecodeURIComponent(pyqExtractMatch[1]);
+    if (!decodedSource.ok) {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'Malformed source ID.', code: 'INVALID_URI' }));
+      return;
+    }
+    const sourceId = decodedSource.value;
     const sourceRecord = sourceRegistry.getSourceById(sourceId);
 
     if (!sourceRecord) {
@@ -1574,7 +1943,7 @@ const server = http.createServer(async (req, res) => {
   // POST /api/pyq/validate/:sourceId - Development Endpoint for Official GATE PYQ Validation & Key Mapping
   const pyqValidateMatch = pathname.match(/^\/api\/pyq\/validate\/([^/]+)$/);
   if (req.method === 'POST' && pyqValidateMatch) {
-    if (process.env.NODE_ENV === 'production') {
+    if (isProdEnv()) {
       res.writeHead(403, { 'Content-Type': 'application/json' });
       res.end(
         JSON.stringify({
@@ -1586,7 +1955,13 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    const sourceId = decodeURIComponent(pyqValidateMatch[1]);
+    const decodedSource = safeDecodeURIComponent(pyqValidateMatch[1]);
+    if (!decodedSource.ok) {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'Malformed source ID.', code: 'INVALID_URI' }));
+      return;
+    }
+    const sourceId = decodedSource.value;
     const sourceRecord = sourceRegistry.getSourceById(sourceId);
 
     if (!sourceRecord) {
@@ -1637,7 +2012,7 @@ const server = http.createServer(async (req, res) => {
   // POST /api/pyq/import/:sourceId - Development/Admin Endpoint to Import Valid Official GATE PYQs
   const pyqImportMatch = pathname.match(/^\/api\/pyq\/import\/([^/]+)$/);
   if (req.method === 'POST' && pyqImportMatch) {
-    if (process.env.NODE_ENV === 'production') {
+    if (isProdEnv()) {
       res.writeHead(403, { 'Content-Type': 'application/json' });
       res.end(
         JSON.stringify({
@@ -1649,7 +2024,13 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    const sourceId = decodeURIComponent(pyqImportMatch[1]);
+    const decodedSource = safeDecodeURIComponent(pyqImportMatch[1]);
+    if (!decodedSource.ok) {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'Malformed source ID.', code: 'INVALID_URI' }));
+      return;
+    }
+    const sourceId = decodedSource.value;
     const sourceRecord = sourceRegistry.getSourceById(sourceId);
 
     if (!sourceRecord) {
@@ -1701,7 +2082,7 @@ const server = http.createServer(async (req, res) => {
   // POST /api/pyq/analyze/:sourceId - Development/Admin Endpoint to Enrich Imported Official PYQs via Phase 3B AI
   const pyqAnalyzeMatch = pathname.match(/^\/api\/pyq\/analyze\/([^/]+)$/);
   if (req.method === 'POST' && pyqAnalyzeMatch) {
-    if (process.env.NODE_ENV === 'production') {
+    if (isProdEnv()) {
       res.writeHead(403, { 'Content-Type': 'application/json' });
       res.end(
         JSON.stringify({
@@ -1725,7 +2106,13 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    const sourceId = decodeURIComponent(pyqAnalyzeMatch[1]);
+    const decodedSource = safeDecodeURIComponent(pyqAnalyzeMatch[1]);
+    if (!decodedSource.ok) {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'Malformed source ID.', code: 'INVALID_URI' }));
+      return;
+    }
+    const sourceId = decodedSource.value;
     const sourceRecord = sourceRegistry.getSourceById(sourceId);
 
     if (!sourceRecord) {
@@ -1784,7 +2171,25 @@ const server = http.createServer(async (req, res) => {
   // POST /api/ai/analyze-question/:id - Analyze Single Question
   const analyzeSingleMatch = pathname.match(/^\/api\/ai\/analyze-question\/([^/]+)$/);
   if (req.method === 'POST' && analyzeSingleMatch) {
-    const questionId = decodeURIComponent(analyzeSingleMatch[1]);
+    if (!requireProdOrAdmin(req, res, '/api/ai/analyze-question/:id')) return;
+    if (aiRateLimiter.isRateLimited(getClientIp(req))) {
+      res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': '60' });
+      res.end(
+        JSON.stringify({
+          success: false,
+          error: 'Rate limit exceeded. Please try again shortly.',
+          code: 'RATE_LIMIT_EXCEEDED',
+        })
+      );
+      return;
+    }
+    const decodedId = safeDecodeURIComponent(analyzeSingleMatch[1]);
+    if (!decodedId.ok) {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'Malformed question ID.', code: 'INVALID_URI' }));
+      return;
+    }
+    const questionId = decodedId.value;
     const force = urlObj.searchParams.get('force') === 'true';
 
     if (!aiService.isConfigured()) {
@@ -1844,6 +2249,18 @@ const server = http.createServer(async (req, res) => {
 
   // POST /api/ai/analyze-questions - Bulk Question Analysis
   if (req.method === 'POST' && pathname === '/api/ai/analyze-questions') {
+    if (!requireProdOrAdmin(req, res, '/api/ai/analyze-questions')) return;
+    if (aiRateLimiter.isRateLimited(getClientIp(req))) {
+      res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': '60' });
+      res.end(
+        JSON.stringify({
+          success: false,
+          error: 'Rate limit exceeded. Please try again shortly.',
+          code: 'RATE_LIMIT_EXCEEDED',
+        })
+      );
+      return;
+    }
     if (!aiService.isConfigured()) {
       res.writeHead(503, { 'Content-Type': 'application/json' });
       res.end(
@@ -1930,85 +2347,104 @@ const server = http.createServer(async (req, res) => {
 
   // GET /api/stats (Real-Time Dynamic System Statistics & Privacy-Preserving Analytics)
   if (req.method === 'GET' && pathname === '/api/stats') {
-    const sessionId = req.headers['x-session-id'] || urlObj.searchParams.get('sessionId') || null;
-    const analytics = await analyticsService.recordVisit(req, sessionId);
-    const all = db.findAll();
-    const officialCount = all.filter(
-      (q) =>
-        q.source?.type === 'OFFICIAL_PYQ' ||
-        q.source?.type === 'PYQ' ||
-        q.source?.provider === 'OFFICIAL_GATE' ||
-        q.sourceType === 'OFFICIAL_PYQ' ||
-        Boolean(q.provenance)
-    ).length;
-    const analyzedCount = all.filter((q) => q.aiAnalysis?.analyzed === true).length;
-    const subjects = new Set(all.map((q) => q.subject).filter(Boolean));
+    try {
+      await analyticsService.ensureSynced();
+      const sessionId = req.headers['x-session-id'] || urlObj.searchParams.get('sessionId') || null;
+      const analytics = await analyticsService.recordVisit(req, sessionId);
+      const all = db.findAll();
+      const officialCount = all.filter(
+        (q) =>
+          q.source?.type === 'OFFICIAL_PYQ' ||
+          q.source?.type === 'PYQ' ||
+          q.source?.provider === 'OFFICIAL_GATE' ||
+          q.sourceType === 'OFFICIAL_PYQ' ||
+          Boolean(q.provenance)
+      ).length;
+      const analyzedCount = all.filter((q) => q.aiAnalysis?.analyzed === true).length;
+      const subjects = new Set(all.map((q) => q.subject).filter(Boolean));
 
-    res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(
-      JSON.stringify({
-        success: true,
-        data: {
-          totalQuestions: all.length,
-          officialPyqs: officialCount,
-          analyzedQuestions: analyzedCount,
-          subjectsCovered: subjects.size || GATE_CS_SUBJECTS.length,
-          practiceModes: 4, // Mixed, MCQ, MSQ, NAT
-          liveUsers: analytics.liveUsers ?? 1,
-          uniqueVisitors: analytics.uniqueVisitors,
-          peopleVisitedSoFar: analytics.peopleVisitedSoFar ?? analytics.uniqueVisitors,
-          totalVisits: analytics.totalVisits,
-        },
-      })
-    );
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(
+        JSON.stringify({
+          success: true,
+          data: {
+            totalQuestions: all.length,
+            officialPyqs: officialCount,
+            analyzedQuestions: analyzedCount,
+            subjectsCovered: subjects.size || GATE_CS_SUBJECTS.length,
+            practiceModes: 4, // Mixed, MCQ, MSQ, NAT
+            liveUsers: analytics.liveUsers ?? 0,
+            uniqueVisitors: analytics.uniqueVisitors,
+            peopleVisitedSoFar: analytics.peopleVisitedSoFar ?? analytics.uniqueVisitors,
+            totalVisits: analytics.totalVisits,
+          },
+        })
+      );
+    } catch (err) {
+      if (res.headersSent) return;
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'Failed to retrieve statistics.', code: 'STATS_ERROR' }));
+    }
     return;
   }
 
   // POST /api/stats/heartbeat (Active Live-User Presence Heartbeat)
   if (req.method === 'POST' && pathname === '/api/stats/heartbeat') {
-    let sessionId = null;
     try {
-      const body = await parseJsonBody(req, null);
-      sessionId = body?.sessionId;
-    } catch (_) {}
-    if (!sessionId && urlObj.searchParams.get('sessionId')) {
-      sessionId = urlObj.searchParams.get('sessionId');
+      let sessionId = null;
+      try {
+        const body = await parseJsonBody(req, null);
+        sessionId = body?.sessionId;
+      } catch (_) {}
+      if (!sessionId && urlObj.searchParams.get('sessionId')) {
+        sessionId = urlObj.searchParams.get('sessionId');
+      }
+      if (!sessionId && req.headers['x-session-id']) {
+        sessionId = req.headers['x-session-id'];
+      }
+      const stats = await analyticsService.recordHeartbeatAsync(req, sessionId);
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(
+        JSON.stringify({
+          success: true,
+          data: {
+            liveUsers: stats.liveUsers ?? 0,
+            uniqueVisitors: stats.uniqueVisitors,
+            peopleVisitedSoFar: stats.peopleVisitedSoFar ?? stats.uniqueVisitors,
+            totalVisits: stats.totalVisits,
+          },
+        })
+      );
+    } catch (_) {
+      if (res.headersSent) return;
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'Heartbeat failed.', code: 'HEARTBEAT_ERROR' }));
     }
-    if (!sessionId && req.headers['x-session-id']) {
-      sessionId = req.headers['x-session-id'];
-    }
-    const stats = analyticsService.recordHeartbeat(req, sessionId);
-    res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(
-      JSON.stringify({
-        success: true,
-        data: {
-          liveUsers: stats.liveUsers ?? 1,
-          uniqueVisitors: stats.uniqueVisitors,
-          peopleVisitedSoFar: stats.peopleVisitedSoFar ?? stats.uniqueVisitors,
-          totalVisits: stats.totalVisits,
-        },
-      })
-    );
     return;
   }
 
   // POST /api/stats/leave (Immediate Unload Live-User Deregistration Beacon)
   if (req.method === 'POST' && pathname === '/api/stats/leave') {
-    let sessionId = null;
     try {
-      const body = await parseJsonBody(req, null);
-      sessionId = body?.sessionId;
-    } catch (_) {}
-    if (!sessionId && urlObj.searchParams.get('sessionId')) {
-      sessionId = urlObj.searchParams.get('sessionId');
+      let sessionId = null;
+      try {
+        const body = await parseJsonBody(req, null);
+        sessionId = body?.sessionId;
+      } catch (_) {}
+      if (!sessionId && urlObj.searchParams.get('sessionId')) {
+        sessionId = urlObj.searchParams.get('sessionId');
+      }
+      if (!sessionId && req.headers['x-session-id']) {
+        sessionId = req.headers['x-session-id'];
+      }
+      await analyticsService.recordLeaveAsync(req, sessionId);
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: true }));
+    } catch (_) {
+      if (res.headersSent) return;
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'Leave beacon failed.', code: 'LEAVE_ERROR' }));
     }
-    if (!sessionId && req.headers['x-session-id']) {
-      sessionId = req.headers['x-session-id'];
-    }
-    analyticsService.recordLeave(req, sessionId);
-    res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ success: true }));
     return;
   }
 
@@ -2062,6 +2498,7 @@ const server = http.createServer(async (req, res) => {
 
   // POST /api/questions/import (Bulk Question Import)
   if (req.method === 'POST' && pathname === '/api/questions/import') {
+    if (!requireProdOrAdmin(req, res, '/api/questions/import')) return;
     try {
       const body = await parseJsonBody(req, res);
       const rawRecords = Array.isArray(body) ? body : Array.isArray(body.questions) ? body.questions : null;
@@ -2156,6 +2593,7 @@ const server = http.createServer(async (req, res) => {
 
   // POST /api/questions/seed
   if (req.method === 'POST' && (pathname === '/api/questions/seed' || pathname === '/api/seed')) {
+    if (!requireProdOrAdmin(req, res, pathname)) return;
     db.seedIfEmpty();
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(
@@ -2171,7 +2609,13 @@ const server = http.createServer(async (req, res) => {
   // POST /api/questions/:id/answer (Interactive Evaluation)
   const answerMatch = pathname.match(/^\/api\/questions\/([^/]+)\/answer$/);
   if (req.method === 'POST' && answerMatch) {
-    const questionId = decodeURIComponent(answerMatch[1]);
+    const decodedId = safeDecodeURIComponent(answerMatch[1]);
+    if (!decodedId.ok) {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'Malformed question ID.', code: 'INVALID_URI' }));
+      return;
+    }
+    const questionId = decodedId.value;
     try {
       const body = await parseJsonBody(req, res);
       const userAnswer = body.answer;
@@ -2288,7 +2732,13 @@ const server = http.createServer(async (req, res) => {
   // GET /api/questions/:id
   const singleMatch = pathname.match(/^\/api\/questions\/([^/]+)$/);
   if (req.method === 'GET' && singleMatch) {
-    const questionId = decodeURIComponent(singleMatch[1]);
+    const decodedId = safeDecodeURIComponent(singleMatch[1]);
+    if (!decodedId.ok) {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'Malformed question ID.', code: 'INVALID_URI' }));
+      return;
+    }
+    const questionId = decodedId.value;
     const question = db.findById(questionId);
 
     if (!question) {
@@ -2314,6 +2764,7 @@ const server = http.createServer(async (req, res) => {
 
   // POST /api/questions (Create Single Question)
   if (req.method === 'POST' && pathname === '/api/questions') {
+    if (!requireProdOrAdmin(req, res, '/api/questions')) return;
     try {
       const body = await parseJsonBody(req, res);
       const validation = validateAndNormalizeQuestion(body);
@@ -2349,53 +2800,80 @@ const server = http.createServer(async (req, res) => {
   }
 
   // Static Frontend Serving (Unified Deployment & SPA Client Routing Fallback)
-  const distCandidates = [
-    path.resolve(__dirname, '../../frontend/dist'),
-    path.resolve(__dirname, '../frontend/dist'),
-    path.resolve(process.cwd(), 'frontend/dist'),
-    path.resolve(process.cwd(), '../frontend/dist'),
-    path.resolve(process.cwd(), 'dist'),
-  ];
-  const frontendDistDir = distCandidates.find((dir) => fs.existsSync(dir));
-
   if (req.method === 'GET' && !pathname.startsWith('/api')) {
+    const distCandidates = [
+      path.resolve(__dirname, '../../frontend/dist'),
+      path.resolve(__dirname, '../frontend/dist'),
+      path.resolve(process.cwd(), 'frontend/dist'),
+      path.resolve(process.cwd(), '../frontend/dist'),
+      path.resolve(process.cwd(), 'dist'),
+    ];
+    const frontendDistDir = distCandidates.find((dir) => fs.existsSync(dir));
+
     if (frontendDistDir) {
-      const sanitized = path.normalize(pathname).replace(/^(\.\.[\/\\])+/, '');
-      let filePath = path.join(frontendDistDir, sanitized);
-
-      if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
-        filePath = path.join(filePath, 'index.html');
-      }
-
-      if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
-        const ext = path.extname(filePath).toLowerCase();
-        const mimeTypes = {
-          '.html': 'text/html; charset=utf-8',
-          '.js': 'application/javascript; charset=utf-8',
-          '.mjs': 'application/javascript; charset=utf-8',
-          '.css': 'text/css; charset=utf-8',
-          '.json': 'application/json; charset=utf-8',
-          '.png': 'image/png',
-          '.jpg': 'image/jpeg',
-          '.jpeg': 'image/jpeg',
-          '.gif': 'image/gif',
-          '.svg': 'image/svg+xml',
-          '.ico': 'image/x-icon',
-          '.woff': 'font/woff',
-          '.woff2': 'font/woff2',
-          '.ttf': 'font/ttf',
-          '.txt': 'text/plain; charset=utf-8',
-        };
-        res.writeHead(200, { 'Content-Type': mimeTypes[ext] || 'application/octet-stream' });
-        fs.createReadStream(filePath).pipe(res);
+      const resolvedDist = path.resolve(frontendDistDir);
+      const decodedPath = safeDecodeURIComponent(pathname);
+      if (!decodedPath.ok) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Malformed request path.', code: 'INVALID_URI' }));
         return;
+      }
+      const relativeTarget = decodedPath.value.replace(/^\/+/, '');
+      let filePath = path.resolve(resolvedDist, relativeTarget);
+
+      if (filePath.startsWith(resolvedDist + path.sep) || filePath === resolvedDist) {
+        if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+          filePath = path.join(filePath, 'index.html');
+        }
+
+        if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+          const ext = path.extname(filePath).toLowerCase();
+          const mimeTypes = {
+            '.html': 'text/html; charset=utf-8',
+            '.js': 'application/javascript; charset=utf-8',
+            '.mjs': 'application/javascript; charset=utf-8',
+            '.css': 'text/css; charset=utf-8',
+            '.json': 'application/json; charset=utf-8',
+            '.png': 'image/png',
+            '.jpg': 'image/jpeg',
+            '.jpeg': 'image/jpeg',
+            '.gif': 'image/gif',
+            '.svg': 'image/svg+xml',
+            '.ico': 'image/x-icon',
+            '.woff': 'font/woff',
+            '.woff2': 'font/woff2',
+            '.ttf': 'font/ttf',
+            '.txt': 'text/plain; charset=utf-8',
+          };
+          res.writeHead(200, { 'Content-Type': mimeTypes[ext] || 'application/octet-stream' });
+          const stream = fs.createReadStream(filePath);
+          stream.on('error', () => {
+            if (!res.headersSent) {
+              res.writeHead(404, { 'Content-Type': 'application/json' });
+              res.end(JSON.stringify({ success: false, error: 'File not found' }));
+            } else {
+              res.end();
+            }
+          });
+          stream.pipe(res);
+          return;
+        }
       }
 
       // SPA Fallback for client routes like /practice, /ai-practice
-      const indexFile = path.join(frontendDistDir, 'index.html');
+      const indexFile = path.join(resolvedDist, 'index.html');
       if (fs.existsSync(indexFile)) {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        fs.createReadStream(indexFile).pipe(res);
+        const stream = fs.createReadStream(indexFile);
+        stream.on('error', () => {
+          if (!res.headersSent) {
+            res.writeHead(500, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ success: false, error: 'Failed to serve application.' }));
+          } else {
+            res.end();
+          }
+        });
+        stream.pipe(res);
         return;
       }
     }
@@ -2452,22 +2930,41 @@ const server = http.createServer(async (req, res) => {
       error: `Cannot ${req.method} ${pathname}`,
     })
   );
-});
+  } catch (err) {
+    console.error('[API] Unhandled request error:', err?.message || err);
+    if (!res.headersSent) {
+      setCorsHeaders(res);
+      const status = err?.statusCode || err?.status || 500;
+      res.writeHead(status, { 'Content-Type': 'application/json' });
+      res.end(
+        JSON.stringify({
+          success: false,
+          error: isProdEnv() && status >= 500 ? 'Internal server error.' : (err?.message || 'Internal server error.'),
+          code: err?.code || 'INTERNAL_SERVER_ERROR',
+        })
+      );
+    }
+  }
+}
+
+const server = http.createServer(requestHandler);
 
 const PORT = process.env.PORT || 5000;
-server.listen(PORT, async () => {
-  console.log(`🚀 GATEForge Server listening on http://localhost:${PORT}`);
-  console.log(`🤖 AI Provider: ${aiService.getProviderName()} (model: ${aiService.getModelName()}, configured: ${aiService.isConfigured()})`);
-  console.log(`📡 API Endpoints active at http://localhost:${PORT}/api/questions`);
-  console.log(`🧠 AI Question Analysis at http://localhost:${PORT}/api/ai/analyze-question/:id`);
-  console.log(`📊 AI Patterns Analytics at http://localhost:${PORT}/api/ai/patterns`);
-  console.log(`⚡ AI Generation Test at http://localhost:${PORT}/api/ai/generation/test`);
-  try {
-    await connectToDatabase();
-  } catch (_) {}
-  initTutorHeartbeat();
-});
+if (!process.env.VERCEL && !process.env.DISABLE_AUTO_LISTEN) {
+  server.listen(PORT, async () => {
+    console.log(`🚀 GATEForge Server listening on http://localhost:${PORT}`);
+    console.log(`🤖 AI Provider: ${aiService.getProviderName()} (model: ${aiService.getModelName()}, configured: ${aiService.isConfigured()})`);
+    console.log(`📡 API Endpoints active at http://localhost:${PORT}/api/questions`);
+    console.log(`🧠 AI Question Analysis at http://localhost:${PORT}/api/ai/analyze-question/:id`);
+    console.log(`📊 AI Patterns Analytics at http://localhost:${PORT}/api/ai/patterns`);
+    console.log(`⚡ AI Generation Test at http://localhost:${PORT}/api/ai/generation/test`);
+    try {
+      await connectToDatabase();
+    } catch (_) {}
+    initTutorHeartbeat();
+  });
+}
 
-export { server, db, authService };
-export default server;
+export { server, db, authService, analyticsService };
+export default requestHandler;
 

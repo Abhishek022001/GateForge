@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import logging
 from pathlib import Path
@@ -14,6 +15,104 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(me
 logger = logging.getLogger("ai_tutor.ingest")
 
 _embedding_model: Optional[SentenceTransformer] = None
+
+SUBJECT_ALIAS_MAP = {
+    "dbms": "DBMS",
+    "database": "DBMS",
+    "databases": "DBMS",
+    "database management systems": "DBMS",
+    "database management system": "DBMS",
+    "coa": "Computer Organization and Architecture",
+    "computer organization": "Computer Organization and Architecture",
+    "computer architecture": "Computer Organization and Architecture",
+    "computer organization and architecture": "Computer Organization and Architecture",
+    "os": "Operating Systems",
+    "operating system": "Operating Systems",
+    "operating systems": "Operating Systems",
+    "cn": "Computer Networks",
+    "computer network": "Computer Networks",
+    "computer networks": "Computer Networks",
+    "toc": "Theory of Computation",
+    "theory of computation": "Theory of Computation",
+    "ds": "Data Structures",
+    "data structure": "Data Structures",
+    "data structures": "Data Structures",
+    "algo": "Algorithms",
+    "algorithm": "Algorithms",
+    "algorithms": "Algorithms",
+    "dl": "Digital Logic",
+    "digital logic": "Digital Logic",
+    "dm": "Discrete Mathematics",
+    "discrete math": "Discrete Mathematics",
+    "discrete mathematics": "Discrete Mathematics",
+    "em": "Engineering Mathematics",
+    "engineering math": "Engineering Mathematics",
+    "engineering mathematics": "Engineering Mathematics",
+    "cd": "Compiler Design",
+    "compiler design": "Compiler Design",
+    "compilers": "Compiler Design",
+    "ga": "General Aptitude",
+    "general aptitude": "General Aptitude",
+    "programming": "Programming",
+    "c programming": "Programming",
+    "programming in c": "Programming",
+}
+
+PLACEHOLDER_EXPLANATION_RE = re.compile(
+    r"^(explanation\s+not\s+available(\s+yet)?\.?|n/a|tbd|none|pending|-+)$",
+    re.IGNORECASE,
+)
+
+def normalize_subject(subject: Any) -> str:
+    if not subject or not isinstance(subject, str):
+        return ""
+    trimmed = subject.strip()
+    if not trimmed:
+        return ""
+    return SUBJECT_ALIAS_MAP.get(trimmed.lower(), trimmed)
+
+def clean_explanation(val: Any) -> str:
+    if not val or not isinstance(val, str):
+        return ""
+    trimmed = val.strip()
+    if not trimmed or PLACEHOLDER_EXPLANATION_RE.match(trimmed):
+        return ""
+    return trimmed
+
+def format_options_text(options: Any) -> str:
+    if not isinstance(options, list) or not options:
+        return ""
+    lines: List[str] = []
+    for idx, opt in enumerate(options):
+        fallback_id = chr(65 + idx)
+        if isinstance(opt, str) and opt.strip():
+            lines.append(f"{fallback_id}. {opt.strip()}")
+        elif isinstance(opt, dict):
+            opt_id = str(opt.get("id") or fallback_id).strip()
+            opt_text = str(opt.get("text") or "").strip()
+            if opt_text:
+                lines.append(f"{opt_id}. {opt_text}")
+    return "\n".join(lines)
+
+def format_correct_answer(q: Dict[str, Any]) -> str:
+    ca = q.get("correctAnswer")
+    if ca is not None and ca != "" and ca != []:
+        if isinstance(ca, (list, tuple)):
+            return ", ".join(str(x) for x in ca)
+        return str(ca)
+    na = q.get("numericalAnswer")
+    if isinstance(na, dict):
+        lo = na.get("min")
+        hi = na.get("max")
+        if lo is not None and hi is not None:
+            return str(lo) if str(lo) == str(hi) else f"{lo} to {hi}"
+        if lo is not None:
+            return str(lo)
+        if hi is not None:
+            return str(hi)
+    elif na is not None and na != "":
+        return str(na)
+    return ""
 
 def get_embedding_model() -> SentenceTransformer:
     global _embedding_model
@@ -78,15 +177,16 @@ def get_mongo_questions() -> List[Dict[str, Any]]:
 
 def format_question_for_embedding(q: Dict[str, Any]) -> str:
     """Creates a high-signal, rich text representation for semantic embedding."""
-    subject = q.get("subject", "General Computer Science") or "General Computer Science"
+    subject = normalize_subject(q.get("subject")) or "General Computer Science"
     topic = q.get("topic", "") or ""
     subtopic = q.get("subtopic", "") or ""
-    year = q.get("year", "") or ""
-    paper = q.get("paper", "") or ""
+    year = q.get("year") or (q.get("source") or {}).get("year") or ""
+    paper = q.get("paper") or (q.get("source") or {}).get("paper") or ""
     q_type = q.get("questionType", "") or ""
     question_text = q.get("question", "") or ""
-    explanation = q.get("explanation", "") or ""
-    
+    options_text = format_options_text(q.get("options"))
+    explanation = clean_explanation(q.get("explanation"))
+
     concepts = q.get("concepts", [])
     if isinstance(concepts, list):
         concepts_str = ", ".join(str(c) for c in concepts if c)
@@ -105,12 +205,15 @@ def format_question_for_embedding(q: Dict[str, Any]) -> str:
         parts.append(f"Type: {q_type}")
     if concepts_str:
         parts.append(f"Key Concepts: {concepts_str}")
-        
+
     parts.append(f"Question: {question_text}")
-    
+
+    if options_text:
+        parts.append(f"Options:\n{options_text}")
+
     if explanation:
         parts.append(f"Explanation: {explanation}")
-        
+
     return "\n".join(parts)
 
 def clean_metadata_value(val: Any) -> Any:
@@ -191,15 +294,16 @@ def ingest_questions(force_reindex: bool = False) -> IngestResponse:
             
             raw_meta = {
                 "id": q_id,
-                "subject": q.get("subject", "General Computer Science") or "General Computer Science",
+                "subject": normalize_subject(q.get("subject")) or "General Computer Science",
                 "topic": q.get("topic", "") or "",
-                "year": clean_metadata_value(q.get("year", "")),
+                "year": clean_metadata_value(q.get("year") or (q.get("source") or {}).get("year") or ""),
                 "exam": clean_metadata_value(q.get("exam", "GATE")),
-                "paper": clean_metadata_value(q.get("paper", "CS")),
+                "paper": clean_metadata_value(q.get("paper") or (q.get("source") or {}).get("paper") or "CS"),
                 "question_type": clean_metadata_value(q.get("questionType", "")),
-                "question": str(q.get("question", ""))[:1000],  # Bound length for metadata
-                "correct_answer": clean_metadata_value(q.get("correctAnswer", "")),
-                "explanation": str(q.get("explanation", ""))[:1500],
+                "question": str(q.get("question", ""))[:2000],
+                "options": format_options_text(q.get("options"))[:1500],
+                "correct_answer": format_correct_answer(q),
+                "explanation": clean_explanation(q.get("explanation"))[:2000],
                 "concepts": clean_metadata_value(q.get("concepts", "")),
                 "difficulty": clean_metadata_value(q.get("difficulty", "medium")),
             }
