@@ -5,7 +5,6 @@
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const pdfParse = require('pdf-parse');
 
 export function normalizeExtractedText(raw) {
   if (!raw || typeof raw !== 'string') return '';

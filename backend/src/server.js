@@ -436,7 +436,7 @@ function parseJsonBody(req, res = null, maxSizeBytes = MAX_BODY_SIZE_BYTES) {
       receivedBytes += buf.length;
       if (receivedBytes > maxSizeBytes) {
         aborted = true;
-        if (typeof req.pause === 'function') req.pause();
+        if (typeof req.resume === 'function') req.resume();
         rejectPayloadTooLarge(res, maxSizeBytes, reject);
         return;
       }

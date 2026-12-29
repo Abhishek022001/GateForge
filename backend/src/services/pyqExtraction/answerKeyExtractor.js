@@ -3,8 +3,6 @@
  * Parses official GATE answer key PDF documents into structured question-answer records.
  */
 
-import { extractPdfText } from './pdfExtractor.js';
-
 const ANSWER_KEY_ROW_REGEX = /^\s*(\d{1,3})\s+(?:(\d+)\s+)?(MCQ|MSQ|NAT)\s+(?:([A-Za-z0-9_-]+)\s+)?(.+?)\s+(\d+(?:\.\d+)?)\s*$/;
 const NAT_RANGE_REGEX = /^(-?\d+(?:\.\d+)?)\s+to\s+(-?\d+(?:\.\d+)?)$/i;
 
@@ -118,6 +116,7 @@ export function parseAnswerKeyText(rawText) {
 }
 
 export async function extractAnswerKeyFromPdf(buffer) {
+  const { extractPdfText } = await import('./pdfExtractor.js');
   const pdfResult = await extractPdfText(buffer);
   if (pdfResult.status === 'FAILED') {
     throw new Error(`Failed to extract text from Answer Key PDF: ${pdfResult.error}`);
