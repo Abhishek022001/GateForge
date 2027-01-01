@@ -569,9 +569,13 @@ class ApiService {
   }
 
   async loginWithGoogle(credential: string, customUsername?: string): Promise<IAuthResult> {
+    const body: { credential: string; customUsername?: string } = { credential };
+    if (customUsername && customUsername.trim()) {
+      body.customUsername = customUsername.trim();
+    }
     return await this.request<IAuthResult>('/api/auth/google', {
       method: 'POST',
-      body: JSON.stringify({ credential, customUsername }),
+      body: JSON.stringify(body),
     });
   }
 
@@ -657,6 +661,7 @@ export interface IUserProfile {
   name: string;
   picture?: string;
   isDemo?: boolean;
+  needsUsername?: boolean;
   createdAt?: string;
   lastLoginAt?: string;
   stats?: {
@@ -671,6 +676,8 @@ export interface IAuthResult {
   user: IUserProfile;
   token: string;
   isDemo?: boolean;
+  isNewUser?: boolean;
+  needsUsername?: boolean;
   error?: string;
 }
 

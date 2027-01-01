@@ -73,6 +73,7 @@ function getMongoUserModel() {
       email: { type: String, required: true, index: true },
       name: { type: String, required: true },
       picture: { type: String, default: '' },
+      needsUsername: { type: Boolean, default: false },
       createdAt: { type: Date, default: Date.now },
       lastLoginAt: { type: Date, default: Date.now },
       stats: {
@@ -232,35 +233,51 @@ class AuthService {
 
   /**
    * Atomically upserts a real user in MongoDB (or in-memory fallback when offline/testing).
+   * Preserves existing users' custom usernames unless hasCustomUsername === true.
+   * Returns { user, isNewUser }.
    */
-  async upsertUser(profile) {
+  async upsertUser(profile, { hasCustomUsername = false } = {}) {
     const Model = getMongoUserModel();
     const now = new Date();
 
     if (Model) {
       try {
-        const userDoc = await Model.findOneAndUpdate(
+        const setFields = {
+          email: profile.email,
+          picture: profile.picture || '',
+          lastLoginAt: now,
+        };
+        const setOnInsertFields = {
+          googleId: profile.googleId,
+          createdAt: now,
+          stats: {
+            sessionsCompleted: 0,
+            questionsAttempted: 0,
+            correctAnswers: 0,
+          },
+        };
+
+        if (hasCustomUsername) {
+          setFields.name = profile.name;
+          setFields.needsUsername = false;
+        } else {
+          setOnInsertFields.name = profile.name;
+          setOnInsertFields.needsUsername = true;
+        }
+
+        const result = await Model.findOneAndUpdate(
           { googleId: profile.googleId },
           {
-            $set: {
-              email: profile.email,
-              name: profile.name,
-              picture: profile.picture || '',
-              lastLoginAt: now,
-            },
-            $setOnInsert: {
-              googleId: profile.googleId,
-              createdAt: now,
-              stats: {
-                sessionsCompleted: 0,
-                questionsAttempted: 0,
-                correctAnswers: 0,
-              },
-            },
+            $set: setFields,
+            $setOnInsert: setOnInsertFields,
           },
-          { upsert: true, new: true }
+          { upsert: true, new: true, includeResultMetadata: true }
         );
-        return this.formatUser(userDoc);
+        const userDoc = result && typeof result === 'object' && 'value' in result ? result.value : result;
+        const isNewUser = result?.lastErrorObject?.updatedExisting !== undefined
+          ? !result.lastErrorObject.updatedExisting
+          : Boolean(result?.lastErrorObject?.upserted);
+        return { user: this.formatUser(userDoc), isNewUser };
       } catch (dbErr) {
         if (isMongoRequired()) {
           throw createAuthError('Authentication database is temporarily unavailable.', 503, 'AUTH_STORE_UNAVAILABLE');
@@ -273,10 +290,15 @@ class AuthService {
 
     // In-Memory Fallback (offline / test mode only)
     let existing = inMemoryUsers.get(profile.googleId);
+    const isNewUser = !existing;
     if (existing) {
+      existing.email = profile.email;
       existing.lastLoginAt = now.toISOString();
-      if (profile.name) existing.name = profile.name;
       if (profile.picture !== undefined) existing.picture = profile.picture;
+      if (hasCustomUsername) {
+        existing.name = profile.name;
+        existing.needsUsername = false;
+      }
     } else {
       existing = {
         id: 'usr_' + crypto.randomBytes(8).toString('hex'),
@@ -284,6 +306,7 @@ class AuthService {
         email: profile.email,
         name: profile.name,
         picture: profile.picture || '',
+        needsUsername: !hasCustomUsername,
         createdAt: now.toISOString(),
         lastLoginAt: now.toISOString(),
         stats: {
@@ -294,7 +317,7 @@ class AuthService {
       };
       inMemoryUsers.set(profile.googleId, existing);
     }
-    return { ...existing };
+    return { user: this.formatUser(existing), isNewUser };
   }
 
   formatUser(doc) {
@@ -304,6 +327,7 @@ class AuthService {
       email: doc.email,
       name: doc.name,
       picture: doc.picture || '',
+      needsUsername: Boolean(doc.needsUsername),
       createdAt: doc.createdAt instanceof Date ? doc.createdAt.toISOString() : (doc.createdAt || new Date().toISOString()),
       lastLoginAt: doc.lastLoginAt instanceof Date ? doc.lastLoginAt.toISOString() : (doc.lastLoginAt || new Date().toISOString()),
       stats: doc.stats || {
@@ -371,15 +395,18 @@ class AuthService {
   async loginWithGoogle(credential, customUsername = '') {
     const cleanedUsername = sanitizeUsername(customUsername, { required: false });
     const profile = await this.verifyGoogleCredential(credential);
-    if (cleanedUsername) {
+    const hasCustomUsername = Boolean(cleanedUsername);
+    if (hasCustomUsername) {
       profile.name = cleanedUsername;
     }
-    const user = await this.upsertUser(profile);
+    const { user, isNewUser } = await this.upsertUser(profile, { hasCustomUsername });
     const token = await this.createSessionAsync(user, { isDemo: false, ttlMs: SESSION_EXPIRY_MS });
     return {
       success: true,
       user,
       token,
+      isNewUser,
+      needsUsername: Boolean(user.needsUsername),
     };
   }
 
@@ -403,6 +430,7 @@ class AuthService {
       email: `demo-${shortId}@demo.gateforge.local`,
       name: cleanedName,
       picture: '',
+      needsUsername: false,
       createdAt: now,
       lastLoginAt: now,
       stats: {
@@ -442,7 +470,7 @@ class AuthService {
       try {
         const doc = await SessionModel.findOneAndUpdate(
           { $or: [{ userId }, { googleId: userId }], isDemo: true },
-          { $set: { 'user.name': newName } },
+          { $set: { 'user.name': newName, 'user.needsUsername': false } },
           { new: true }
         ).lean();
         if (!doc) {
@@ -462,7 +490,7 @@ class AuthService {
           : { googleId: userId };
         const doc = await Model.findOneAndUpdate(
           query,
-          { $set: { name: newName } },
+          { $set: { name: newName, needsUsername: false } },
           { new: true }
         );
         if (!doc) {
@@ -493,12 +521,14 @@ class AuthService {
     for (const [gid, u] of inMemoryUsers) {
       if (u.id === userId || u.googleId === userId || gid === userId) {
         u.name = newName;
+        u.needsUsername = false;
+        const formatted = this.formatUser(u);
         for (const [, session] of sessionStore) {
           if (session.userId === userId || session.googleId === userId || session.userId === u.id) {
-            session.user = { ...u };
+            session.user = { ...formatted };
           }
         }
-        return { ...u };
+        return formatted;
       }
     }
 

@@ -10,6 +10,7 @@ export interface IUserProfile {
   email: string;
   name: string;
   picture: string;
+  needsUsername: boolean;
   createdAt: string;
   lastLoginAt: string;
   stats: IUserStats;
@@ -20,6 +21,8 @@ export interface IAuthResult {
   user: IUserProfile;
   token: string;
   isDemo?: boolean;
+  isNewUser?: boolean;
+  needsUsername?: boolean;
 }
 
 export declare class AuthService {
@@ -32,12 +35,15 @@ export declare class AuthService {
     picture: string;
     emailVerified: boolean;
   }>;
-  upsertUser(profile: {
-    googleId: string;
-    email: string;
-    name: string;
-    picture?: string;
-  }): Promise<IUserProfile>;
+  upsertUser(
+    profile: {
+      googleId: string;
+      email: string;
+      name: string;
+      picture?: string;
+    },
+    options?: { hasCustomUsername?: boolean }
+  ): Promise<{ user: IUserProfile; isNewUser: boolean }>;
   createSession(user: IUserProfile, options?: { isDemo?: boolean; ttlMs?: number }): string;
   createSessionAsync(user: IUserProfile, options?: { isDemo?: boolean; ttlMs?: number }): Promise<string>;
   loginWithGoogle(credential: string, customUsername?: string): Promise<IAuthResult>;

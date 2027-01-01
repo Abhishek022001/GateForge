@@ -26,6 +26,7 @@ interface NavbarProps {
 
 interface PendingAuthData {
   type: 'google' | 'demo';
+  token?: string;
   credential?: string;
   email: string;
   picture: string;
@@ -93,6 +94,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const modalRef = useRef<HTMLDivElement>(null);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
   const googleBtnContainerRef = useRef<HTMLDivElement>(null);
+  const authInFlightRef = useRef<boolean>(false);
 
   useEffect(() => {
     if (initialLiveUsersCount !== undefined && initialLiveUsersCount !== null) {
@@ -263,19 +265,44 @@ export const Navbar: React.FC<NavbarProps> = ({
         google.accounts.id.initialize({
           client_id: authConfig.googleClientId,
           callback: async (response: any) => {
-            if (response?.credential) {
-              setAuthError(null);
-              const payload = decodeJwt(response.credential);
-              const defaultName = payload?.name || payload?.email?.split('@')[0] || 'GATE Student';
+            if (!response?.credential || authInFlightRef.current) return;
+            authInFlightRef.current = true;
+            setIsLoadingAuth(true);
+            setAuthError(null);
+            const payload = decodeJwt(response.credential);
+            const defaultName = payload?.name || payload?.email?.split('@')[0] || 'GATE Student';
+
+            try {
+              const res = await api.loginWithGoogle(response.credential);
+              if (!res?.success || !res.user || !res.token) {
+                setAuthError(res?.error || 'Google sign in failed. Please try again.');
+                return;
+              }
+
+              api.setStoredAuth(res.token, res.user);
+              setUser(res.user);
+
+              const shouldPromptUsername = Boolean(res.needsUsername ?? res.user.needsUsername);
+              if (!shouldPromptUsername) {
+                closeModal();
+                return;
+              }
+
+              const resolvedDefaultName = res.user.name || defaultName;
               setPendingAuth({
                 type: 'google',
-                credential: response.credential,
-                email: payload?.email || '',
-                picture: payload?.picture || '',
-                defaultGoogleName: defaultName,
+                token: res.token,
+                email: res.user.email || payload?.email || '',
+                picture: res.user.picture || payload?.picture || '',
+                defaultGoogleName: resolvedDefaultName,
               });
-              setChosenUsername(defaultName);
+              setChosenUsername(resolvedDefaultName);
               setAuthStep('choose-username');
+            } catch (err: any) {
+              setAuthError(err?.message || 'Google sign in failed. Please try again.');
+            } finally {
+              authInFlightRef.current = false;
+              setIsLoadingAuth(false);
             }
           },
         });
@@ -336,27 +363,41 @@ export const Navbar: React.FC<NavbarProps> = ({
     setAuthError(null);
 
     try {
-      let res;
-      if (pendingAuth.type === 'google' && pendingAuth.credential) {
-        res = await api.loginWithGoogle(pendingAuth.credential, username);
+      if (pendingAuth.type === 'google') {
+        if (!pendingAuth.token) {
+          setAuthError('Session token missing. Please close this dialog and sign in with Google again.');
+          return;
+        }
+        const res = await api.updateProfile(pendingAuth.token, { name: username });
+        if (res.success && res.user) {
+          api.setStoredAuth(pendingAuth.token, res.user);
+          setUser(res.user);
+          closeModal();
+        } else {
+          setAuthError('Could not save your username. Please try again.');
+        }
       } else {
-        res = await api.loginWithDemo(
+        const res = await api.loginWithDemo(
           { name: username, email: pendingAuth.email, picture: '' },
           username
         );
-      }
-
-      if (res.success && res.user) {
-        const storedUser: IUserProfile =
-          pendingAuth.type === 'demo' || res.isDemo ? { ...res.user, isDemo: true } : res.user;
-        api.setStoredAuth(res.token, storedUser);
-        setUser(storedUser);
-        closeModal();
-      } else {
-        setAuthError(res.error || 'Sign in failed. Please try again.');
+        if (res.success && res.user) {
+          const storedUser: IUserProfile = { ...res.user, isDemo: true };
+          api.setStoredAuth(res.token, storedUser);
+          setUser(storedUser);
+          closeModal();
+        } else {
+          setAuthError(res.error || 'Sign in failed. Please try again.');
+        }
       }
     } catch (err: any) {
-      setAuthError(err?.message || 'Authentication failed. Please try again.');
+      if (pendingAuth.type === 'google' && err instanceof ApiError && err.status === 401) {
+        api.clearStoredAuth();
+        setUser(null);
+        setAuthError('Your session expired. Please close this dialog and sign in with Google again.');
+      } else {
+        setAuthError(err?.message || 'Authentication failed. Please try again.');
+      }
     } finally {
       setIsLoadingAuth(false);
     }
@@ -809,14 +850,23 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <div className="flex flex-col items-center justify-center my-4 w-full">
                     <div
                       ref={googleBtnContainerRef}
-                      className="min-h-[44px] w-full flex items-center justify-center"
+                      aria-disabled={isLoadingAuth}
+                      className={`min-h-[44px] w-full flex items-center justify-center transition-opacity ${
+                        isLoadingAuth ? 'opacity-40 pointer-events-none' : ''
+                      }`}
                     />
-                    {gsiStatus === 'loading' && (
+                    {isLoadingAuth && (
+                      <div className="mt-2.5 flex items-center space-x-2 text-xs text-brand-300 font-mono" role="status">
+                        <div className="w-3.5 h-3.5 border-2 border-brand-400/30 border-t-brand-400 rounded-full animate-spin" />
+                        <span>Verifying Google sign-in...</span>
+                      </div>
+                    )}
+                    {!isLoadingAuth && gsiStatus === 'loading' && (
                       <p className="text-[11px] text-slate-400 font-mono mt-1.5">
                         Loading Google Sign-In...
                       </p>
                     )}
-                    {gsiStatus === 'unavailable' && (
+                    {!isLoadingAuth && gsiStatus === 'unavailable' && (
                       <p className="text-[11px] text-amber-300/90 mt-1.5 text-center">
                         Google Sign-In could not load (check network/ad blocker). You can still use the demo account below.
                       </p>

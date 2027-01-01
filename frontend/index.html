@@ -1021,6 +1021,7 @@
       const modalRef = useRef(null);
       const lastFocusedRef = useRef(null);
       const googleBtnRef = useRef(null);
+      const authInFlightRef = useRef(false);
 
       const loadAuthConfig = () => {
         setIsLoadingConfig(true);
@@ -1195,19 +1196,49 @@
             window.google.accounts.id.initialize({
               client_id: authConfig.googleClientId,
               callback: async (response) => {
-                if (response && response.credential) {
-                  setAuthError(null);
-                  const payload = decodeJwtPayload(response.credential);
-                  const defaultName = payload?.name || payload?.email?.split('@')[0] || 'GATE Student';
+                if (!response || !response.credential || authInFlightRef.current) return;
+                authInFlightRef.current = true;
+                setIsLoadingAuth(true);
+                setAuthError(null);
+                const payload = decodeJwtPayload(response.credential);
+                const defaultName = payload?.name || payload?.email?.split('@')[0] || 'GATE Student';
+
+                try {
+                  const { ok, data } = await safeFetchJson(`${API_BASE}/api/auth/google`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ credential: response.credential }),
+                  });
+                  if (!ok || !data || !data.success || !data.user || !data.token) {
+                    setAuthError(data?.error || 'Google sign in failed. Please try again.');
+                    return;
+                  }
+
+                  localStorage.setItem('gateforge_auth_token', data.token);
+                  localStorage.setItem('gateforge_auth_user', JSON.stringify(data.user));
+                  setUser(data.user);
+
+                  const shouldPromptUsername = Boolean(data.needsUsername ?? data.user.needsUsername);
+                  if (!shouldPromptUsername) {
+                    closeModal();
+                    return;
+                  }
+
+                  const resolvedDefaultName = data.user.name || defaultName;
                   setPendingAuth({
                     type: 'google',
-                    credential: response.credential,
-                    email: payload?.email || '',
-                    picture: payload?.picture || '',
-                    defaultGoogleName: defaultName,
+                    token: data.token,
+                    email: data.user.email || payload?.email || '',
+                    picture: data.user.picture || payload?.picture || '',
+                    defaultGoogleName: resolvedDefaultName,
                   });
-                  setChosenUsername(defaultName);
+                  setChosenUsername(resolvedDefaultName);
                   setAuthStep('choose-username');
+                } catch (err) {
+                  setAuthError(err?.message || 'Google sign in failed. Please try again.');
+                } finally {
+                  authInFlightRef.current = false;
+                  setIsLoadingAuth(false);
                 }
               },
             });
@@ -1267,27 +1298,51 @@
         setAuthError(null);
 
         try {
-          const bodyPayload = {
-            customUsername: username,
-            ...(pendingAuth.type === 'google'
-              ? { credential: pendingAuth.credential }
-              : { isDemo: true, demoUser: { name: username, email: pendingAuth.email, picture: '' } }),
-          };
-
-          const { ok, data } = await safeFetchJson(`${API_BASE}/api/auth/google`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(bodyPayload),
-          });
-          if (ok && data && data.success && data.user) {
-            const storedUser =
-              pendingAuth.type === 'demo' || data.isDemo ? { ...data.user, isDemo: true } : data.user;
-            localStorage.setItem('gateforge_auth_token', data.token);
-            localStorage.setItem('gateforge_auth_user', JSON.stringify(storedUser));
-            setUser(storedUser);
-            closeModal();
+          if (pendingAuth.type === 'google') {
+            if (!pendingAuth.token) {
+              setAuthError('Session token missing. Please close this dialog and sign in with Google again.');
+              return;
+            }
+            const { ok, status, data } = await safeFetchJson(`${API_BASE}/api/auth/profile`, {
+              method: 'PATCH',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${pendingAuth.token}`,
+              },
+              body: JSON.stringify({ name: username }),
+            });
+            if (ok && data && data.success && data.user) {
+              localStorage.setItem('gateforge_auth_token', pendingAuth.token);
+              localStorage.setItem('gateforge_auth_user', JSON.stringify(data.user));
+              setUser(data.user);
+              closeModal();
+            } else if (status === 401) {
+              localStorage.removeItem('gateforge_auth_token');
+              localStorage.removeItem('gateforge_auth_user');
+              setUser(null);
+              setAuthError('Your session expired. Please close this dialog and sign in with Google again.');
+            } else {
+              setAuthError(data?.error || 'Could not save your username. Please try again.');
+            }
           } else {
-            setAuthError(data?.error || 'Sign in failed. Please try again.');
+            const { ok, data } = await safeFetchJson(`${API_BASE}/api/auth/google`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                customUsername: username,
+                isDemo: true,
+                demoUser: { name: username, email: pendingAuth.email, picture: '' },
+              }),
+            });
+            if (ok && data && data.success && data.user) {
+              const storedUser = { ...data.user, isDemo: true };
+              localStorage.setItem('gateforge_auth_token', data.token);
+              localStorage.setItem('gateforge_auth_user', JSON.stringify(storedUser));
+              setUser(storedUser);
+              closeModal();
+            } else {
+              setAuthError(data?.error || 'Sign in failed. Please try again.');
+            }
           }
         } catch (err) {
           setAuthError(err?.message || 'Authentication failed. Please try again.');
@@ -1752,13 +1807,25 @@
 
                     {authConfig && authConfig.configured && (
                       <div className="flex flex-col items-center justify-center my-4 w-full">
-                        <div ref={googleBtnRef} className="min-h-[44px] w-full flex items-center justify-center" />
-                        {gsiStatus === 'loading' && (
+                        <div
+                          ref={googleBtnRef}
+                          aria-disabled={isLoadingAuth}
+                          className={`min-h-[44px] w-full flex items-center justify-center transition-opacity ${
+                            isLoadingAuth ? 'opacity-40 pointer-events-none' : ''
+                          }`}
+                        />
+                        {isLoadingAuth && (
+                          <div className="mt-2.5 flex items-center space-x-2 text-xs text-brand-300 font-mono" role="status">
+                            <div className="w-3.5 h-3.5 border-2 border-brand-400/30 border-t-brand-400 rounded-full animate-spin" />
+                            <span>Verifying Google sign-in...</span>
+                          </div>
+                        )}
+                        {!isLoadingAuth && gsiStatus === 'loading' && (
                           <p className="text-[11px] text-slate-400 font-mono mt-1.5">
                             Loading Google Sign-In...
                           </p>
                         )}
-                        {gsiStatus === 'unavailable' && (
+                        {!isLoadingAuth && gsiStatus === 'unavailable' && (
                           <p className="text-[11px] text-amber-300/90 mt-1.5 text-center">
                             Google Sign-In could not load (check network/ad blocker). You can still use the demo account below.
                           </p>

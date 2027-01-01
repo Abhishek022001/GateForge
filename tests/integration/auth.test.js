@@ -453,6 +453,210 @@ describe('Authentication & Google OAuth System', () => {
     });
   });
 
+  describe('Google Returning-User Onboarding Lifecycle', () => {
+    const clientId = 'expected-client-id.apps.googleusercontent.com';
+
+    async function mockGoogleLogin(claims, customUsername) {
+      return await withEnv({ GOOGLE_CLIENT_ID: clientId }, async () => {
+        return await withMockedHttpsGet(
+          createFakeHttpsGet({
+            statusCode: 200,
+            body: JSON.stringify({
+              email_verified: 'true',
+              aud: clientId,
+              ...claims,
+            }),
+          }),
+          async () => {
+            const payload = { credential: `mock-jwt-${claims.sub}` };
+            if (customUsername !== undefined) {
+              payload.customUsername = customUsername;
+            }
+            const res = await fetch(`${baseUrl}/api/auth/google`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            return { status: res.status, data: await res.json() };
+          }
+        );
+      });
+    }
+
+    it('should complete full new-user onboarding and preserve custom username on returning logins', async () => {
+      const sub = 'google-sub-lifecycle-001';
+
+      // 1. First login without customUsername -> isNewUser: true, needsUsername: true, default Google name
+      const first = await mockGoogleLogin({
+        sub,
+        email: 'first.lifecycle@example.com',
+        name: 'Google Initial Name',
+        picture: 'https://lh3.googleusercontent.com/avatar-v1.png',
+      });
+      assert.equal(first.status, 200);
+      assert.equal(first.data.success, true);
+      assert.equal(first.data.isNewUser, true);
+      assert.equal(first.data.needsUsername, true);
+      assert.equal(first.data.user.needsUsername, true);
+      assert.equal(first.data.user.name, 'Google Initial Name');
+      assert.equal(first.data.user.email, 'first.lifecycle@example.com');
+      assert.equal(first.data.user.picture, 'https://lh3.googleusercontent.com/avatar-v1.png');
+
+      // 2. Repeat login BEFORE confirming username -> isNewUser: false, needsUsername: true
+      const repeat = await mockGoogleLogin({
+        sub,
+        email: 'first.lifecycle@example.com',
+        name: 'Google Initial Name',
+        picture: 'https://lh3.googleusercontent.com/avatar-v1.png',
+      });
+      assert.equal(repeat.status, 200);
+      assert.equal(repeat.data.isNewUser, false);
+      assert.equal(repeat.data.needsUsername, true);
+      assert.equal(repeat.data.user.needsUsername, true);
+      assert.equal(repeat.data.user.name, 'Google Initial Name');
+
+      // 3. Confirm custom username via PATCH /api/auth/profile -> needsUsername flips false
+      const patchRes = await fetch(`${baseUrl}/api/auth/profile`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${repeat.data.token}`,
+        },
+        body: JSON.stringify({ name: 'GateTopper2027' }),
+      });
+      assert.equal(patchRes.status, 200);
+      const patchData = await patchRes.json();
+      assert.equal(patchData.success, true);
+      assert.equal(patchData.user.name, 'GateTopper2027');
+      assert.equal(patchData.user.needsUsername, false);
+
+      // 4. GET /api/auth/me reflects updated name and needsUsername: false
+      const meRes = await fetch(`${baseUrl}/api/auth/me`, {
+        headers: { Authorization: `Bearer ${repeat.data.token}` },
+      });
+      assert.equal(meRes.status, 200);
+      const meData = await meRes.json();
+      assert.equal(meData.user.name, 'GateTopper2027');
+      assert.equal(meData.user.needsUsername, false);
+
+      // 5. Logout & re-login WITHOUT customUsername (with updated Google name/email/picture)
+      const logoutRes = await fetch(`${baseUrl}/api/auth/logout`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${repeat.data.token}` },
+      });
+      assert.equal(logoutRes.status, 200);
+
+      const returning = await mockGoogleLogin({
+        sub,
+        email: 'updated.lifecycle@example.com',
+        name: 'Different Google Name',
+        picture: 'https://lh3.googleusercontent.com/avatar-v2.png',
+      });
+      assert.equal(returning.status, 200);
+      assert.equal(returning.data.isNewUser, false);
+      assert.equal(returning.data.needsUsername, false);
+      assert.equal(returning.data.user.needsUsername, false);
+      assert.equal(returning.data.user.name, 'GateTopper2027', 'Custom username must be preserved on returning login');
+      assert.equal(returning.data.user.email, 'updated.lifecycle@example.com', 'Email should refresh from Google');
+      assert.equal(returning.data.user.picture, 'https://lh3.googleusercontent.com/avatar-v2.png', 'Picture should refresh from Google');
+    });
+
+    it('should flip needsUsername to false when new user keeps default Google name via PATCH /api/auth/profile', async () => {
+      const sub = 'google-sub-keep-default-002';
+
+      const first = await mockGoogleLogin({
+        sub,
+        email: 'keep.default@example.com',
+        name: 'Original Google Name',
+        picture: 'https://lh3.googleusercontent.com/default.png',
+      });
+      assert.equal(first.status, 200);
+      assert.equal(first.data.isNewUser, true);
+      assert.equal(first.data.needsUsername, true);
+
+      const patchRes = await fetch(`${baseUrl}/api/auth/profile`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${first.data.token}`,
+        },
+        body: JSON.stringify({ name: 'Original Google Name' }),
+      });
+      assert.equal(patchRes.status, 200);
+      const patchData = await patchRes.json();
+      assert.equal(patchData.user.name, 'Original Google Name');
+      assert.equal(patchData.user.needsUsername, false);
+
+      const meRes = await fetch(`${baseUrl}/api/auth/me`, {
+        headers: { Authorization: `Bearer ${first.data.token}` },
+      });
+      const meData = await meRes.json();
+      assert.equal(meData.user.needsUsername, false);
+
+      const returning = await mockGoogleLogin({
+        sub,
+        email: 'keep.default@example.com',
+        name: 'Renamed In Google',
+        picture: 'https://lh3.googleusercontent.com/default-v2.png',
+      });
+      assert.equal(returning.status, 200);
+      assert.equal(returning.data.isNewUser, false);
+      assert.equal(returning.data.needsUsername, false);
+      assert.equal(returning.data.user.needsUsername, false);
+      assert.equal(returning.data.user.name, 'Original Google Name');
+      assert.equal(returning.data.user.picture, 'https://lh3.googleusercontent.com/default-v2.png');
+    });
+
+    it('should support direct customUsername on new Google signup and explicit rename on returning login', async () => {
+      const sub = 'google-sub-direct-custom-003';
+
+      const signup = await mockGoogleLogin(
+        {
+          sub,
+          email: 'direct.custom@example.com',
+          name: 'Google Signup Name',
+          picture: 'https://lh3.googleusercontent.com/direct.png',
+        },
+        'DirectHero'
+      );
+      assert.equal(signup.status, 200);
+      assert.equal(signup.data.isNewUser, true);
+      assert.equal(signup.data.needsUsername, false);
+      assert.equal(signup.data.user.name, 'DirectHero');
+      assert.equal(signup.data.user.needsUsername, false);
+
+      const rename = await mockGoogleLogin(
+        {
+          sub,
+          email: 'direct.custom@example.com',
+          name: 'Google Signup Name',
+          picture: 'https://lh3.googleusercontent.com/direct-v2.png',
+        },
+        'RenamedHero'
+      );
+      assert.equal(rename.status, 200);
+      assert.equal(rename.data.isNewUser, false);
+      assert.equal(rename.data.needsUsername, false);
+      assert.equal(rename.data.user.name, 'RenamedHero');
+      assert.equal(rename.data.user.needsUsername, false);
+      assert.equal(rename.data.user.picture, 'https://lh3.googleusercontent.com/direct-v2.png');
+    });
+
+    it('formatUser should default needsUsername to false for legacy user docs', () => {
+      const formatted = authService.formatUser({
+        id: 'legacy-1',
+        googleId: 'g-legacy',
+        email: 'old@example.com',
+        name: 'Old Custom Name',
+      });
+      assert.equal(formatted.needsUsername, false);
+      assert.equal(formatted.name, 'Old Custom Name');
+      assert.equal(formatted.email, 'old@example.com');
+      assert.equal(formatted.id, 'legacy-1');
+      assert.equal(formatted.googleId, 'g-legacy');
+    });
+  });
+
   describe('AuthService Unit Capabilities', () => {
     it('verifyGoogleCredential should reject missing or invalid tokens', async () => {
       await assert.rejects(
