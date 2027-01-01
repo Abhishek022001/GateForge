@@ -39,6 +39,13 @@ interface IStatsData {
   totalVisits?: number;
 }
 
+function formatVisitCount(n: number): string {
+  if (n >= 1000) {
+    return `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k+`;
+  }
+  return n.toLocaleString();
+}
+
 export const HomePage: React.FC<HomePageProps> = ({
   onStartAIPractice,
   onExploreQuestionBank,
@@ -246,13 +253,18 @@ export const HomePage: React.FC<HomePageProps> = ({
             </h2>
           </div>
           <div className="flex items-center space-x-3 text-xs font-mono">
-            <span className="hidden sm:inline-flex items-center space-x-1.5 text-slate-400 border-r border-slate-800 pr-3">
-              <Users className="w-3.5 h-3.5 text-slate-500" />
-              <span className="text-slate-200 font-bold">
-                {stats?.peopleVisitedSoFar ?? stats?.uniqueVisitors ?? 54}
-              </span>
-              <span>visits</span>
-            </span>
+            {(() => {
+              const visitCount = stats?.peopleVisitedSoFar ?? stats?.uniqueVisitors ?? 0;
+              return visitCount > 0 ? (
+                <span className="hidden sm:inline-flex items-center space-x-1.5 text-slate-500 border-r border-slate-800 pr-3">
+                  <Users className="w-3.5 h-3.5 text-slate-600" />
+                  <span className="text-slate-400 font-semibold">
+                    {formatVisitCount(visitCount)}
+                  </span>
+                  <span>visits</span>
+                </span>
+              ) : null;
+            })()}
             <span className="inline-flex items-center space-x-1.5 text-emerald-400">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span>Synchronized</span>

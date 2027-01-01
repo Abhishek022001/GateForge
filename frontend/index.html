@@ -986,8 +986,15 @@
       );
     }
 
+    function formatVisitCount(n) {
+      if (n >= 1000) {
+        return `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k+`;
+      }
+      return n.toLocaleString();
+    }
+
     // Navigation Bar
-    function Navbar({ currentView, onNavigate, apiConnected, onSubmitQuizPrompt, visitorCount, liveUsers }) {
+    function Navbar({ currentView, onNavigate, apiConnected, onSubmitQuizPrompt, liveUsers }) {
       const [user, setUser] = useState(() => {
         try {
           const raw = localStorage.getItem('gateforge_auth_user');
@@ -1431,20 +1438,22 @@
               </div>
 
               <div className="flex items-center space-x-2 sm:space-x-3">
-                {/* Live Active Presence Badge */}
-                <div
-                  className="flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono shadow-sm transition-all hover:bg-emerald-500/15"
-                  title="Current active live users on GATEForge"
-                >
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-                  </span>
-                  <span className="font-bold text-emerald-400 font-mono tracking-tight text-xs">
-                    {liveUsers !== null && liveUsers !== undefined ? Math.max(1, liveUsers) : 1}
-                  </span>
-                  <span className="text-slate-400 font-sans text-[11px] hidden sm:inline">online</span>
-                </div>
+                {/* Live Active Presence Badge (shown only when >= 3 live users) */}
+                {liveUsers !== null && liveUsers !== undefined && liveUsers >= 3 && (
+                  <div
+                    className="flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono shadow-sm transition-all hover:bg-emerald-500/15"
+                    title="Current active live users on GATEForge"
+                  >
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                    </span>
+                    <span className="font-bold text-emerald-400 font-mono tracking-tight text-xs">
+                      {liveUsers}
+                    </span>
+                    <span className="text-slate-400 font-sans text-[11px] hidden sm:inline">online</span>
+                  </div>
+                )}
 
                 {/* Desktop Navigation Links */}
                 <nav className="hidden md:flex items-center space-x-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800/90 backdrop-blur-sm">
@@ -2187,13 +2196,18 @@
                 </h2>
               </div>
               <div className="flex items-center space-x-3 text-xs font-mono">
-                <span className="hidden sm:inline-flex items-center space-x-1.5 text-slate-400 border-r border-slate-800 pr-3">
-                  <Icons.Users />
-                  <span className="text-slate-200 font-bold">
-                    {stats?.peopleVisitedSoFar ?? stats?.uniqueVisitors ?? 54}
-                  </span>
-                  <span>visits</span>
-                </span>
+                {(() => {
+                  const visitCount = stats?.peopleVisitedSoFar ?? stats?.uniqueVisitors ?? 0;
+                  return visitCount > 0 ? (
+                    <span className="hidden sm:inline-flex items-center space-x-1.5 text-slate-500 border-r border-slate-800 pr-3">
+                      <Icons.Users />
+                      <span className="text-slate-400 font-semibold">
+                        {formatVisitCount(visitCount)}
+                      </span>
+                      <span>visits</span>
+                    </span>
+                  ) : null;
+                })()}
                 <span className="inline-flex items-center space-x-1.5 text-emerald-400">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                   <span>Synchronized</span>
@@ -7078,7 +7092,6 @@
 
       const [currentView, setCurrentView] = useState(getInitialView);
       const [apiConnected, setApiConnected] = useState(true);
-      const [visitorCount, setVisitorCount] = useState(null);
       const [liveUsers, setLiveUsers] = useState(null);
       const [isModalOpen, setIsModalOpen] = useState(false);
       const [practiceFilter, setPracticeFilter] = useState(null);
@@ -7132,8 +7145,7 @@
           .then(r => r.json())
           .then(res => {
             if (res.success && res.data) {
-              setVisitorCount(res.data.peopleVisitedSoFar ?? res.data.uniqueVisitors ?? 1);
-              setLiveUsers(res.data.liveUsers ?? 1);
+              setLiveUsers(res.data.liveUsers ?? null);
             }
           })
           .catch(() => {});
@@ -7147,9 +7159,8 @@
             })
               .then(r => r.json())
               .then(res => {
-                if (res.success && res.data) {
-                  if (res.data.liveUsers !== undefined) setLiveUsers(res.data.liveUsers);
-                  if (res.data.peopleVisitedSoFar !== undefined) setVisitorCount(res.data.peopleVisitedSoFar);
+                if (res.success && res.data && res.data.liveUsers !== undefined) {
+                  setLiveUsers(res.data.liveUsers);
                 }
                 lastPing = Date.now();
               })
@@ -7166,9 +7177,8 @@
             })
               .then(r => r.json())
               .then(res => {
-                if (res.success && res.data) {
-                  if (res.data.liveUsers !== undefined) setLiveUsers(res.data.liveUsers);
-                  if (res.data.peopleVisitedSoFar !== undefined) setVisitorCount(res.data.peopleVisitedSoFar);
+                if (res.success && res.data && res.data.liveUsers !== undefined) {
+                  setLiveUsers(res.data.liveUsers);
                 }
                 lastPing = Date.now();
               })
@@ -7209,7 +7219,6 @@
               currentView={currentView}
               onNavigate={handleNavigate}
               apiConnected={apiConnected}
-              visitorCount={visitorCount}
               liveUsers={liveUsers}
               onSubmitQuizPrompt={() => setIsModalOpen(true)}
             />

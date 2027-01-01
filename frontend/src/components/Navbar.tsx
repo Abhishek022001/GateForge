@@ -20,7 +20,6 @@ interface NavbarProps {
   currentView: 'home' | 'practice' | 'ai-practice' | 'ai-tutor';
   onNavigate: (view: 'home' | 'practice' | 'ai-practice' | 'ai-tutor') => void;
   apiConnected?: boolean;
-  visitorCount?: number;
   liveUsersCount?: number;
 }
 
@@ -479,20 +478,22 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Navigation & Presence & Auth */}
           <div className="flex items-center space-x-2 sm:space-x-3">
-            {/* Live Active Presence Badge */}
-            <div
-              className="flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono shadow-sm transition-all hover:bg-emerald-500/15"
-              title="Current active live users on GATEForge"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-              </span>
-              <span className="font-bold text-emerald-400 font-mono tracking-tight text-xs">
-                {liveUsersCount !== null && liveUsersCount !== undefined ? Math.max(1, liveUsersCount) : 1}
-              </span>
-              <span className="text-slate-400 font-sans text-[11px] hidden sm:inline">online</span>
-            </div>
+            {/* Live Active Presence Badge (shown only when >= 3 live users) */}
+            {liveUsersCount !== null && liveUsersCount >= 3 && (
+              <div
+                className="flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono shadow-sm transition-all hover:bg-emerald-500/15"
+                title="Current active live users on GATEForge"
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                </span>
+                <span className="font-bold text-emerald-400 font-mono tracking-tight text-xs">
+                  {liveUsersCount}
+                </span>
+                <span className="text-slate-400 font-sans text-[11px] hidden sm:inline">online</span>
+              </div>
+            )}
 
             {/* Desktop Navigation Links */}
             <nav className="hidden md:flex items-center space-x-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800/90">

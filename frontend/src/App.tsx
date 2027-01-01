@@ -23,7 +23,6 @@ export const App: React.FC = () => {
 
   const [currentView, setCurrentView] = useState<'home' | 'practice' | 'ai-practice' | 'ai-tutor'>(getInitialView);
   const [apiConnected, setApiConnected] = useState<boolean>(true);
-  const [visitorCount, setVisitorCount] = useState<number | null>(null);
   const [liveUsers, setLiveUsers] = useState<number | null>(null);
 
   // Sync view navigation with browser history
@@ -74,8 +73,7 @@ export const App: React.FC = () => {
       try {
         const data = await api.getStats(clientSessionId);
         if (isMounted) {
-          setVisitorCount(data.peopleVisitedSoFar ?? data.uniqueVisitors ?? 1);
-          setLiveUsers(data.liveUsers ?? 1);
+          setLiveUsers(data.liveUsers ?? null);
         }
       } catch (_) {}
     };
@@ -86,9 +84,8 @@ export const App: React.FC = () => {
       if (document.visibilityState === 'visible') {
         try {
           const stats = await api.sendHeartbeat(clientSessionId);
-          if (isMounted) {
-            if (stats.liveUsers !== undefined) setLiveUsers(stats.liveUsers);
-            if (stats.peopleVisitedSoFar !== undefined) setVisitorCount(stats.peopleVisitedSoFar);
+          if (isMounted && stats.liveUsers !== undefined) {
+            setLiveUsers(stats.liveUsers);
           }
           lastPing = Date.now();
         } catch (_) {}
@@ -100,9 +97,8 @@ export const App: React.FC = () => {
       if (document.visibilityState === 'visible' && Date.now() - lastPing > 20000) {
         try {
           const stats = await api.sendHeartbeat(clientSessionId);
-          if (isMounted) {
-            if (stats.liveUsers !== undefined) setLiveUsers(stats.liveUsers);
-            if (stats.peopleVisitedSoFar !== undefined) setVisitorCount(stats.peopleVisitedSoFar);
+          if (isMounted && stats.liveUsers !== undefined) {
+            setLiveUsers(stats.liveUsers);
           }
           lastPing = Date.now();
         } catch (_) {}
@@ -135,7 +131,6 @@ export const App: React.FC = () => {
         currentView={currentView}
         onNavigate={handleNavigate}
         apiConnected={apiConnected}
-        visitorCount={visitorCount ?? undefined}
         liveUsersCount={liveUsers ?? undefined}
       />
 

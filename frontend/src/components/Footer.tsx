@@ -10,7 +10,7 @@ export const Footer: React.FC = () => {
           <span>AI-Powered GATE Preparation Platform</span>
         </div>
         <div>
-          <span>Phase 1 Architecture Foundation • Strict Separation of Concerns</span>
+          <span>GATE CS Practice &amp; AI Preparation</span>
         </div>
       </div>
     </footer>
