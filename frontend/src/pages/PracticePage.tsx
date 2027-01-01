@@ -6,6 +6,7 @@ import {
   ChevronLeft,
   RotateCcw,
   Sparkles,
+  X,
   XCircle,
 } from 'lucide-react';
 import { ProgressBar } from '../components/ProgressBar';
@@ -26,6 +27,7 @@ export const PracticePage: React.FC<PracticePageProps> = ({ onBackToHome }) => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [showSummary, setShowSummary] = useState<boolean>(false);
 
   // Fetch practice questions from API
@@ -76,6 +78,7 @@ export const PracticePage: React.FC<PracticePageProps> = ({ onBackToHome }) => {
     if (!currentQuestion || !selectedOption || isSubmitting) return;
 
     setIsSubmitting(true);
+    setSubmitError(null);
     try {
       const result = await api.submitAnswer(currentQuestion.id, selectedOption);
       setEvaluations((prev) => ({
@@ -84,7 +87,7 @@ export const PracticePage: React.FC<PracticePageProps> = ({ onBackToHome }) => {
       }));
     } catch (err) {
       console.error('Answer submission failed:', err);
-      alert(`Submission error: ${(err as Error).message}`);
+      setSubmitError((err as Error).message || 'Could not submit your answer. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -92,6 +95,7 @@ export const PracticePage: React.FC<PracticePageProps> = ({ onBackToHome }) => {
 
   // Navigation handlers
   const handleNextQuestion = () => {
+    setSubmitError(null);
     if (currentIndex < questions.length - 1) {
       const nextIndex = currentIndex + 1;
       setCurrentIndex(nextIndex);
@@ -103,6 +107,7 @@ export const PracticePage: React.FC<PracticePageProps> = ({ onBackToHome }) => {
   };
 
   const handlePreviousQuestion = () => {
+    setSubmitError(null);
     if (currentIndex > 0) {
       const prevIndex = currentIndex - 1;
       setCurrentIndex(prevIndex);
@@ -112,6 +117,7 @@ export const PracticePage: React.FC<PracticePageProps> = ({ onBackToHome }) => {
   };
 
   const handleJumpToQuestion = (index: number) => {
+    setSubmitError(null);
     if (index >= 0 && index < questions.length) {
       setCurrentIndex(index);
       const targetQuestion = questions[index];
@@ -121,6 +127,7 @@ export const PracticePage: React.FC<PracticePageProps> = ({ onBackToHome }) => {
   };
 
   const handleResetCurrentSelection = () => {
+    setSubmitError(null);
     if (currentQuestion) {
       setSelectedOption(null);
       setEvaluations((prev) => {
@@ -146,7 +153,7 @@ export const PracticePage: React.FC<PracticePageProps> = ({ onBackToHome }) => {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center">
         <div className="inline-block p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl mb-4">
-          <div className="w-8 h-8 border-3 border-brand-500 border-t-transparent rounded-full animate-spin mx-auto" />
+          <div className="w-8 h-8 border-[3px] border-brand-500 border-t-transparent rounded-full animate-spin mx-auto" />
         </div>
         <h3 className="text-lg font-bold text-white mb-1">Loading GATE Questions</h3>
         <p className="text-xs text-slate-400 font-mono">
@@ -370,6 +377,27 @@ export const PracticePage: React.FC<PracticePageProps> = ({ onBackToHome }) => {
           })}
         </div>
       </div>
+
+      {/* Inline Submission Error Banner */}
+      {submitError && (
+        <div
+          role="alert"
+          className="mb-4 bg-rose-950/30 border border-rose-800/80 rounded-xl px-4 py-3 text-xs text-rose-200 flex items-center justify-between gap-3"
+        >
+          <div className="flex items-center gap-2 min-w-0">
+            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+            <span className="break-words">{submitError}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setSubmitError(null)}
+            aria-label="Dismiss error"
+            className="p-1 rounded-md text-rose-300 hover:text-white hover:bg-rose-900/50 transition cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
 
       {/* Active Question Card */}
       {currentQuestion && (

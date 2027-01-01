@@ -45,10 +45,10 @@ const TECHNICAL_GATE_SUBJECTS = [
 ];
 
 const LOADING_STAGES = [
-  'Preparing your AI practice set...',
-  'Analyzing relevant GATE patterns...',
-  'Generating verified questions with bounded retries...',
-  'Checking correctness & originality safeguards...',
+  'Preparing your practice set...',
+  'Selecting relevant GATE CS patterns...',
+  'Drafting fresh MCQ, MSQ, and NAT questions...',
+  'Verifying math, options, and answer keys...',
 ];
 
 interface AIPracticePageProps {
@@ -376,12 +376,9 @@ export const AIPracticePage: React.FC<AIPracticePageProps> = () => {
           <div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2.5">
               AI Practice Session
-              <span className="px-2.5 py-0.5 text-[10px] font-mono font-bold tracking-wider uppercase bg-violet-950/80 text-violet-300 border border-violet-700/60 rounded-full">
-                Checkpoint 4B
-              </span>
             </h1>
             <p className="text-xs sm:text-sm text-slate-400">
-              Multi-question practice sessions authored on-demand by Groq (Llama 3.3 70B) & verified against official GATE patterns
+              Custom MCQ, MSQ, and NAT sets modeled on official GATE CS patterns.
             </p>
           </div>
         </div>
@@ -427,8 +424,8 @@ export const AIPracticePage: React.FC<AIPracticePageProps> = () => {
               <Sliders className="w-4 h-4 text-violet-400" />
               <span>Session Specifications</span>
             </div>
-            <span className="text-[11px] font-mono text-slate-500">
-              Bounded Retries • Ephemeral Session • Anti-Leak Safeguard
+            <span className="text-[11px] font-mono text-slate-400">
+              Answers graded on submit
             </span>
           </div>
 
@@ -518,7 +515,7 @@ export const AIPracticePage: React.FC<AIPracticePageProps> = () => {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
             <div className="flex items-center space-x-2 text-xs text-slate-400 font-mono">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span>Controlled concurrency (max 2) • In-session duplicate protection</span>
+              <span>No duplicate questions in a session</span>
             </div>
 
             <button

@@ -466,13 +466,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="font-extrabold text-base sm:text-lg tracking-tight text-white font-sans">
+                <span className="font-extrabold text-base sm:text-lg tracking-tight text-white font-sans whitespace-nowrap">
                   GATE<span className="text-brand-400">Forge</span>
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 font-mono tracking-tight hidden md:block">
-                AI Question Intelligence &amp; Pattern Analysis
-              </p>
             </div>
           </div>
 
@@ -481,73 +478,81 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Live Active Presence Badge (shown only when >= 3 live users) */}
             {liveUsersCount !== null && liveUsersCount >= 3 && (
               <div
-                className="flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono shadow-sm transition-all hover:bg-emerald-500/15"
+                className="flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono shadow-sm transition-all hover:bg-emerald-500/15 whitespace-nowrap shrink-0"
                 title="Current active live users on GATEForge"
               >
-                <span className="relative flex h-2 w-2">
+                <span className="relative flex h-2 w-2 shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
                 </span>
                 <span className="font-bold text-emerald-400 font-mono tracking-tight text-xs">
                   {liveUsersCount}
                 </span>
-                <span className="text-slate-400 font-sans text-[11px] hidden sm:inline">online</span>
+                <span className="text-slate-400 font-sans text-[11px] hidden xl:inline">online</span>
               </div>
             )}
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden md:flex items-center space-x-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800/90">
+            <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800/90">
               <button
+                type="button"
                 onClick={() => onNavigate('home')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center space-x-1.5 ${
+                aria-current={currentView === 'home' ? 'page' : undefined}
+                className={`px-2 lg:px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${
                   currentView === 'home'
                     ? 'bg-slate-800 text-white shadow-sm border border-slate-700/80 font-semibold'
                     : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
                 }`}
               >
-                <Compass className="w-3.5 h-3.5" />
+                <span className="hidden lg:inline-flex shrink-0"><Compass className="w-3.5 h-3.5" /></span>
                 <span>Home</span>
               </button>
 
               <button
+                type="button"
                 onClick={() => onNavigate('practice')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center space-x-1.5 ${
+                aria-current={currentView === 'practice' ? 'page' : undefined}
+                className={`px-2 lg:px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${
                   currentView === 'practice'
                     ? 'bg-slate-800 text-white shadow-sm border border-slate-700/80 font-semibold'
                     : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
                 }`}
               >
-                <Terminal className="w-3.5 h-3.5" />
+                <span className="hidden lg:inline-flex shrink-0"><Terminal className="w-3.5 h-3.5" /></span>
                 <span>Practice</span>
               </button>
 
               <button
+                type="button"
                 onClick={() => onNavigate('ai-practice')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center space-x-1.5 ${
+                aria-current={currentView === 'ai-practice' ? 'page' : undefined}
+                className={`px-2 lg:px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${
                   currentView === 'ai-practice'
                     ? 'bg-indigo-600/30 text-indigo-200 shadow-sm border border-indigo-500/40 font-semibold'
                     : 'text-slate-400 hover:text-indigo-300 hover:bg-slate-800/50'
                 }`}
               >
-                <Zap className="w-3.5 h-3.5 text-indigo-400" />
+                <span className="hidden lg:inline-flex shrink-0"><Zap className="w-3.5 h-3.5 text-indigo-400" /></span>
                 <span>AI Practice</span>
               </button>
 
               <button
+                type="button"
                 onClick={() => onNavigate('ai-tutor')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center space-x-1.5 ${
+                aria-current={currentView === 'ai-tutor' ? 'page' : undefined}
+                className={`px-2 lg:px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${
                   currentView === 'ai-tutor'
                     ? 'bg-violet-600/30 text-violet-200 shadow-sm border border-violet-500/40 font-semibold'
                     : 'text-slate-400 hover:text-violet-300 hover:bg-slate-800/50'
                 }`}
               >
-                <Brain className="w-3.5 h-3.5 text-violet-400" />
+                <span className="hidden lg:inline-flex shrink-0"><Brain className="w-3.5 h-3.5 text-violet-400" /></span>
                 <span>AI Tutor</span>
               </button>
             </nav>
 
             {/* Authentication Pill / User Capsule */}
-            <div className="relative" ref={dropdownRef}>
+            <div className="relative shrink-0" ref={dropdownRef}>
               {user ? (
                 <div>
                   <button
@@ -565,25 +570,25 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }
                     aria-expanded={isDropdownOpen}
                     aria-haspopup="menu"
-                    className="flex items-center space-x-1.5 sm:space-x-2 pl-1 pr-2 sm:pr-2.5 py-1 rounded-full bg-slate-900 border border-slate-700 hover:border-slate-600 transition-all text-xs font-medium text-slate-200 shadow-sm cursor-pointer"
+                    className="flex items-center space-x-1.5 sm:space-x-2 pl-1 pr-2 sm:pr-2.5 py-1 rounded-full bg-slate-900 border border-slate-700 hover:border-slate-600 transition-all text-xs font-medium text-slate-200 shadow-sm cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
                     title={user.name}
                   >
                     {user.picture ? (
                       <img
                         src={user.picture}
                         alt={user.name}
-                        className="w-5 h-5 sm:w-6 sm:h-6 rounded-full object-cover border border-slate-700"
+                        className="w-5 h-5 sm:w-6 sm:h-6 rounded-full object-cover border border-slate-700 shrink-0"
                         referrerPolicy="no-referrer"
                       />
                     ) : (
-                      <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-tr from-brand-600 to-indigo-500 text-white flex items-center justify-center font-bold text-[10px]">
+                      <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-tr from-brand-600 to-indigo-500 text-white flex items-center justify-center font-bold text-[10px] shrink-0">
                         {(user.name || 'G').charAt(0).toUpperCase()}
                       </div>
                     )}
-                    <span className="max-w-[80px] sm:max-w-[110px] truncate hidden sm:inline font-sans font-semibold">
+                    <span className="max-w-[120px] sm:max-w-[140px] truncate hidden lg:inline font-sans font-semibold">
                       {user.name.split(' ')[0]}
                     </span>
-                    <ChevronDown className="w-3 h-3 text-slate-400" />
+                    <ChevronDown className="w-3 h-3 text-slate-400 shrink-0" />
                   </button>
 
                   {/* Profile Dropdown Menu */}
@@ -1028,50 +1033,54 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Mobile Bottom Navigation Bar */}
       <nav
         aria-label="Mobile navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur-xl border-t border-slate-800/80 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom,0.5rem))] flex items-center justify-around shadow-2xl"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur-xl border-t border-slate-800/80 px-1 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom,0.5rem))] flex items-center justify-around shadow-2xl"
       >
         <button
           type="button"
           onClick={() => onNavigate('home')}
-          className={`flex flex-col items-center justify-center flex-1 py-1 rounded-xl transition cursor-pointer ${
+          aria-current={currentView === 'home' ? 'page' : undefined}
+          className={`flex flex-col items-center justify-center flex-1 min-w-0 min-h-[44px] px-0.5 py-1 rounded-lg whitespace-nowrap transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${
             currentView === 'home' ? 'text-brand-400 font-bold bg-brand-500/10' : 'text-slate-400 hover:text-slate-200'
           }`}
         >
-          <Compass className="w-4 h-4" />
-          <span className="text-[10px] mt-0.5 font-medium tracking-tight">Home</span>
+          <Compass className="w-4 h-4 shrink-0" />
+          <span className="text-[10px] leading-none mt-1 font-medium tracking-tight">Home</span>
         </button>
 
         <button
           type="button"
           onClick={() => onNavigate('practice')}
-          className={`flex flex-col items-center justify-center flex-1 py-1 rounded-xl transition cursor-pointer ${
+          aria-current={currentView === 'practice' ? 'page' : undefined}
+          className={`flex flex-col items-center justify-center flex-1 min-w-0 min-h-[44px] px-0.5 py-1 rounded-lg whitespace-nowrap transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${
             currentView === 'practice' ? 'text-brand-400 font-bold bg-brand-500/10' : 'text-slate-400 hover:text-slate-200'
           }`}
         >
-          <Terminal className="w-4 h-4" />
-          <span className="text-[10px] mt-0.5 font-medium tracking-tight">Practice</span>
+          <Terminal className="w-4 h-4 shrink-0" />
+          <span className="text-[10px] leading-none mt-1 font-medium tracking-tight">Practice</span>
         </button>
 
         <button
           type="button"
           onClick={() => onNavigate('ai-practice')}
-          className={`flex flex-col items-center justify-center flex-1 py-1 rounded-xl transition cursor-pointer ${
+          aria-current={currentView === 'ai-practice' ? 'page' : undefined}
+          className={`flex flex-col items-center justify-center flex-1 min-w-0 min-h-[44px] px-0.5 py-1 rounded-lg whitespace-nowrap transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${
             currentView === 'ai-practice' ? 'text-indigo-400 font-bold bg-indigo-500/10' : 'text-slate-400 hover:text-slate-200'
           }`}
         >
-          <Zap className="w-4 h-4" />
-          <span className="text-[10px] mt-0.5 font-medium tracking-tight">AI Quiz</span>
+          <Zap className="w-4 h-4 shrink-0" />
+          <span className="text-[10px] leading-none mt-1 font-medium tracking-tight">AI Quiz</span>
         </button>
 
         <button
           type="button"
           onClick={() => onNavigate('ai-tutor')}
-          className={`flex flex-col items-center justify-center flex-1 py-1 rounded-xl transition cursor-pointer ${
+          aria-current={currentView === 'ai-tutor' ? 'page' : undefined}
+          className={`flex flex-col items-center justify-center flex-1 min-w-0 min-h-[44px] px-0.5 py-1 rounded-lg whitespace-nowrap transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${
             currentView === 'ai-tutor' ? 'text-violet-400 font-bold bg-violet-500/10' : 'text-slate-400 hover:text-slate-200'
           }`}
         >
-          <Brain className="w-4 h-4" />
-          <span className="text-[10px] mt-0.5 font-medium tracking-tight">Tutor</span>
+          <Brain className="w-4 h-4 shrink-0" />
+          <span className="text-[10px] leading-none mt-1 font-medium tracking-tight">Tutor</span>
         </button>
       </nav>
     </>

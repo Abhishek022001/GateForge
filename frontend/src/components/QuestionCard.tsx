@@ -41,9 +41,9 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
       {/* Question Metadata Header */}
       <div className="p-5 border-b border-slate-800/80 bg-slate-900/50 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          {question.source?.type === 'PYQ' || (question as any).source?.type === 'OFFICIAL_PYQ' || (question as any).sourceType === 'OFFICIAL_PYQ' || Boolean((question as any).provenance) || Boolean(question.year) ? (
+          {question.source?.type === 'PYQ' || (question as any).source?.type === 'OFFICIAL_PYQ' || (question as any).sourceType === 'OFFICIAL_PYQ' ? (
             <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-950 text-emerald-300 border border-emerald-700/60 tracking-wide uppercase">
-              Official GATE PYQ • {question.year || question.source?.year || '2024'}
+              Official GATE PYQ{question.year || question.source?.year ? ` • ${question.year || question.source?.year}` : ''}
             </span>
           ) : (
             <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-violet-950 text-violet-300 border border-violet-700/60 tracking-wide uppercase">

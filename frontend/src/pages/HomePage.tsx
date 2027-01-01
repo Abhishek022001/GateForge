@@ -192,31 +192,29 @@ export const HomePage: React.FC<HomePageProps> = ({
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
       {/* Hero Section */}
       <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-        <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-indigo-500/30 text-indigo-300 text-xs font-medium mb-6 shadow-sm shadow-indigo-500/10">
-          <Network className="w-3.5 h-3.5 text-indigo-400" />
-          <span>Source-Grounded AI Question Intelligence</span>
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-slate-700/80 text-slate-300 text-xs font-medium mb-5">
+          <BookOpen className="w-3.5 h-3.5 text-slate-400" />
+          <span>Official GATE CS Archive</span>
         </div>
 
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight [text-wrap:balance]">
           AI-Powered GATE CS Practice Built from{' '}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400">
             Official PYQ Patterns
           </span>
         </h1>
 
-        <p className="text-sm sm:text-base text-slate-400 mb-8 leading-relaxed font-normal max-w-2xl mx-auto">
-          Analyzes historical question patterns, cognitive skills, and distractor traps from official
-          GATE examinations to generate new, verified practice problems with zero answer leakage.
+        <p className="max-w-xl mx-auto text-sm sm:text-base text-slate-400 leading-relaxed [text-wrap:balance] mb-8">
+          Generate fresh MCQ, MSQ, and NAT problems from official exam patterns. Answers stay hidden until you submit.
         </p>
 
         {/* Structured 3-Tier Call to Actions */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <button
             type="button"
             onClick={onStartAIPractice}
-            className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-7 py-3.5 rounded-xl text-sm sm:text-base font-bold bg-gradient-to-r from-brand-600 via-blue-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white shadow-lg shadow-brand-500/25 transition-all transform hover:-translate-y-0.5 cursor-pointer"
+            className="w-full sm:w-auto h-11 px-5 rounded-xl text-sm whitespace-nowrap inline-flex items-center justify-center gap-2 transition-colors cursor-pointer bg-brand-600 hover:bg-brand-500 text-white font-semibold shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
           >
-            <Zap className="w-4 h-4 text-amber-300" />
             <span>Start AI Practice</span>
             <ArrowRight className="w-4 h-4" />
           </button>
@@ -225,19 +223,19 @@ export const HomePage: React.FC<HomePageProps> = ({
             <button
               type="button"
               onClick={onOpenAITutor}
-              className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold bg-slate-900/90 hover:bg-slate-800 text-indigo-300 border border-indigo-500/40 hover:border-indigo-400 shadow-md shadow-indigo-500/10 transition-all transform hover:-translate-y-0.5 cursor-pointer"
+              className="w-full sm:w-auto h-11 px-5 rounded-xl text-sm whitespace-nowrap inline-flex items-center justify-center gap-2 transition-colors cursor-pointer bg-slate-900 hover:bg-slate-800 text-slate-100 border border-slate-700 hover:border-slate-600 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
             >
-              <Brain className="w-4 h-4 text-indigo-400" />
-              <span>RAG AI Tutor</span>
+              <Brain className="w-4 h-4 text-slate-300" strokeWidth={1.75} />
+              <span>AI Tutor</span>
             </button>
           )}
 
           <button
             type="button"
             onClick={onExploreQuestionBank}
-            className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-medium bg-slate-900/60 hover:bg-slate-800 text-slate-300 border border-slate-800 hover:border-slate-700 transition cursor-pointer"
+            className="w-full sm:w-auto h-11 px-5 rounded-xl text-sm whitespace-nowrap inline-flex items-center justify-center gap-2 transition-colors cursor-pointer bg-transparent hover:bg-slate-900/70 text-slate-400 hover:text-slate-100 border border-transparent hover:border-slate-800 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
           >
-            <Database className="w-4 h-4 text-slate-400" />
+            <Database className="w-4 h-4" />
             <span>Question Bank</span>
           </button>
         </div>
