@@ -127,4 +127,80 @@ describe('Questions Bank & Answer Evaluation API', () => {
     const wrongBody = await wrongRes.json();
     assert.equal(wrongBody.data.isCorrect, false, 'Incorrect numeric value should be false');
   });
+
+  it('should preserve corpus integrity fixes (2023 shift, curated IDs, q48, q27 alt keys, q65 cleanup, DBMS alias)', async () => {
+    // 1. Curated & official 2024 Q16 must be distinct (no ID overwrite collision)
+    const [official16, curated16] = await Promise.all([
+      fetch(`${baseUrl}/api/questions/gate-2024-cs-q16`).then((r) => r.json()),
+      fetch(`${baseUrl}/api/questions/gate-curated-cs-q16`).then((r) => r.json()),
+    ]);
+    assert.equal(official16.success, true);
+    assert.equal(curated16.success, true);
+    assert.notEqual(official16.data.question, curated16.data.question);
+
+    // 2. gate-curated-cs-q48 grades 2 as correct and 3 as incorrect
+    const [q48Right, q48Wrong] = await Promise.all([
+      fetch(`${baseUrl}/api/questions/gate-curated-cs-q48/answer`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ answer: '2' }),
+      }).then((r) => r.json()),
+      fetch(`${baseUrl}/api/questions/gate-curated-cs-q48/answer`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ answer: '3' }),
+      }).then((r) => r.json()),
+    ]);
+    assert.equal(q48Right.data.isCorrect, true);
+    assert.equal(q48Wrong.data.isCorrect, false);
+
+    // 3. Re-synced gate-2023-cs-q27 accepts both official keys (['A','C','D'] and ['C','D']) and strips alt key publicly
+    const q27List = await fetch(`${baseUrl}/api/questions?search=starvation&limit=20`).then((r) => r.json());
+    const q27Row = q27List.data.find((q) => q.id === 'gate-2023-cs-q27');
+    assert.ok(q27Row, 'Expected gate-2023-cs-q27 in public listing');
+    assert.equal(q27Row.alternateCorrectAnswers, undefined, 'alternateCorrectAnswers must not leak publicly');
+
+    for (const [ans, expected] of [
+      [['A', 'C', 'D'], true],
+      [['C', 'D'], true],
+      [['B', 'C', 'D'], false],
+    ]) {
+      const r = await fetch(`${baseUrl}/api/questions/gate-2023-cs-q27/answer`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ answer: ans }),
+      }).then((res) => res.json());
+      assert.equal(r.data.isCorrect, expected, `q27 answer ${JSON.stringify(ans)} expected ${expected}`);
+    }
+
+    // 4. Re-synced gate-2023-cs-q35 (ANSI-C funcp) = 7 and q65 (forwarding table) = 3 with no broken image
+    const q35Ans = await fetch(`${baseUrl}/api/questions/gate-2023-cs-q35/answer`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ answer: '7' }),
+    }).then((r) => r.json());
+    assert.equal(q35Ans.data.isCorrect, true);
+
+    const q65 = await fetch(`${baseUrl}/api/questions/gate-2023-cs-q65`).then((r) => r.json());
+    assert.equal(q65.data.imageUrl, undefined);
+    const q65Ans = await fetch(`${baseUrl}/api/questions/gate-2023-cs-q65/answer`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ answer: '3' }),
+    }).then((r) => r.json());
+    assert.equal(q65Ans.data.isCorrect, true);
+
+    // 5. gate-2022-cs-q65 has no appended official answer-key dump
+    const q22_65 = await fetch(`${baseUrl}/api/questions/gate-2022-cs-q65`).then((r) => r.json());
+    assert.equal(q22_65.data.question.includes('Key/Range'), false);
+    assert.equal(q22_65.data.question.includes('Q. No. Session'), false);
+
+    // 6. Canonical DBMS filter accepts both 'DBMS' and 'Databases' identically
+    const [dbmsRes, databasesRes] = await Promise.all([
+      fetch(`${baseUrl}/api/questions?subject=DBMS&limit=100`).then((r) => r.json()),
+      fetch(`${baseUrl}/api/questions?subject=Databases&limit=100`).then((r) => r.json()),
+    ]);
+    assert.equal(dbmsRes.pagination.total, databasesRes.pagination.total);
+    assert.ok(dbmsRes.pagination.total > 0);
+  });
 });

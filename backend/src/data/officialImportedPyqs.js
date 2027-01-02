@@ -49,7 +49,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q02",
@@ -101,7 +122,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q03",
@@ -153,7 +195,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q06",
@@ -205,7 +268,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q07",
@@ -257,7 +341,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q08",
@@ -309,7 +414,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q09",
@@ -361,7 +487,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q11",
@@ -413,7 +560,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "algorithms",
+      "problem solving"
+    ],
+    "subject": "Algorithms",
+    "topic": "Design & Analysis of Algorithms",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "algorithms",
+        "problem solving"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q12",
@@ -466,7 +634,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "finite automata",
+      "regular expressions"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Finite Automata & Regular Languages",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "finite automata",
+        "regular expressions"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q13",
@@ -518,7 +707,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "lexical analysis",
+      "ll/lr parsing",
+      "symbol table"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Lexical Analysis",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "lexical analysis",
+        "ll/lr parsing",
+        "symbol table"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q14",
@@ -570,7 +782,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "normalization",
+      "functional dependencies"
+    ],
+    "subject": "DBMS",
+    "topic": "Functional Dependencies & Normalization",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "normalization",
+        "functional dependencies"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q15",
@@ -622,7 +855,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "linked lists"
+    ],
+    "subject": "Data Structures",
+    "topic": "Linked Lists",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "linked lists"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q16",
@@ -674,7 +926,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "hash tables"
+    ],
+    "subject": "Data Structures",
+    "topic": "Hashing",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "hash tables"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q17",
@@ -726,7 +997,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "processes and threads",
+      "cpu scheduling",
+      "memory management"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Disk Scheduling & File Systems",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "processes and threads",
+        "cpu scheduling",
+        "memory management"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q18",
@@ -778,7 +1072,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "alu and registers"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Instructions & Microarchitecture",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "alu and registers"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q19",
@@ -830,7 +1143,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "synchronization",
+      "threads"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Process Synchronization & Deadlocks",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "synchronization",
+        "threads"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q20",
@@ -882,7 +1216,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "matrices and determinants"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Linear Algebra",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "matrices and determinants"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q21",
@@ -934,7 +1287,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "pointers",
+      "standard i/o"
+    ],
+    "subject": "Programming",
+    "topic": "Pointers & Memory Management",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "pointers",
+        "standard i/o"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q23",
@@ -990,7 +1364,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "context-free languages",
+      "decidability"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Context-Free Grammars & PDA",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "context-free languages",
+        "decidability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q24",
@@ -1046,7 +1441,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "page replacement"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Virtual Memory & Paging",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "page replacement"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q25",
@@ -1101,7 +1515,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "relational algebra",
+      "relational model"
+    ],
+    "subject": "DBMS",
+    "topic": "SQL & Relational Algebra",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "relational algebra",
+        "relational model"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q26",
@@ -1156,7 +1591,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "deadlock"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Process Synchronization & Deadlocks",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "deadlock"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q27",
@@ -1212,7 +1666,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "algebraic structures"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Group Theory & Algebraic Structures",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "algebraic structures"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q28",
@@ -1250,7 +1723,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "ip addressing",
+      "routing protocols",
+      "tcp/udp"
+    ],
+    "subject": "Computer Networks",
+    "topic": "IP Addressing & Routing",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "ip addressing",
+        "routing protocols",
+        "tcp/udp"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q29",
@@ -1288,7 +1784,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "lexical analysis",
+      "parsing",
+      "syntax directed translation"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Syntax Analysis & Parsing",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "lexical analysis",
+        "parsing",
+        "syntax directed translation"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q30",
@@ -1326,7 +1845,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "graph theory"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Graph Theory",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "graph theory"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q31",
@@ -1364,7 +1902,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "candidate keys"
+    ],
+    "subject": "DBMS",
+    "topic": "Functional Dependencies & Normalization",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "candidate keys"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q32",
@@ -1402,7 +1959,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "combinatorics"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Combinatorics & Recurrences",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "combinatorics"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q33",
@@ -1440,7 +2016,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "cache memory"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Cache Memory & Memory Hierarchy",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "cache memory"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q34",
@@ -1478,7 +2073,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "calculus"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Calculus",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "calculus"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q35",
@@ -1516,7 +2130,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "application protocols"
+    ],
+    "subject": "Computer Networks",
+    "topic": "Application Layer Protocols",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "application protocols"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q36",
@@ -1568,7 +2201,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "combinatorics"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Combinatorics & Recurrences",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "combinatorics"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q37",
@@ -1620,7 +2272,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "matrices and determinants"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Linear Algebra",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "matrices and determinants"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q38",
@@ -1672,7 +2343,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "virtual memory"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Virtual Memory & Paging",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "virtual memory"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q39",
@@ -1724,7 +2414,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "sql",
+      "relational algebra",
+      "normalization"
+    ],
+    "subject": "DBMS",
+    "topic": "Relational Model & Queries",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "sql",
+        "relational algebra",
+        "normalization"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q40",
@@ -1777,7 +2490,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "alu and registers"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Instructions & Microarchitecture",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "alu and registers"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q41",
@@ -1829,7 +2561,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "ieee-754",
+      "alu and registers"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Data Representation (IEEE-754)",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "ieee-754",
+        "alu and registers"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q42",
@@ -1881,7 +2634,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "round robin",
+      "context switch",
+      "cpu scheduling"
+    ],
+    "subject": "Operating Systems",
+    "topic": "CPU Scheduling",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "round robin",
+        "context switch",
+        "cpu scheduling"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q43",
@@ -1933,7 +2709,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "pointers",
+      "standard i/o"
+    ],
+    "subject": "Programming",
+    "topic": "Pointers & Memory Management",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "pointers",
+        "standard i/o"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q44",
@@ -1986,7 +2783,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "pointers",
+      "standard i/o"
+    ],
+    "subject": "Programming",
+    "topic": "Pointers & Memory Management",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "pointers",
+        "standard i/o"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q45",
@@ -2038,7 +2856,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "combinatorics"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Combinatorics & Recurrences",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "combinatorics"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q46",
@@ -2094,7 +2931,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "turing machines",
+      "decidability"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Turing Machines & Decidability",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "turing machines",
+        "decidability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q47",
@@ -2150,7 +3008,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "finite automata",
+      "regular languages",
+      "context-free grammars"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Context-Free Grammars & PDA",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "finite automata",
+        "regular languages",
+        "context-free grammars"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q48",
@@ -2206,7 +3087,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "finite automata",
+      "regular languages",
+      "context-free grammars"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Context-Free Grammars & PDA",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "finite automata",
+        "regular languages",
+        "context-free grammars"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q49",
@@ -2262,7 +3166,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "spanning trees"
+    ],
+    "subject": "Algorithms",
+    "topic": "Graph Algorithms",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "spanning trees"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q50",
@@ -2318,7 +3241,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "graph theory"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Graph Theory",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "graph theory"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q51",
@@ -2374,7 +3316,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "recurrences"
+    ],
+    "subject": "Algorithms",
+    "topic": "Asymptotic Analysis & Recurrences",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "recurrences"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q52",
@@ -2428,7 +3389,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "matrices and determinants"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Linear Algebra",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "matrices and determinants"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q54",
@@ -2484,7 +3464,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "cache memory"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Cache Memory & Memory Hierarchy",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "cache memory"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q56",
@@ -2522,7 +3521,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "sql",
+      "relational model"
+    ],
+    "subject": "DBMS",
+    "topic": "SQL & Relational Algebra",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "sql",
+        "relational model"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q57",
@@ -2561,7 +3581,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "routing protocols"
+    ],
+    "subject": "Computer Networks",
+    "topic": "IP Addressing & Routing",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "routing protocols"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q58",
@@ -2599,7 +3638,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "spanning trees"
+    ],
+    "subject": "Algorithms",
+    "topic": "Graph Algorithms",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "spanning trees"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q59",
@@ -2637,7 +3695,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "ip addressing",
+      "routing protocols",
+      "tcp/udp"
+    ],
+    "subject": "Computer Networks",
+    "topic": "Network Layer & Protocols",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "ip addressing",
+        "routing protocols",
+        "tcp/udp"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q60",
@@ -2675,7 +3756,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "tcp/udp"
+    ],
+    "subject": "Computer Networks",
+    "topic": "Transport Layer (TCP/UDP)",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "tcp/udp"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q61",
@@ -2713,7 +3813,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "instruction pipelining",
+      "cpu performance",
+      "alu and registers"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Instruction Pipelining & Hazards",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "instruction pipelining",
+        "cpu performance",
+        "alu and registers"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q62",
@@ -2752,7 +3875,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "stacks and queues"
+    ],
+    "subject": "Data Structures",
+    "topic": "Stacks & Queues",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "stacks and queues"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q63",
@@ -2790,7 +3932,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "processes and threads",
+      "cpu scheduling",
+      "memory management"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Process Management & Synchronization",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "processes and threads",
+        "cpu scheduling",
+        "memory management"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q64",
@@ -2828,11 +3993,34 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "demand paging",
+      "page replacement",
+      "virtual memory"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Virtual Memory & Paging",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "demand paging",
+        "page replacement",
+        "virtual memory"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2022-cs-q65",
-    "question": "Consider the following grammar along with translation rules.\n1 1\t• • •\t# { * }\tval val val\tS S T S S T\t\\rightarrow =\n• •\t{ }\tval val\tS T S T\t\\rightarrow =\n1 • 1• •\t% { }\tval val val\tT T R T T R\t/\t\\rightarrow =\n• •\t{ }\tval val\tT R T R\t\\rightarrow =\n• •\t{ }\tval val\tR id R id\t\\rightarrow =\nHere # and % are operators and id is a token that represents an integer and •val\tid\nrepresents the corresponding integer value. The set of non-terminals is { , , , }\tS T R P\nand a subscripted non-terminal indicates an instance of the non-terminal.\nUsing this translation scheme, the computed value of •val\tS for root of the parse tree\nfor the expression 20 #10%5 #8%2%2 is _____________.\n\nQ. No. Session Question\nType\nSubject\nName\nKey/Range Mark\n1 1 MCQ GA D 1\n2 1 MCQ GA C 1\n3 1 MCQ GA D 1\n4 1 MCQ GA A 1\n5 1 MCQ GA B 1\n6 1 MCQ GA B 2\n7 1 MCQ GA D 2\n8 1 MCQ GA D 2\n9 1 MCQ GA B 2\n10 1 MCQ GA D 2\n11 1 MCQ CS A 1\n12 1 MCQ CS D 1\n13 1 MCQ CS D 1\n14 1 MCQ CS A 1\n15 1 MCQ CS A 1\n16 1 MCQ CS B 1\n17 1 MCQ CS A 1\n18 1 MCQ CS B 1\n19 1 MCQ CS C 1\n20 1 MCQ CS C 1\n21 1 MCQ CS D 1\n22 1 MCQ CS C 1\n23 1 MSQ CS B,C,D 1\n24 1 MSQ CS A,B,D 1\n25 1 MSQ CS A,B 1\n26 1 MSQ CS A,D 1\n27 1 MSQ CS A,B,C 1\n28 1 NAT CS 509 to 509 1\n29 1 NAT CS 5 to 5 1\n30 1 NAT CS 36 to 36 1\n31 1 NAT CS 8 to 8 1\n32 1 NAT CS 7 to 7 1\n33 1 NAT CS 0.85 to 0.85 1\n34 1 NAT CS -0.5 to -0.5 1\n35 1 NAT CS 4 to 4 1\n36 1 MCQ CS A 2\n37 1 MCQ CS D 2\n38 1 MCQ CS C 2\n39 1 MCQ CS A 2\n40 1 MCQ CS C 2\n41 1 MCQ CS B 2\n42 1 MCQ CS D 2\n43 1 MCQ CS A 2\n44 1 MCQ CS A 2\n\n45 1 MCQ CS D 2\n46 1 MSQ CS A,B,C 2\n47 1 MSQ CS A,B,C 2\n48 1 MSQ CS B,C,D 2\n49 1 MSQ CS A,B,C 2\n50 1 MSQ CS A,B,C 2\n51 1 MSQ CS A,B,C 2\n52 1 MSQ CS A 2\n53 1 MSQ CS A,C,D 2\n54 1 MSQ CS A,B,D 2\n55 1 MSQ CS B,D 2\n56 1 NAT CS 2 to 2 2\n57 1 NAT CS 0.5 to 0.5 2\n58 1 NAT CS 24 to 24 2\n59 1 NAT CS 7.07 to 7.09 2\n60 1 NAT CS 33 to 33 2\n61 1 NAT CS 1.42 to 1.45 2\n62 1 NAT CS 0 to 0 2\n63 1 NAT CS 153 to 153 2\n64 1 NAT CS 0.6 to 0.6 2\n65 1 NAT CS 80 to 80 2",
+    "question": "Consider the following grammar along with translation rules.\n1 1\t• • •\t# { * }\tval val val\tS S T S S T\t\\rightarrow =\n• •\t{ }\tval val\tS T S T\t\\rightarrow =\n1 • 1• •\t% { }\tval val val\tT T R T T R\t/\t\\rightarrow =\n• •\t{ }\tval val\tT R T R\t\\rightarrow =\n• •\t{ }\tval val\tR id R id\t\\rightarrow =\nHere # and % are operators and id is a token that represents an integer and •val\tid\nrepresents the corresponding integer value. The set of non-terminals is { , , , }\tS T R P\nand a subscripted non-terminal indicates an instance of the non-terminal.\nUsing this translation scheme, the computed value of •val\tS for root of the parse tree\nfor the expression 20 #10%5 #8%2%2 is _____________.",
     "questionType": "NAT",
     "options": [],
     "correctAnswer": null,
@@ -2866,7 +4054,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "236fb65d02777feba9811b3c5ac62e6305ecfe789f2dd46e29e90f114f75951f",
       "notes": "Official GATE PYQ from GATE 2022 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "parse tree"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Syntax Directed Translation",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "parse tree"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q01",
@@ -2918,7 +4125,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q03",
@@ -2970,7 +4198,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q04",
@@ -3022,7 +4271,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q05",
@@ -3074,7 +4344,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q06",
@@ -3126,7 +4417,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q07",
@@ -3178,7 +4490,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q08",
@@ -3230,7 +4563,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q09",
@@ -3282,7 +4636,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q10",
@@ -3351,11 +4726,32 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
-    "id": "gate-2023-cs-q11",
-    "question": ".\nQ.11\nWhich one of the following sequences when stored in an array at locations\nA[1], . . . , A[10] forms a max-heap?",
+    "id": "gate-2023-cs-q12",
+    "question": "Which one of the following sequences when stored in an array at locations\nA[1], . . . , A[10] forms a max-heap?",
     "questionType": "MCQ",
     "options": [
       {
@@ -3372,59 +4768,7 @@ export const officialImportedPyqs = [
       },
       {
         "id": "D",
-        "text": "23, 14, 17, 1, 10, 13, 16, 12, 7, 5\nCS"
-      }
-    ],
-    "correctAnswer": "B",
-    "numericalAnswer": null,
-    "marks": 1,
-    "year": 2023,
-    "exam": "GATE",
-    "paper": "CS",
-    "section": "CS",
-    "questionNumber": 11,
-    "requiresFigure": false,
-    "extractionConfidence": 0.95,
-    "explanation": "Explanation not available yet.",
-    "source": {
-      "type": "PYQ",
-      "provider": "OFFICIAL_GATE",
-      "exam": "GATE",
-      "year": 2023,
-      "paper": "CS",
-      "section": "CS",
-      "questionNumber": 11,
-      "sourceUrl": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
-      "fetchedAt": "2026-10-22T18:57:20.756Z",
-      "checksum": "c2170087597455affd95bf8e667e8a5f92f4ae48248470932ec160adc21e0fc0",
-      "questionPaperSourceId": "gate-2023-cs-paper",
-      "answerKeySourceId": "gate-2023-cs-key",
-      "questionPaperChecksum": "c2170087597455affd95bf8e667e8a5f92f4ae48248470932ec160adc21e0fc0",
-      "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
-      "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
-    },
-    "concepts": []
-  },
-  {
-    "id": "gate-2023-cs-q12",
-    "question": "Let SLLdel be a function that deletes a node in a singly-linked list given a pointer\nto the node and a pointer to the head of the list. Similarly, let DLLdel be another\nfunction that deletes a node in a doubly-linked list given a pointer to the node and\na pointer to the head of the list.\nLet n denote the number of nodes in each of the linked lists. Which one of the\nfollowing choices is TRUE about the worst-case time complexity of SLLdel and\nDLLdel?",
-    "questionType": "MCQ",
-    "options": [
-      {
-        "id": "A",
-        "text": "SLLdel is O(1) and DLLdel is O(n)"
-      },
-      {
-        "id": "B",
-        "text": "Both SLLdel and DLLdel are O(log(n))"
-      },
-      {
-        "id": "C",
-        "text": "Both SLLdel and DLLdel are O(1)"
-      },
-      {
-        "id": "D",
-        "text": "SLLdel is O(n) and DLLdel is O(1)\nCS"
+        "text": "23, 14, 17, 1, 10, 13, 16, 12, 7, 5"
       }
     ],
     "correctAnswer": "B",
@@ -3455,28 +4799,47 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "heaps"
+    ],
+    "subject": "Data Structures",
+    "topic": "Heaps & Priority Queues",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "heaps"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q13",
-    "question": "Consider the Deterministic Finite-state Automaton (DFA) A shown below. The\nDFA runs on the alphabet {0, 1}, and has the set of states {s, p, q, r}, with s being\nthe start state and p being the only final state.\n1\n0 0\n0\n0,1\n1\n1\ns p q\nr\nWhich one of the following regular expressions correctly describes the language\naccepted by A?",
+    "question": "Let SLLdel be a function that deletes a node in a singly-linked list given a pointer\nto the node and a pointer to the head of the list. Similarly, let DLLdel be another\nfunction that deletes a node in a doubly-linked list given a pointer to the node and\na pointer to the head of the list.\nLet n denote the number of nodes in each of the linked lists. Which one of the\nfollowing choices is TRUE about the worst-case time complexity of SLLdel and\nDLLdel?",
     "questionType": "MCQ",
     "options": [
       {
         "id": "A",
-        "text": "1(0∗11)∗"
+        "text": "SLLdel is O(1) and DLLdel is O(n)"
       },
       {
         "id": "B",
-        "text": "0(0 + 1)∗"
+        "text": "Both SLLdel and DLLdel are O(log(n))"
       },
       {
         "id": "C",
-        "text": "1(0 + 11)∗"
+        "text": "Both SLLdel and DLLdel are O(1)"
       },
       {
         "id": "D",
-        "text": "1(110∗)∗\nCS"
+        "text": "SLLdel is O(n) and DLLdel is O(1)"
       }
     ],
     "correctAnswer": "D",
@@ -3487,9 +4850,8 @@ export const officialImportedPyqs = [
     "paper": "CS",
     "section": "CS",
     "questionNumber": 13,
-    "requiresFigure": true,
-    "imageUrl": "/figures/gate-2023-cs-q13.png",
-    "extractionConfidence": 0.5,
+    "requiresFigure": false,
+    "extractionConfidence": 0.95,
     "explanation": "Explanation not available yet.",
     "source": {
       "type": "PYQ",
@@ -3508,28 +4870,47 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "linked lists"
+    ],
+    "subject": "Data Structures",
+    "topic": "Linked Lists",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "linked lists"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q14",
-    "question": "The Lucas sequence Ln is defined by the recurrence relation:\nLn = Ln-1 + Ln-2, for n ≥ 3,\nwith L1 = 1 and L2 = 3.\nWhich one of the options given is TRUE?",
+    "question": "Consider the Deterministic Finite-state Automaton (DFA) A shown below. The\nDFA runs on the alphabet {0, 1}, and has the set of states {s, p, q, r}, with s being\nthe start state and p being the only final state.\n1\n0 0\n0\n0,1\n1\n1\ns p q\nr\nWhich one of the following regular expressions correctly describes the language\naccepted by A?",
     "questionType": "MCQ",
     "options": [
       {
         "id": "A",
-        "text": "Ln =\n(\n1 + √5\n2\n)n\n+\n(\n1 - √5\n2\n)n"
+        "text": "1(0∗11)∗"
       },
       {
         "id": "B",
-        "text": "Ln =\n(\n1 + √5\n2\n)n\n-\n(\n1 - √5\n3\n)n"
+        "text": "0(0 + 1)∗"
       },
       {
         "id": "C",
-        "text": "Ln =\n(\n1 + √5\n2\n)n\n+\n(\n1 - √5\n3\n)n"
+        "text": "1(0 + 11)∗"
       },
       {
         "id": "D",
-        "text": "Ln =\n(\n1 + √5\n2\n)n\n-\n(\n1 - √5\n2\n)n\nCS"
+        "text": "1(110∗)∗"
       }
     ],
     "correctAnswer": "C",
@@ -3540,8 +4921,9 @@ export const officialImportedPyqs = [
     "paper": "CS",
     "section": "CS",
     "questionNumber": 14,
-    "requiresFigure": false,
-    "extractionConfidence": 0.95,
+    "requiresFigure": true,
+    "imageUrl": "/figures/gate-2023-cs-q14.png",
+    "extractionConfidence": 0.5,
     "explanation": "Explanation not available yet.",
     "source": {
       "type": "PYQ",
@@ -3560,28 +4942,49 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "finite automata",
+      "regular expressions"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Finite Automata & Regular Languages",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "finite automata",
+        "regular expressions"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q15",
-    "question": "Which one of the options given below refers to the degree (or arity) of a relation in\nrelational database systems?",
+    "question": "The Lucas sequence Ln is defined by the recurrence relation:\nLn = Ln-1 + Ln-2, for n ≥ 3,\nwith L1 = 1 and L2 = 3.\nWhich one of the options given is TRUE?",
     "questionType": "MCQ",
     "options": [
       {
         "id": "A",
-        "text": "Number of attributes of its relation schema."
+        "text": "Ln =\n(\n1 + √5\n2\n)n\n+\n(\n1 - √5\n2\n)n"
       },
       {
         "id": "B",
-        "text": "Number of tuples stored in the relation."
+        "text": "Ln =\n(\n1 + √5\n2\n)n\n-\n(\n1 - √5\n3\n)n"
       },
       {
         "id": "C",
-        "text": "Number of entries in the relation."
+        "text": "Ln =\n(\n1 + √5\n2\n)n\n+\n(\n1 - √5\n3\n)n"
       },
       {
         "id": "D",
-        "text": "Number of distinct domains of its relation schema.\nCS"
+        "text": "Ln =\n(\n1 + √5\n2\n)n\n-\n(\n1 - √5\n2\n)n"
       }
     ],
     "correctAnswer": "A",
@@ -3592,9 +4995,8 @@ export const officialImportedPyqs = [
     "paper": "CS",
     "section": "CS",
     "questionNumber": 15,
-    "requiresFigure": true,
-    "imageUrl": "/figures/gate-2023-cs-q15.png",
-    "extractionConfidence": 0.5,
+    "requiresFigure": false,
+    "extractionConfidence": 0.95,
     "explanation": "Explanation not available yet.",
     "source": {
       "type": "PYQ",
@@ -3613,28 +5015,47 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "recurrences"
+    ],
+    "subject": "Algorithms",
+    "topic": "Asymptotic Analysis & Recurrences",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "recurrences"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q16",
-    "question": "Suppose two hosts are connected by a point-to-point link and they are configured\nto use Stop-and-Wait protocol for reliable data transfer. Identify in which one of\nthe following scenarios, the utilization of the link is the lowest.",
+    "question": "Which one of the options given below refers to the degree (or arity) of a relation in\nrelational database systems?",
     "questionType": "MCQ",
     "options": [
       {
         "id": "A",
-        "text": "Longer link length and lower transmission rate"
+        "text": "Number of attributes of its relation schema."
       },
       {
         "id": "B",
-        "text": "Longer link length and higher transmission rate"
+        "text": "Number of tuples stored in the relation."
       },
       {
         "id": "C",
-        "text": "Shorter link length and lower transmission rate"
+        "text": "Number of entries in the relation."
       },
       {
         "id": "D",
-        "text": "Shorter link length and higher transmission rate\nCS"
+        "text": "Number of distinct domains of its relation schema."
       }
     ],
     "correctAnswer": "A",
@@ -3645,8 +5066,9 @@ export const officialImportedPyqs = [
     "paper": "CS",
     "section": "CS",
     "questionNumber": 16,
-    "requiresFigure": false,
-    "extractionConfidence": 0.95,
+    "requiresFigure": true,
+    "imageUrl": "/figures/gate-2023-cs-q16.png",
+    "extractionConfidence": 0.5,
     "explanation": "Explanation not available yet.",
     "source": {
       "type": "PYQ",
@@ -3665,28 +5087,47 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "relational model"
+    ],
+    "subject": "DBMS",
+    "topic": "Relational Model & ER Design",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "relational model"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q17",
-    "question": "Let\nA =\n⎡\n⎢\n⎢\n⎣\n1 2 3 4\n4 1 2 3\n3 4 1 2\n2 3 4 1\n⎤\n⎥\n⎥\n⎦\nand\nB =\n⎡\n⎢\n⎢\n⎣\n3 4 1 2\n4 1 2 3\n1 2 3 4\n2 3 4 1\n⎤\n⎥\n⎥\n⎦ .\nLet det(A) and det(B) denote the determinants of the matrices A and B,\nrespectively.\nWhich one of the options given below is TRUE?",
+    "question": "Suppose two hosts are connected by a point-to-point link and they are configured\nto use Stop-and-Wait protocol for reliable data transfer. Identify in which one of\nthe following scenarios, the utilization of the link is the lowest.",
     "questionType": "MCQ",
     "options": [
       {
         "id": "A",
-        "text": "det(A) = det(B)"
+        "text": "Longer link length and lower transmission rate"
       },
       {
         "id": "B",
-        "text": "det(B) = -det(A)"
+        "text": "Longer link length and higher transmission rate"
       },
       {
         "id": "C",
-        "text": "det(A) = 0"
+        "text": "Shorter link length and lower transmission rate"
       },
       {
         "id": "D",
-        "text": "det(AB) = det(A) + det(B)\nCS"
+        "text": "Shorter link length and higher transmission rate"
       }
     ],
     "correctAnswer": "B",
@@ -3697,9 +5138,8 @@ export const officialImportedPyqs = [
     "paper": "CS",
     "section": "CS",
     "questionNumber": 17,
-    "requiresFigure": true,
-    "imageUrl": "/figures/gate-2023-cs-q17.png",
-    "extractionConfidence": 0.5,
+    "requiresFigure": false,
+    "extractionConfidence": 0.95,
     "explanation": "Explanation not available yet.",
     "source": {
       "type": "PYQ",
@@ -3718,28 +5158,47 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "flow control"
+    ],
+    "subject": "Computer Networks",
+    "topic": "Data Link & Error Control",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "flow control"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q18",
-    "question": "Consider the following definition of a lexical token id for an identifier in a program-\nming language, using extended regular expressions:\nletter → [A-Za-z]\ndigit → [0-9]\nid → letter (letter | digit)∗\nWhich one of the following Non-deterministic Finite-state Automata with \u0002-\ntransitions accepts the set of valid identifiers? (A double-circle denotes a final\nstate)",
+    "question": "Let\nA =\n⎡\n⎢\n⎢\n⎣\n1 2 3 4\n4 1 2 3\n3 4 1 2\n2 3 4 1\n⎤\n⎥\n⎥\n⎦\nand\nB =\n⎡\n⎢\n⎢\n⎣\n3 4 1 2\n4 1 2 3\n1 2 3 4\n2 3 4 1\n⎤\n⎥\n⎥\n⎦ .\nLet det(A) and det(B) denote the determinants of the matrices A and B,\nrespectively.\nWhich one of the options given below is TRUE?",
     "questionType": "MCQ",
     "options": [
       {
         "id": "A",
-        "text": "letter letter\ndigit\n\u0002"
+        "text": "det(A) = det(B)"
       },
       {
         "id": "B",
-        "text": "letter\nletter\ndigit\n\u0002\n\u0002"
+        "text": "det(B) = -det(A)"
       },
       {
         "id": "C",
-        "text": "letter\nletter\ndigit\n\u0002\n\u0002\n\u0002\n\u0002\n\u0002"
+        "text": "det(A) = 0"
       },
       {
         "id": "D",
-        "text": "letter letter digit\n\u0002\nCS"
+        "text": "det(AB) = det(A) + det(B)"
       }
     ],
     "correctAnswer": "B",
@@ -3751,7 +5210,7 @@ export const officialImportedPyqs = [
     "section": "CS",
     "questionNumber": 18,
     "requiresFigure": false,
-    "extractionConfidence": 0.95,
+    "extractionConfidence": 0.5,
     "explanation": "Explanation not available yet.",
     "source": {
       "type": "PYQ",
@@ -3770,28 +5229,47 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "matrices and determinants"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Linear Algebra",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "matrices and determinants"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q19",
-    "question": "CS\nAn algorithm has to store several keys generated by an adversary in a hash\ntable. The adversary is malicious who tries to maximize the number of collisions.\nLet k be the number of keys, m be the number of slots in the hash table, and k > m.\nWhich one of the following is the best hashing strategy to counteract the adversary?",
+    "question": "Consider the following definition of a lexical token id for an identifier in a program-\nming language, using extended regular expressions:\nletter → [A-Za-z]\ndigit → [0-9]\nid → letter (letter | digit)∗\nWhich one of the following Non-deterministic Finite-state Automata with \u0002-\ntransitions accepts the set of valid identifiers? (A double-circle denotes a final\nstate)",
     "questionType": "MCQ",
     "options": [
       {
         "id": "A",
-        "text": "Division method, i.e., use the hash function h(k) = k mod m."
+        "text": "letter letter\ndigit\n\u0002"
       },
       {
         "id": "B",
-        "text": "Multiplication method, i.e., use the hash function h(k) = \u0005m(kA - \u0005kA\u0006)\u0006, where\nA is a carefully chosen constant."
+        "text": "letter\nletter\ndigit\n\u0002\n\u0002"
       },
       {
         "id": "C",
-        "text": "Universal hashing method."
+        "text": "letter\nletter\ndigit\n\u0002\n\u0002\n\u0002\n\u0002\n\u0002"
       },
       {
         "id": "D",
-        "text": "If k is a prime number, use Division method. Otherwise, use Multiplication method.\nCS"
+        "text": "letter letter digit\n\u0002"
       }
     ],
     "correctAnswer": "C",
@@ -3822,10 +5300,100 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "lexical analysis"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Lexical Analysis",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "lexical analysis"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q20",
+    "question": "An algorithm has to store several keys generated by an adversary in a hash\ntable. The adversary is malicious who tries to maximize the number of collisions.\nLet k be the number of keys, m be the number of slots in the hash table, and k > m.\nWhich one of the following is the best hashing strategy to counteract the adversary?",
+    "questionType": "MCQ",
+    "options": [
+      {
+        "id": "A",
+        "text": "Division method, i.e., use the hash function h(k) = k mod m."
+      },
+      {
+        "id": "B",
+        "text": "Multiplication method, i.e., use the hash function h(k) = \u0005m(kA - \u0005kA\u0006)\u0006, where\nA is a carefully chosen constant."
+      },
+      {
+        "id": "C",
+        "text": "Universal hashing method."
+      },
+      {
+        "id": "D",
+        "text": "If k is a prime number, use Division method. Otherwise, use Multiplication method."
+      }
+    ],
+    "correctAnswer": "C",
+    "numericalAnswer": null,
+    "marks": 1,
+    "year": 2023,
+    "exam": "GATE",
+    "paper": "CS",
+    "section": "CS",
+    "questionNumber": 20,
+    "requiresFigure": false,
+    "extractionConfidence": 0.95,
+    "explanation": "Explanation not available yet.",
+    "source": {
+      "type": "PYQ",
+      "provider": "OFFICIAL_GATE",
+      "exam": "GATE",
+      "year": 2023,
+      "paper": "CS",
+      "section": "CS",
+      "questionNumber": 20,
+      "sourceUrl": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+      "fetchedAt": "2026-10-22T18:57:20.756Z",
+      "checksum": "c2170087597455affd95bf8e667e8a5f92f4ae48248470932ec160adc21e0fc0",
+      "questionPaperSourceId": "gate-2023-cs-paper",
+      "answerKeySourceId": "gate-2023-cs-key",
+      "questionPaperChecksum": "c2170087597455affd95bf8e667e8a5f92f4ae48248470932ec160adc21e0fc0",
+      "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
+      "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
+    },
+    "concepts": [
+      "hash tables"
+    ],
+    "subject": "Data Structures",
+    "topic": "Hashing",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "hash tables"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
+  },
+  {
+    "id": "gate-2023-cs-q21",
     "question": "The output of a 2-input multiplexer is connected back to one of its inputs as shown\nin the figure.\n0\n1\nS\nQ\nMultiplexer\nMatch the functional equivalence of this circuit to one of the following options.",
     "questionType": "MCQ",
     "options": [
@@ -3846,59 +5414,6 @@ export const officialImportedPyqs = [
         "text": "$\\frac{Demultiplexer}{CS}$"
       }
     ],
-    "correctAnswer": "C",
-    "numericalAnswer": null,
-    "marks": 1,
-    "year": 2023,
-    "exam": "GATE",
-    "paper": "CS",
-    "section": "CS",
-    "questionNumber": 20,
-    "requiresFigure": true,
-    "imageUrl": "/figures/gate-2023-cs-q20.png",
-    "extractionConfidence": 0.5,
-    "explanation": "Explanation not available yet.",
-    "source": {
-      "type": "PYQ",
-      "provider": "OFFICIAL_GATE",
-      "exam": "GATE",
-      "year": 2023,
-      "paper": "CS",
-      "section": "CS",
-      "questionNumber": 20,
-      "sourceUrl": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
-      "fetchedAt": "2026-10-22T18:57:20.756Z",
-      "checksum": "c2170087597455affd95bf8e667e8a5f92f4ae48248470932ec160adc21e0fc0",
-      "questionPaperSourceId": "gate-2023-cs-paper",
-      "answerKeySourceId": "gate-2023-cs-key",
-      "questionPaperChecksum": "c2170087597455affd95bf8e667e8a5f92f4ae48248470932ec160adc21e0fc0",
-      "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
-      "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
-    },
-    "concepts": []
-  },
-  {
-    "id": "gate-2023-cs-q21",
-    "question": "Which one or more of the following need to be saved on a context switch from one\nthread (T1) of a process to another thread (T2) of the same process?",
-    "questionType": "MCQ",
-    "options": [
-      {
-        "id": "A",
-        "text": "Page table base register"
-      },
-      {
-        "id": "B",
-        "text": "Stack pointer"
-      },
-      {
-        "id": "C",
-        "text": "Program counter"
-      },
-      {
-        "id": "D",
-        "text": "General purpose registers\nCS"
-      }
-    ],
     "correctAnswer": "B",
     "numericalAnswer": null,
     "marks": 1,
@@ -3907,8 +5422,9 @@ export const officialImportedPyqs = [
     "paper": "CS",
     "section": "CS",
     "questionNumber": 21,
-    "requiresFigure": false,
-    "extractionConfidence": 0.95,
+    "requiresFigure": true,
+    "imageUrl": "/figures/gate-2023-cs-q21.png",
+    "extractionConfidence": 0.5,
     "explanation": "Explanation not available yet.",
     "source": {
       "type": "PYQ",
@@ -3927,28 +5443,51 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "multiplexers",
+      "flip-flops",
+      "combinational circuits"
+    ],
+    "subject": "Digital Logic",
+    "topic": "Sequential Circuits & Flip-Flops",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "multiplexers",
+        "flip-flops",
+        "combinational circuits"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q22",
-    "question": "Which one or more of the following options guarantee that a computer system will\ntransition from user mode to kernel mode?",
+    "question": "Which one or more of the following need to be saved on a context switch from one\nthread (T1) of a process to another thread (T2) of the same process?",
     "questionType": "MSQ",
     "options": [
       {
         "id": "A",
-        "text": "Function Call"
+        "text": "Page table base register"
       },
       {
         "id": "B",
-        "text": "malloc Call"
+        "text": "Stack pointer"
       },
       {
         "id": "C",
-        "text": "Page Fault"
+        "text": "Program counter"
       },
       {
         "id": "D",
-        "text": "$\\frac{System Call}{CS}$"
+        "text": "General purpose registers"
       }
     ],
     "correctAnswer": [
@@ -3983,28 +5522,51 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "context switch",
+      "virtual memory",
+      "threads"
+    ],
+    "subject": "Operating Systems",
+    "topic": "CPU Scheduling",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "context switch",
+        "virtual memory",
+        "threads"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q23",
-    "question": "Which of the following statements is/are CORRECT?",
+    "question": "Which one or more of the following options guarantee that a computer system will\ntransition from user mode to kernel mode?",
     "questionType": "MSQ",
     "options": [
       {
         "id": "A",
-        "text": "The intersection of two regular languages is regular."
+        "text": "Function Call"
       },
       {
         "id": "B",
-        "text": "The intersection of two context-free languages is context-free."
+        "text": "malloc Call"
       },
       {
         "id": "C",
-        "text": "The intersection of two recursive languages is recursive."
+        "text": "Page Fault"
       },
       {
         "id": "D",
-        "text": "The intersection of two recursively enumerable languages is recursively enumerable.\nCS"
+        "text": "$\\frac{System Call}{CS}$"
       }
     ],
     "correctAnswer": [
@@ -4038,28 +5600,49 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "virtual memory",
+      "system calls"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Virtual Memory & Paging",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "virtual memory",
+        "system calls"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q24",
-    "question": "Which of the following statements is/are INCORRECT about\nthe OSPF (Open Shortest Path First) routing protocol used in the Internet?",
+    "question": "Which of the following statements is/are CORRECT?",
     "questionType": "MSQ",
     "options": [
       {
         "id": "A",
-        "text": "OSPF implements Bellman-Ford algorithm to find shortest paths."
+        "text": "The intersection of two regular languages is regular."
       },
       {
         "id": "B",
-        "text": "OSPF uses Dijkstra’s shortest path algorithm to implement least-cost path routing."
+        "text": "The intersection of two context-free languages is context-free."
       },
       {
         "id": "C",
-        "text": "OSPF is used as an inter-domain routing protocol."
+        "text": "The intersection of two recursive languages is recursive."
       },
       {
         "id": "D",
-        "text": "OSPF implements hierarchical routing.\nCS"
+        "text": "The intersection of two recursively enumerable languages is recursively enumerable."
       }
     ],
     "correctAnswer": [
@@ -4094,28 +5677,51 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "regular languages",
+      "context-free languages",
+      "decidability"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Finite Automata & Regular Languages",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "regular languages",
+        "context-free languages",
+        "decidability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q25",
-    "question": "Geetha has a conjecture about integers, which is of the form\n∀x\n(\nP (x) =⇒ ∃yQ(x, y)\n)\n,\nwhere P is a statement about integers, and Q is a statement about pairs of integers.\nWhich of the following (one or more) option(s) would imply Geetha’s conjecture?",
+    "question": "Which of the following statements is/are INCORRECT about\nthe OSPF (Open Shortest Path First) routing protocol used in the Internet?",
     "questionType": "MSQ",
     "options": [
       {
         "id": "A",
-        "text": "∃x\n(\nP (x) ∧ ∀yQ(x, y)\n)"
+        "text": "OSPF implements Bellman-Ford algorithm to find shortest paths."
       },
       {
         "id": "B",
-        "text": "∀x∀yQ(x, y)"
+        "text": "OSPF uses Dijkstra’s shortest path algorithm to implement least-cost path routing."
       },
       {
         "id": "C",
-        "text": "∃y∀x\n(\nP (x) =⇒ Q(x, y)\n)"
+        "text": "OSPF is used as an inter-domain routing protocol."
       },
       {
         "id": "D",
-        "text": "∃x\n(\nP (x) ∧ ∃yQ(x, y)\n)\nCS"
+        "text": "OSPF implements hierarchical routing."
       }
     ],
     "correctAnswer": [
@@ -4149,28 +5755,47 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "routing protocols"
+    ],
+    "subject": "Computer Networks",
+    "topic": "IP Addressing & Routing",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "routing protocols"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q26",
-    "question": "Which one or more of the following CPU scheduling algorithms can potentially\ncause starvation?",
+    "question": "Geetha has a conjecture about integers, which is of the form\n∀x\n(\nP (x) =⇒ ∃yQ(x, y)\n)\n,\nwhere P is a statement about integers, and Q is a statement about pairs of integers.\nWhich of the following (one or more) option(s) would imply Geetha’s conjecture?",
     "questionType": "MSQ",
     "options": [
       {
         "id": "A",
-        "text": "First-in First-Out"
+        "text": "∃x\n(\nP (x) ∧ ∀yQ(x, y)\n)"
       },
       {
         "id": "B",
-        "text": "Round Robin"
+        "text": "∀x∀yQ(x, y)"
       },
       {
         "id": "C",
-        "text": "Priority Scheduling"
+        "text": "∃y∀x\n(\nP (x) =⇒ Q(x, y)\n)"
       },
       {
         "id": "D",
-        "text": "Shortest Job First\nCS"
+        "text": "∃x\n(\nP (x) ∧ ∃yQ(x, y)\n)"
       }
     ],
     "correctAnswer": [
@@ -4204,34 +5829,51 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "predicate logic"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Propositional & Predicate Logic",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "predicate logic"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q27",
-    "question": "Let\nf (x) = x3 + 15x2 - 33x - 36\nbe a real-valued function.\nWhich of the following statements is/are TRUE?",
+    "question": "Which one or more of the following CPU scheduling algorithms can potentially\ncause starvation?",
     "questionType": "MSQ",
     "options": [
       {
         "id": "A",
-        "text": "f (x) does not have a local maximum."
+        "text": "First-in First-Out"
       },
       {
         "id": "B",
-        "text": "f (x) has a local maximum."
+        "text": "Round Robin"
       },
       {
         "id": "C",
-        "text": "f (x) does not have a local minimum."
+        "text": "Priority Scheduling"
       },
       {
         "id": "D",
-        "text": "f (x) has a local minimum.\nCS"
+        "text": "Shortest Job First"
       }
     ],
     "correctAnswer": [
       "A",
-      "C",
-      "D",
       "C",
       "D"
     ],
@@ -4262,28 +5904,57 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "round robin",
+      "cpu scheduling",
+      "starvation"
+    ],
+    "subject": "Operating Systems",
+    "topic": "CPU Scheduling",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "round robin",
+        "cpu scheduling",
+        "starvation"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    },
+    "alternateCorrectAnswers": [
+      [
+        "C",
+        "D"
+      ]
+    ]
   },
   {
     "id": "gate-2023-cs-q28",
-    "question": "Let f and g be functions of natural numbers given by f (n) = n and g(n) = n2.\nWhich of the following statements is/are TRUE?",
+    "question": "Let\nf (x) = x3 + 15x2 - 33x - 36\nbe a real-valued function.\nWhich of the following statements is/are TRUE?",
     "questionType": "MSQ",
     "options": [
       {
         "id": "A",
-        "text": "f ∈ O(g)"
+        "text": "f (x) does not have a local maximum."
       },
       {
         "id": "B",
-        "text": "f ∈ Ω(g)"
+        "text": "f (x) has a local maximum."
       },
       {
         "id": "C",
-        "text": "f ∈ o(g)"
+        "text": "f (x) does not have a local minimum."
       },
       {
         "id": "D",
-        "text": "f ∈ Θ(g)\nCS"
+        "text": "f (x) has a local minimum."
       }
     ],
     "correctAnswer": [
@@ -4317,24 +5988,60 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "extrema"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Calculus",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "extrema"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
-    "id": "gate-2023-cs-q30",
-    "question": "The value of the definite integral\n∫ 3\n-3\n∫ 2\n-2\n∫ 1\n-1\n(4x2y - z3) dz dy dx\nis . (Rounded off to the nearest integer)\nCS",
-    "questionType": "NAT",
-    "options": [],
-    "correctAnswer": null,
-    "numericalAnswer": {
-      "min": 2,
-      "max": 2
-    },
+    "id": "gate-2023-cs-q29",
+    "question": "Let f and g be functions of natural numbers given by f (n) = n and g(n) = n2.\nWhich of the following statements is/are TRUE?",
+    "questionType": "MSQ",
+    "options": [
+      {
+        "id": "A",
+        "text": "f ∈ O(g)"
+      },
+      {
+        "id": "B",
+        "text": "f ∈ Ω(g)"
+      },
+      {
+        "id": "C",
+        "text": "f ∈ o(g)"
+      },
+      {
+        "id": "D",
+        "text": "f ∈ Θ(g)"
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "C"
+    ],
+    "numericalAnswer": null,
     "marks": 1,
     "year": 2023,
     "exam": "GATE",
     "paper": "CS",
     "section": "CS",
-    "questionNumber": 30,
+    "questionNumber": 29,
     "requiresFigure": false,
     "extractionConfidence": 0.95,
     "explanation": "Explanation not available yet.",
@@ -4345,7 +6052,7 @@ export const officialImportedPyqs = [
       "year": 2023,
       "paper": "CS",
       "section": "CS",
-      "questionNumber": 30,
+      "questionNumber": 29,
       "sourceUrl": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
       "fetchedAt": "2026-10-22T18:57:20.756Z",
       "checksum": "c2170087597455affd95bf8e667e8a5f92f4ae48248470932ec160adc21e0fc0",
@@ -4355,11 +6062,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "asymptotic analysis"
+    ],
+    "subject": "Algorithms",
+    "topic": "Asymptotic Analysis & Recurrences",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "asymptotic analysis"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q31",
-    "question": "A particular number is written as 132 in radix-4 representation. The same number\nin radix-5 representation is .\nCS",
+    "question": "The value of the definite integral\n∫ 3\n-3\n∫ 2\n-2\n∫ 1\n-1\n(4x2y - z3) dz dy dx\nis . (Rounded off to the nearest integer)",
     "questionType": "NAT",
     "options": [],
     "correctAnswer": null,
@@ -4393,11 +6119,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "calculus"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Calculus",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "calculus"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q32",
-    "question": "Consider a 3-stage pipelined processor having a delay of 10 ns (nanoseconds),\n20 ns, and 14 ns, for the first, second, and the third stages, respectively. Assume\nthat there is no other delay and the processor does not suffer from any pipeline\nhazards. Also assume that one instruction is fetched every cycle.\nThe total execution time for executing 100 instructions on this processor is\nns.\nCS",
+    "question": "A particular number is written as 132 in radix-4 representation. The same number\nin radix-5 representation is .",
     "questionType": "NAT",
     "options": [],
     "correctAnswer": null,
@@ -4431,11 +6176,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "number representation"
+    ],
+    "subject": "Digital Logic",
+    "topic": "Number Systems",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "number representation"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q33",
-    "question": "A keyboard connected to a computer is used at a rate of 1 keystroke per second.\nThe computer system polls the keyboard every 10 ms (milli seconds) to check for\na keystroke and consumes 100 μs (micro seconds) for each poll. If it is determined\nafter polling that a key has been pressed, the system consumes an additional 200\nμs to process the keystroke. Let T1 denote the fraction of a second spent in polling\nand processing a keystroke.\nIn an alternative implementation, the system uses interrupts instead of polling.\nAn interrupt is raised for every keystroke. It takes a total of 1 ms for servicing an\ninterrupt and processing a keystroke. Let T2 denote the fraction of a second spent\nin servicing the interrupt and processing a keystroke.\nThe ratio T1\nT2\nis . (Rounded off to one decimal place)\nCS",
+    "question": "Consider a 3-stage pipelined processor having a delay of 10 ns (nanoseconds),\n20 ns, and 14 ns, for the first, second, and the third stages, respectively. Assume\nthat there is no other delay and the processor does not suffer from any pipeline\nhazards. Also assume that one instruction is fetched every cycle.\nThe total execution time for executing 100 instructions on this processor is\nns.",
     "questionType": "NAT",
     "options": [],
     "correctAnswer": null,
@@ -4469,11 +6233,32 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "instruction pipelining",
+      "cpu performance"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Instruction Pipelining & Hazards",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "instruction pipelining",
+        "cpu performance"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q34",
-    "question": "The integer value printed by the ANSI-C program given below is .\n#include<stdio.h>\nint funcp(){\nstatic int x = 1;\nx++;\nreturn x;\n}\nint main(){\nint x,y;\nx = funcp();\ny = funcp()+x;\nprintf(\"%d\\n\", (x+y));\nreturn 0;\n}\nCS",
+    "question": "A keyboard connected to a computer is used at a rate of 1 keystroke per second.\nThe computer system polls the keyboard every 10 ms (milli seconds) to check for\na keystroke and consumes 100 μs (micro seconds) for each poll. If it is determined\nafter polling that a key has been pressed, the system consumes an additional 200\nμs to process the keystroke. Let T1 denote the fraction of a second spent in polling\nand processing a keystroke.\nIn an alternative implementation, the system uses interrupts instead of polling.\nAn interrupt is raised for every keystroke. It takes a total of 1 ms for servicing an\ninterrupt and processing a keystroke. Let T2 denote the fraction of a second spent\nin servicing the interrupt and processing a keystroke.\nThe ratio T1\nT2\nis . (Rounded off to one decimal place)",
     "questionType": "NAT",
     "options": [],
     "correctAnswer": null,
@@ -4487,9 +6272,8 @@ export const officialImportedPyqs = [
     "paper": "CS",
     "section": "CS",
     "questionNumber": 34,
-    "requiresFigure": true,
-    "imageUrl": "/figures/gate-2023-cs-q34.png",
-    "extractionConfidence": 0.5,
+    "requiresFigure": false,
+    "extractionConfidence": 0.95,
     "explanation": "Explanation not available yet.",
     "source": {
       "type": "PYQ",
@@ -4508,11 +6292,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "interrupts and dma"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "I/O & Interrupts",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "interrupts and dma"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q35",
-    "question": "CS",
+    "question": "The integer value printed by the ANSI-C program given below is .\n#include<stdio.h>\nint funcp(){\nstatic int x = 1;\nx++;\nreturn x;\n}\nint main(){\nint x,y;\nx = funcp();\ny = funcp()+x;\nprintf(\"%d\\n\", (x+y));\nreturn 0;\n}",
     "questionType": "NAT",
     "options": [],
     "correctAnswer": null,
@@ -4526,8 +6329,9 @@ export const officialImportedPyqs = [
     "paper": "CS",
     "section": "CS",
     "questionNumber": 35,
-    "requiresFigure": false,
-    "extractionConfidence": 0.95,
+    "requiresFigure": true,
+    "imageUrl": "/figures/gate-2023-cs-q35.png",
+    "extractionConfidence": 0.5,
     "explanation": "Explanation not available yet.",
     "source": {
       "type": "PYQ",
@@ -4546,11 +6350,32 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "memory management",
+      "standard i/o"
+    ],
+    "subject": "Programming",
+    "topic": "Control Flow & Scoping",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "memory management",
+        "standard i/o"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
-    "id": "gate-2023-cs-q37",
-    "question": "CS\nConsider the two functions incr and decr shown below.\nincr(){\nwait(s);\nX = X+1;\nsignal(s);\n}\ndecr(){\nwait(s);\nX = X-1;\nsignal(s);\n}\nThere are 5 threads each invoking incr once, and 3 threads each invoking decr\nonce, on the same shared variable X. The initial value of X is 10.\nSuppose there are two implementations of the semaphore s, as follows:\nI-1: s is a binary semaphore initialized to 1.\nI-2: s is a counting semaphore initialized to 2.\nLet V1, V2 be the values of X at the end of execution of all the threads with\nimplementations I-1, I-2, respectively.\nWhich one of the following choices corresponds to the minimum possible values of\nV1, V2, respectively?",
+    "id": "gate-2023-cs-q38",
+    "question": "Consider the two functions incr and decr shown below.\nincr(){\nwait(s);\nX = X+1;\nsignal(s);\n}\ndecr(){\nwait(s);\nX = X-1;\nsignal(s);\n}\nThere are 5 threads each invoking incr once, and 3 threads each invoking decr\nonce, on the same shared variable X. The initial value of X is 10.\nSuppose there are two implementations of the semaphore s, as follows:\nI-1: s is a binary semaphore initialized to 1.\nI-2: s is a counting semaphore initialized to 2.\nLet V1, V2 be the values of X at the end of execution of all the threads with\nimplementations I-1, I-2, respectively.\nWhich one of the following choices corresponds to the minimum possible values of\nV1, V2, respectively?",
     "questionType": "MCQ",
     "options": [
       {
@@ -4567,60 +6392,7 @@ export const officialImportedPyqs = [
       },
       {
         "id": "D",
-        "text": "12, 8\nCS"
-      }
-    ],
-    "correctAnswer": "D",
-    "numericalAnswer": null,
-    "marks": 2,
-    "year": 2023,
-    "exam": "GATE",
-    "paper": "CS",
-    "section": "CS",
-    "questionNumber": 37,
-    "requiresFigure": true,
-    "imageUrl": "/figures/gate-2023-cs-q37.png",
-    "extractionConfidence": 0.5,
-    "explanation": "Explanation not available yet.",
-    "source": {
-      "type": "PYQ",
-      "provider": "OFFICIAL_GATE",
-      "exam": "GATE",
-      "year": 2023,
-      "paper": "CS",
-      "section": "CS",
-      "questionNumber": 37,
-      "sourceUrl": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
-      "fetchedAt": "2026-10-22T18:57:20.756Z",
-      "checksum": "c2170087597455affd95bf8e667e8a5f92f4ae48248470932ec160adc21e0fc0",
-      "questionPaperSourceId": "gate-2023-cs-paper",
-      "answerKeySourceId": "gate-2023-cs-key",
-      "questionPaperChecksum": "c2170087597455affd95bf8e667e8a5f92f4ae48248470932ec160adc21e0fc0",
-      "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
-      "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
-    },
-    "concepts": []
-  },
-  {
-    "id": "gate-2023-cs-q38",
-    "question": "Consider the context-free grammar G below\nS → aSb | X\nX → aX | Xb | a | b ,\nwhere S and X are non-terminals, and a and b are terminal symbols. The starting\nnon-terminal is S.\nWhich one of the following statements is CORRECT?",
-    "questionType": "MCQ",
-    "options": [
-      {
-        "id": "A",
-        "text": "The language generated by G is (a + b)∗"
-      },
-      {
-        "id": "B",
-        "text": "The language generated by G is a∗(a + b)b∗"
-      },
-      {
-        "id": "C",
-        "text": "The language generated by G is a∗b∗(a + b)"
-      },
-      {
-        "id": "D",
-        "text": "The language generated by G is not a regular language\nCS"
+        "text": "12, 8"
       }
     ],
     "correctAnswer": "C",
@@ -4631,8 +6403,9 @@ export const officialImportedPyqs = [
     "paper": "CS",
     "section": "CS",
     "questionNumber": 38,
-    "requiresFigure": false,
-    "extractionConfidence": 0.95,
+    "requiresFigure": true,
+    "imageUrl": "/figures/gate-2023-cs-q38.png",
+    "extractionConfidence": 0.5,
     "explanation": "Explanation not available yet.",
     "source": {
       "type": "PYQ",
@@ -4651,28 +6424,49 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "synchronization",
+      "threads"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Process Synchronization & Deadlocks",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "synchronization",
+        "threads"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q39",
-    "question": "Consider the pushdown automaton (PDA) P below, which runs on the input alpha-\nbet {a, b}, has stack alphabet {⊥, A}, and has three states {s, p, q}, with s being\nthe start state. A transition from state u to state v, labelled c/X/γ, where c is\nan input symbol or \u0002, X is a stack symbol, and γ is a string of stack symbols,\nrepresents the fact that in state u, the PDA can read c from the input, with X on\nthe top of its stack, pop X from the stack, push in the string γ on the stack, and\ngo to state v. In the initial configuration, the stack has only the symbol ⊥ in it.\nThe PDA accepts by empty stack.\ns\na/⊥/A⊥\na/A/AA\np\nb/A/\u0002\nb/A/\u0002\nq\n\u0002/A/\u0002\n\u0002/⊥/\u0002\n\u0002/A/\u0002 \u0002/A/\u0002\nWhich one of the following options correctly describes the language accepted by P ?",
+    "question": "Consider the context-free grammar G below\nS → aSb | X\nX → aX | Xb | a | b ,\nwhere S and X are non-terminals, and a and b are terminal symbols. The starting\nnon-terminal is S.\nWhich one of the following statements is CORRECT?",
     "questionType": "MCQ",
     "options": [
       {
         "id": "A",
-        "text": "{ambn | 1 ≤ m and n < m}"
+        "text": "The language generated by G is (a + b)∗"
       },
       {
         "id": "B",
-        "text": "{ambn | 0 ≤ n ≤ m}"
+        "text": "The language generated by G is a∗(a + b)b∗"
       },
       {
         "id": "C",
-        "text": "{ambn | 0 ≤ m and 0 ≤ n}"
+        "text": "The language generated by G is a∗b∗(a + b)"
       },
       {
         "id": "D",
-        "text": "{am | 0 ≤ m} ∪ {bn | 0 ≤ n}\nCS"
+        "text": "The language generated by G is not a regular language"
       }
     ],
     "correctAnswer": "B",
@@ -4683,9 +6477,8 @@ export const officialImportedPyqs = [
     "paper": "CS",
     "section": "CS",
     "questionNumber": 39,
-    "requiresFigure": true,
-    "imageUrl": "/figures/gate-2023-cs-q39.png",
-    "extractionConfidence": 0.5,
+    "requiresFigure": false,
+    "extractionConfidence": 0.95,
     "explanation": "Explanation not available yet.",
     "source": {
       "type": "PYQ",
@@ -4704,28 +6497,49 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "regular languages",
+      "context-free grammar"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Finite Automata & Regular Languages",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "regular languages",
+        "context-free grammar"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q40",
-    "question": "Consider the given C-code and its corresponding assembly code, with a few\noperands U1–U4 being unknown. Some useful information as well as the semantics\nof each unique assembly instruction is annotated as inline comments in the code.\nThe memory is byte-addressable.\n//C-code\nint a[10], b[10], i;\n// int is 32-bit\nfor (i=0; i<10;i++)\na[i] = b[i] * 8;\n;assembly-code (; indicates comments)\n;r1-r5 are 32-bit integer registers\n;initialize r1=0, r2=10\n;initialize r3, r4 with base address of a, b\nL01: jeq r1, r2, end ;if(r1==r2) goto end\nL02: lw r5, 0(r4) ;r5 <- Memory[r4+0]\nL03: shl r5, r5, U1 ;r5 <- r5 << U1\nL04: sw r5, 0(r3) ;Memory[r3+0] <- r5\nL05: add r3, r3, U2 ;r3 <- r3+U2\nL06: add r4, r4, U3\nL07: add r1, r1, 1\nL08: jmp U4 ;goto U4\nL09: end\nWhich one of the following options is a CORRECT replacement for operands in\nthe position (U1, U2, U3, U4) in the above assembly code?",
+    "question": "Consider the pushdown automaton (PDA) P below, which runs on the input alpha-\nbet {a, b}, has stack alphabet {⊥, A}, and has three states {s, p, q}, with s being\nthe start state. A transition from state u to state v, labelled c/X/γ, where c is\nan input symbol or \u0002, X is a stack symbol, and γ is a string of stack symbols,\nrepresents the fact that in state u, the PDA can read c from the input, with X on\nthe top of its stack, pop X from the stack, push in the string γ on the stack, and\ngo to state v. In the initial configuration, the stack has only the symbol ⊥ in it.\nThe PDA accepts by empty stack.\ns\na/⊥/A⊥\na/A/AA\np\nb/A/\u0002\nb/A/\u0002\nq\n\u0002/A/\u0002\n\u0002/⊥/\u0002\n\u0002/A/\u0002 \u0002/A/\u0002\nWhich one of the following options correctly describes the language accepted by P ?",
     "questionType": "MCQ",
     "options": [
       {
         "id": "A",
-        "text": "(8, 4, 1, L02)"
+        "text": "{ambn | 1 ≤ m and n < m}"
       },
       {
         "id": "B",
-        "text": "(3, 4, 4, L01)"
+        "text": "{ambn | 0 ≤ n ≤ m}"
       },
       {
         "id": "C",
-        "text": "(8, 1, 1, L02)"
+        "text": "{ambn | 0 ≤ m and 0 ≤ n}"
       },
       {
         "id": "D",
-        "text": "(3, 1, 1, L01)\nCS"
+        "text": "{am | 0 ≤ m} ∪ {bn | 0 ≤ n}"
       }
     ],
     "correctAnswer": "A",
@@ -4736,8 +6550,9 @@ export const officialImportedPyqs = [
     "paper": "CS",
     "section": "CS",
     "questionNumber": 40,
-    "requiresFigure": false,
-    "extractionConfidence": 0.95,
+    "requiresFigure": true,
+    "imageUrl": "/figures/gate-2023-cs-q40.png",
+    "extractionConfidence": 0.5,
     "explanation": "Explanation not available yet.",
     "source": {
       "type": "PYQ",
@@ -4756,28 +6571,47 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "pushdown automata"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Context-Free Grammars & PDA",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "pushdown automata"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q41",
-    "question": "A 4 kilobyte (KB) byte-addressable memory is realized using four 1 KB memory\nblocks. Two input address lines (IA4 and IA3) are connected to the chip select\n(CS) port of these memory blocks through a decoder as shown in the figure. The\nremaining ten input address lines from IA11–IA0 are connected to the address\nport of these blocks. The chip select (CS) is active high.\nX1 X2 X3 X4\tDecoder\n1KB memory 1KB memory 1KB memory 1KB memory\nQ0\nQ1\nQ2\nQ3\nA1\nA0\nCS CS CS CS\nIA11\nIA10\nIA9\nIA8\nIA7\nIA6\nIA5\nIA2\nIA1\nIA0\nIA4\nIA3\nAddr Addr Addr Addr\n10-bit\nMSB\nLSB\nThe input memory addresses (IA11–IA0), in decimal, for the starting locations\n(Addr=0) of each block (indicated as X1, X2, X3, X4 in the figure) are among the\noptions given below. Which one of the following options is CORRECT?",
+    "question": "Consider the given C-code and its corresponding assembly code, with a few\noperands U1–U4 being unknown. Some useful information as well as the semantics\nof each unique assembly instruction is annotated as inline comments in the code.\nThe memory is byte-addressable.\n//C-code\nint a[10], b[10], i;\n// int is 32-bit\nfor (i=0; i<10;i++)\na[i] = b[i] * 8;\n;assembly-code (; indicates comments)\n;r1-r5 are 32-bit integer registers\n;initialize r1=0, r2=10\n;initialize r3, r4 with base address of a, b\nL01: jeq r1, r2, end ;if(r1==r2) goto end\nL02: lw r5, 0(r4) ;r5 <- Memory[r4+0]\nL03: shl r5, r5, U1 ;r5 <- r5 << U1\nL04: sw r5, 0(r3) ;Memory[r3+0] <- r5\nL05: add r3, r3, U2 ;r3 <- r3+U2\nL06: add r4, r4, U3\nL07: add r1, r1, 1\nL08: jmp U4 ;goto U4\nL09: end\nWhich one of the following options is a CORRECT replacement for operands in\nthe position (U1, U2, U3, U4) in the above assembly code?",
     "questionType": "MCQ",
     "options": [
       {
         "id": "A",
-        "text": "(0, 1, 2, 3)"
+        "text": "(8, 4, 1, L02)"
       },
       {
         "id": "B",
-        "text": "(0, 1024, 2048, 3072)"
+        "text": "(3, 4, 4, L01)"
       },
       {
         "id": "C",
-        "text": "(0, 8, 16, 24)"
+        "text": "(8, 1, 1, L02)"
       },
       {
         "id": "D",
-        "text": "(0, 0, 0, 0)\nCS"
+        "text": "(3, 1, 1, L01)"
       }
     ],
     "correctAnswer": "B",
@@ -4788,9 +6622,8 @@ export const officialImportedPyqs = [
     "paper": "CS",
     "section": "CS",
     "questionNumber": 41,
-    "requiresFigure": true,
-    "imageUrl": "/figures/gate-2023-cs-q41.png",
-    "extractionConfidence": 0.5,
+    "requiresFigure": false,
+    "extractionConfidence": 0.95,
     "explanation": "Explanation not available yet.",
     "source": {
       "type": "PYQ",
@@ -4809,28 +6642,49 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "memory organization",
+      "alu and registers"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Cache Memory & Memory Hierarchy",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "memory organization",
+        "alu and registers"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q42",
-    "question": "CS\nConsider a sequential digital circuit consisting of T flip-flops and D flip-flops as\nshown in the figure. CLKIN is the clock input to the circuit. At the beginning,\nQ1, Q2 and Q3 have values 0, 1 and 1, respectively.\nT\nQ\nCLK\nD\nQ\nCLK\nT\nQ\nCLK\nCLKIN Q1 Q2 Q3\nWhich one of the given values of (Q1, Q2, Q3) can NEVER be obtained with this\ndigital circuit?",
+    "question": "A 4 kilobyte (KB) byte-addressable memory is realized using four 1 KB memory\nblocks. Two input address lines (IA4 and IA3) are connected to the chip select\n(CS) port of these memory blocks through a decoder as shown in the figure. The\nremaining ten input address lines from IA11–IA0 are connected to the address\nport of these blocks. The chip select (CS) is active high.\nX1 X2 X3 X4\tDecoder\n1KB memory 1KB memory 1KB memory 1KB memory\nQ0\nQ1\nQ2\nQ3\nA1\nA0\nCS CS CS CS\nIA11\nIA10\nIA9\nIA8\nIA7\nIA6\nIA5\nIA2\nIA1\nIA0\nIA4\nIA3\nAddr Addr Addr Addr\n10-bit\nMSB\nLSB\nThe input memory addresses (IA11–IA0), in decimal, for the starting locations\n(Addr=0) of each block (indicated as X1, X2, X3, X4 in the figure) are among the\noptions given below. Which one of the following options is CORRECT?",
     "questionType": "MCQ",
     "options": [
       {
         "id": "A",
-        "text": "(0, 0, 1)"
+        "text": "(0, 1, 2, 3)"
       },
       {
         "id": "B",
-        "text": "(1, 0, 0)"
+        "text": "(0, 1024, 2048, 3072)"
       },
       {
         "id": "C",
-        "text": "(1, 0, 1)"
+        "text": "(0, 8, 16, 24)"
       },
       {
         "id": "D",
-        "text": "(1, 1, 1)\nCS"
+        "text": "(0, 0, 0, 0)"
       }
     ],
     "correctAnswer": "C",
@@ -4862,28 +6716,47 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "sql"
+    ],
+    "subject": "DBMS",
+    "topic": "SQL & Relational Algebra",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "sql"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q43",
-    "question": "A Boolean digital circuit is composed using two 4-input multiplexers (M1 and M2)\nand one 2-input multiplexer (M3) as shown in the figure. X0–X7 are the inputs of\nthe multiplexers M1 and M2 and could be connected to either 0 or 1. The select\nlines of the multiplexers are connected to Boolean variables A, B and C as shown.\nX0\nX1\nX2\nX3\nA\nC\nX4\nX5\nX6\nX7\nA\nC\nB\n0\n1\n2\n3\n0\n1\n2\n3\nS1 S0\nS1 S0\nS\n0\n1\nMultiplexer\nMultiplexer\nMultiplexer\nQ\nQ\nQ\nM1\nM2\nM3\nWhich one of the following set of values of (X0, X1, X2, X3, X4, X5, X6, X7) will\nrealise the Boolean function A + A.C + A.B.C?",
+    "question": "Consider a sequential digital circuit consisting of T flip-flops and D flip-flops as\nshown in the figure. CLKIN is the clock input to the circuit. At the beginning,\nQ1, Q2 and Q3 have values 0, 1 and 1, respectively.\nT\nQ\nCLK\nD\nQ\nCLK\nT\nQ\nCLK\nCLKIN Q1 Q2 Q3\nWhich one of the given values of (Q1, Q2, Q3) can NEVER be obtained with this\ndigital circuit?",
     "questionType": "MCQ",
     "options": [
       {
         "id": "A",
-        "text": "(1, 1, 0, 0, 1, 1, 1, 0)"
+        "text": "(0, 0, 1)"
       },
       {
         "id": "B",
-        "text": "(1, 1, 0, 0, 1, 1, 0, 1)"
+        "text": "(1, 0, 0)"
       },
       {
         "id": "C",
-        "text": "(1, 1, 0, 1, 1, 1, 0, 0)"
+        "text": "(1, 0, 1)"
       },
       {
         "id": "D",
-        "text": "(0, 0, 1, 1, 0, 1, 1, 1)\nCS"
+        "text": "(1, 1, 1)"
       }
     ],
     "correctAnswer": "A",
@@ -4915,11 +6788,104 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "flip-flops"
+    ],
+    "subject": "Digital Logic",
+    "topic": "Sequential Circuits & Flip-Flops",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "flip-flops"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q44",
-    "question": "CS\nConsider the IEEE-754 single precision floating point numbers\nP=0xC1800000 and Q=0x3F5C2EF4.\nWhich one of the following corresponds to the product of these numbers\n(i.e., P × Q), represented in the IEEE-754 single precision format?",
+    "question": "A Boolean digital circuit is composed using two 4-input multiplexers (M1 and M2)\nand one 2-input multiplexer (M3) as shown in the figure. X0–X7 are the inputs of\nthe multiplexers M1 and M2 and could be connected to either 0 or 1. The select\nlines of the multiplexers are connected to Boolean variables A, B and C as shown.\nX0\nX1\nX2\nX3\nA\nC\nX4\nX5\nX6\nX7\nA\nC\nB\n0\n1\n2\n3\n0\n1\n2\n3\nS1 S0\nS1 S0\nS\n0\n1\nMultiplexer\nMultiplexer\nMultiplexer\nQ\nQ\nQ\nM1\nM2\nM3\nWhich one of the following set of values of (X0, X1, X2, X3, X4, X5, X6, X7) will\nrealise the Boolean function A + A.C + A.B.C?",
+    "questionType": "MCQ",
+    "options": [
+      {
+        "id": "A",
+        "text": "(1, 1, 0, 0, 1, 1, 1, 0)"
+      },
+      {
+        "id": "B",
+        "text": "(1, 1, 0, 0, 1, 1, 0, 1)"
+      },
+      {
+        "id": "C",
+        "text": "(1, 1, 0, 1, 1, 1, 0, 0)"
+      },
+      {
+        "id": "D",
+        "text": "(0, 0, 1, 1, 0, 1, 1, 1)"
+      }
+    ],
+    "correctAnswer": "C",
+    "numericalAnswer": null,
+    "marks": 2,
+    "year": 2023,
+    "exam": "GATE",
+    "paper": "CS",
+    "section": "CS",
+    "questionNumber": 44,
+    "requiresFigure": true,
+    "imageUrl": "/figures/gate-2023-cs-q44.png",
+    "extractionConfidence": 0.5,
+    "explanation": "Explanation not available yet.",
+    "source": {
+      "type": "PYQ",
+      "provider": "OFFICIAL_GATE",
+      "exam": "GATE",
+      "year": 2023,
+      "paper": "CS",
+      "section": "CS",
+      "questionNumber": 44,
+      "sourceUrl": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+      "fetchedAt": "2026-10-22T18:57:20.756Z",
+      "checksum": "c2170087597455affd95bf8e667e8a5f92f4ae48248470932ec160adc21e0fc0",
+      "questionPaperSourceId": "gate-2023-cs-paper",
+      "answerKeySourceId": "gate-2023-cs-key",
+      "questionPaperChecksum": "c2170087597455affd95bf8e667e8a5f92f4ae48248470932ec160adc21e0fc0",
+      "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
+      "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
+    },
+    "concepts": [
+      "boolean algebra",
+      "multiplexers"
+    ],
+    "subject": "Digital Logic",
+    "topic": "Combinational Circuits & Muxes",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "boolean algebra",
+        "multiplexers"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
+  },
+  {
+    "id": "gate-2023-cs-q45",
+    "question": "Consider the IEEE-754 single precision floating point numbers\nP=0xC1800000 and Q=0x3F5C2EF4.\nWhich one of the following corresponds to the product of these numbers\n(i.e., P × Q), represented in the IEEE-754 single precision format?",
     "questionType": "MCQ",
     "options": [
       {
@@ -4946,7 +6912,7 @@ export const officialImportedPyqs = [
     "exam": "GATE",
     "paper": "CS",
     "section": "CS",
-    "questionNumber": 44,
+    "questionNumber": 45,
     "requiresFigure": false,
     "extractionConfidence": 0.95,
     "explanation": "Explanation not available yet.",
@@ -4957,7 +6923,7 @@ export const officialImportedPyqs = [
       "year": 2023,
       "paper": "CS",
       "section": "CS",
-      "questionNumber": 44,
+      "questionNumber": 45,
       "sourceUrl": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
       "fetchedAt": "2026-10-22T18:57:20.756Z",
       "checksum": "c2170087597455affd95bf8e667e8a5f92f4ae48248470932ec160adc21e0fc0",
@@ -4967,10 +6933,29 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "ieee-754"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Data Representation (IEEE-754)",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "ieee-754"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
-    "id": "gate-2023-cs-q46",
+    "id": "gate-2023-cs-q47",
     "question": "Consider the C function foo and the binary tree shown.\ntypedef struct node {\nint val;\nstruct node *left, *right;\n} node;\nint foo(node *p) {\nint retval;\nif (p == NULL)\nreturn 0;\nelse {\nretval = p->val + foo(p->left) + foo(p->right);\nprintf(\"%d \", retval);\nreturn retval;\n}\n}\n10\n5\n3 8\n11\n13\nWhen foo is called with a pointer to the root node of the given binary tree, what\nwill it print?",
     "questionType": "MCQ",
     "options": [
@@ -4991,14 +6976,14 @@ export const officialImportedPyqs = [
         "text": "$\\frac{3 16 8 50 24 13}{CS}$"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "numericalAnswer": null,
     "marks": 2,
     "year": 2023,
     "exam": "GATE",
     "paper": "CS",
     "section": "CS",
-    "questionNumber": 46,
+    "questionNumber": 47,
     "requiresFigure": false,
     "extractionConfidence": 0.95,
     "explanation": "Explanation not available yet.",
@@ -5009,7 +6994,7 @@ export const officialImportedPyqs = [
       "year": 2023,
       "paper": "CS",
       "section": "CS",
-      "questionNumber": 46,
+      "questionNumber": 47,
       "sourceUrl": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
       "fetchedAt": "2026-10-22T18:57:20.756Z",
       "checksum": "c2170087597455affd95bf8e667e8a5f92f4ae48248470932ec160adc21e0fc0",
@@ -5019,10 +7004,29 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "binary trees"
+    ],
+    "subject": "Data Structures",
+    "topic": "Trees & Binary Search Trees",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "binary trees"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
-    "id": "gate-2023-cs-q49",
+    "id": "gate-2023-cs-q50",
     "question": "Suppose you are asked to design a new reliable byte-stream transport protocol\nlike TCP. This protocol, named myTCP, runs over a 100 Mbps network with Round\nTrip Time of 150 milliseconds and the maximum segment lifetime of 2 minutes.\nWhich of the following is/are valid lengths of the Sequence Number field in the\nmyTCP header?",
     "questionType": "MSQ",
     "options": [
@@ -5054,7 +7058,7 @@ export const officialImportedPyqs = [
     "exam": "GATE",
     "paper": "CS",
     "section": "CS",
-    "questionNumber": 49,
+    "questionNumber": 50,
     "requiresFigure": false,
     "extractionConfidence": 0.95,
     "explanation": "Explanation not available yet.",
@@ -5065,7 +7069,7 @@ export const officialImportedPyqs = [
       "year": 2023,
       "paper": "CS",
       "section": "CS",
-      "questionNumber": 49,
+      "questionNumber": 50,
       "sourceUrl": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
       "fetchedAt": "2026-10-22T18:57:20.756Z",
       "checksum": "c2170087597455affd95bf8e667e8a5f92f4ae48248470932ec160adc21e0fc0",
@@ -5075,10 +7079,31 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "tcp/udp",
+      "link delays"
+    ],
+    "subject": "Computer Networks",
+    "topic": "Transport Layer (TCP/UDP)",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "tcp/udp",
+        "link delays"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
-    "id": "gate-2023-cs-q51",
+    "id": "gate-2023-cs-q52",
     "question": "Suppose in a web browser, you click on the www.gate-2023.in URL. The browser\ncache is empty. The IP address for this URL is not cached in your local host, so\na DNS lookup is triggered (by the local DNS server deployed on your local host)\nover the 3-tier DNS hierarchy in an iterative mode. No resource records are cached\nanywhere across all DNS servers.\nLet RTT denote the round trip time between your local host and DNS servers\nin the DNS hierarchy. The round trip time between the local host and the web\nserver hosting www.gate-2023.in is also equal to RTT. The HTML file associated\nwith the URL is small enough to have negligible transmission time and negligible\nrendering time by your web browser, which references 10 equally small objects on\nthe same web server.\nWhich of the following statements is/are CORRECT about the minimum elapsed\ntime between clicking on the URL and your browser fully rendering it?",
     "questionType": "MSQ",
     "options": [
@@ -5096,62 +7121,7 @@ export const officialImportedPyqs = [
       },
       {
         "id": "D",
-        "text": "6 RTTs, in case of persistent HTTP with pipelining.\nCS"
-      }
-    ],
-    "correctAnswer": [
-      "A",
-      "D"
-    ],
-    "numericalAnswer": null,
-    "marks": 2,
-    "year": 2023,
-    "exam": "GATE",
-    "paper": "CS",
-    "section": "CS",
-    "questionNumber": 51,
-    "requiresFigure": false,
-    "extractionConfidence": 0.95,
-    "explanation": "Explanation not available yet.",
-    "source": {
-      "type": "PYQ",
-      "provider": "OFFICIAL_GATE",
-      "exam": "GATE",
-      "year": 2023,
-      "paper": "CS",
-      "section": "CS",
-      "questionNumber": 51,
-      "sourceUrl": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
-      "fetchedAt": "2026-10-22T18:57:20.756Z",
-      "checksum": "c2170087597455affd95bf8e667e8a5f92f4ae48248470932ec160adc21e0fc0",
-      "questionPaperSourceId": "gate-2023-cs-paper",
-      "answerKeySourceId": "gate-2023-cs-key",
-      "questionPaperChecksum": "c2170087597455affd95bf8e667e8a5f92f4ae48248470932ec160adc21e0fc0",
-      "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
-      "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
-    },
-    "concepts": []
-  },
-  {
-    "id": "gate-2023-cs-q52",
-    "question": "Consider a random experiment where two fair coins are tossed. Let A be the event\nthat denotes HEAD on both the throws, B be the event that denotes HEAD on\nthe first throw, and C be the event that denotes HEAD on the second throw.\nWhich of the following statements is/are TRUE?",
-    "questionType": "MSQ",
-    "options": [
-      {
-        "id": "A",
-        "text": "A and B are independent."
-      },
-      {
-        "id": "B",
-        "text": "A and C are independent."
-      },
-      {
-        "id": "C",
-        "text": "B and C are independent."
-      },
-      {
-        "id": "D",
-        "text": "Prob(B|C) = Prob(B)\nCS"
+        "text": "6 RTTs, in case of persistent HTTP with pipelining."
       }
     ],
     "correctAnswer": [
@@ -5185,28 +7155,53 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "ip addressing",
+      "tcp/udp",
+      "link delays",
+      "application protocols"
+    ],
+    "subject": "Computer Networks",
+    "topic": "IP Addressing & Routing",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "ip addressing",
+        "tcp/udp",
+        "link delays",
+        "application protocols"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q53",
-    "question": "Consider functions Function 1 and Function 2 expressed in pseudocode as\nfollows:\nFunction 1\nwhile n > 1 do\nfor i = 1 to n do\nx = x + 1;\nend for\nn = \u0005n/2\u0006;\nend while\nFunction 2\nfor i = 1 to 100 ∗ n do\nx = x + 1;\nend for\nLet f1(n) and f2(n) denote the number of times the statement “x = x + 1” is\nexecuted in Function 1 and Function 2, respectively.\nWhich of the following statements is/are TRUE?",
+    "question": "Consider a random experiment where two fair coins are tossed. Let A be the event\nthat denotes HEAD on both the throws, B be the event that denotes HEAD on\nthe first throw, and C be the event that denotes HEAD on the second throw.\nWhich of the following statements is/are TRUE?",
     "questionType": "MSQ",
     "options": [
       {
         "id": "A",
-        "text": "f1(n) ∈ Θ(f2(n))"
+        "text": "A and B are independent."
       },
       {
         "id": "B",
-        "text": "f1(n) ∈ o(f2(n))"
+        "text": "A and C are independent."
       },
       {
         "id": "C",
-        "text": "f1(n) ∈ ω(f2(n))"
+        "text": "B and C are independent."
       },
       {
         "id": "D",
-        "text": "f1(n) ∈ O(n)\nCS"
+        "text": "Prob(B|C) = Prob(B)"
       }
     ],
     "correctAnswer": [
@@ -5240,28 +7235,47 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "probability"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Probability & Statistics",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "probability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q54",
-    "question": "Let G be a simple, finite, undirected graph with vertex set {v1, . . . , vn}. Let Δ(G)\ndenote the maximum degree of G and let N = {1, 2, . . .} denote the set of all possible\ncolors. Color the vertices of G using the following greedy strategy:\nfor i = 1, . . . , n\ncolor(vi) ← min{j ∈ N : no neighbour of vi is colored j}\nWhich of the following statements is/are TRUE?",
+    "question": "Consider functions Function 1 and Function 2 expressed in pseudocode as\nfollows:\nFunction 1\nwhile n > 1 do\nfor i = 1 to n do\nx = x + 1;\nend for\nn = \u0005n/2\u0006;\nend while\nFunction 2\nfor i = 1 to 100 ∗ n do\nx = x + 1;\nend for\nLet f1(n) and f2(n) denote the number of times the statement “x = x + 1” is\nexecuted in Function 1 and Function 2, respectively.\nWhich of the following statements is/are TRUE?",
     "questionType": "MSQ",
     "options": [
       {
         "id": "A",
-        "text": "This procedure results in a proper vertex coloring of G."
+        "text": "f1(n) ∈ Θ(f2(n))"
       },
       {
         "id": "B",
-        "text": "The number of colors used is at most Δ(G) + 1."
+        "text": "f1(n) ∈ o(f2(n))"
       },
       {
         "id": "C",
-        "text": "The number of colors used is at most Δ(G)."
+        "text": "f1(n) ∈ ω(f2(n))"
       },
       {
         "id": "D",
-        "text": "The number of colors used is equal to the chromatic number of G.\nCS"
+        "text": "f1(n) ∈ O(n)"
       }
     ],
     "correctAnswer": [
@@ -5295,24 +7309,60 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "asymptotic analysis"
+    ],
+    "subject": "Algorithms",
+    "topic": "Asymptotic Analysis & Recurrences",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "asymptotic analysis"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
-    "id": "gate-2023-cs-q56",
-    "question": "Consider the following two-dimensional array D in the C programming language,\nwhich is stored in row-major order:\nint D[128][128];\nDemand paging is used for allocating memory and each physical page frame holds\n512 elements of the array D. The Least Recently Used (LRU) page-replacement\npolicy is used by the operating system. A total of 30 physical page frames are\nallocated to a process which executes the following code snippet:\nfor (int i = 0; i < 128; i++)\nfor (int j = 0; j < 128; j++)\nD[j][i] *= 10;\nThe number of page faults generated during the execution of this code snippet is\n.\nCS",
-    "questionType": "NAT",
-    "options": [],
-    "correctAnswer": null,
-    "numericalAnswer": {
-      "min": 5040,
-      "max": 5040
-    },
+    "id": "gate-2023-cs-q55",
+    "question": "Let G be a simple, finite, undirected graph with vertex set {v1, . . . , vn}. Let Δ(G)\ndenote the maximum degree of G and let N = {1, 2, . . .} denote the set of all possible\ncolors. Color the vertices of G using the following greedy strategy:\nfor i = 1, . . . , n\ncolor(vi) ← min{j ∈ N : no neighbour of vi is colored j}\nWhich of the following statements is/are TRUE?",
+    "questionType": "MSQ",
+    "options": [
+      {
+        "id": "A",
+        "text": "This procedure results in a proper vertex coloring of G."
+      },
+      {
+        "id": "B",
+        "text": "The number of colors used is at most Δ(G) + 1."
+      },
+      {
+        "id": "C",
+        "text": "The number of colors used is at most Δ(G)."
+      },
+      {
+        "id": "D",
+        "text": "The number of colors used is equal to the chromatic number of G."
+      }
+    ],
+    "correctAnswer": [
+      "A",
+      "B"
+    ],
+    "numericalAnswer": null,
     "marks": 2,
     "year": 2023,
     "exam": "GATE",
     "paper": "CS",
     "section": "CS",
-    "questionNumber": 56,
+    "questionNumber": 55,
     "requiresFigure": false,
     "extractionConfidence": 0.95,
     "explanation": "Explanation not available yet.",
@@ -5323,7 +7373,7 @@ export const officialImportedPyqs = [
       "year": 2023,
       "paper": "CS",
       "section": "CS",
-      "questionNumber": 56,
+      "questionNumber": 55,
       "sourceUrl": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
       "fetchedAt": "2026-10-22T18:57:20.756Z",
       "checksum": "c2170087597455affd95bf8e667e8a5f92f4ae48248470932ec160adc21e0fc0",
@@ -5333,11 +7383,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "greedy algorithms"
+    ],
+    "subject": "Algorithms",
+    "topic": "Dynamic Programming & Greedy",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "greedy algorithms"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q57",
-    "question": "Consider a computer system with 57-bit virtual addressing using multi-level\ntree-structured page tables with L levels for virtual to physical address translation.\nThe page size is 4 KB (1 KB = 1024 B) and a page table entry at any of the levels\noccupies 8 bytes.\nThe value of L is .\nCS",
+    "question": "Consider the following two-dimensional array D in the C programming language,\nwhich is stored in row-major order:\nint D[128][128];\nDemand paging is used for allocating memory and each physical page frame holds\n512 elements of the array D. The Least Recently Used (LRU) page-replacement\npolicy is used by the operating system. A total of 30 physical page frames are\nallocated to a process which executes the following code snippet:\nfor (int i = 0; i < 128; i++)\nfor (int j = 0; j < 128; j++)\nD[j][i] *= 10;\nThe number of page faults generated during the execution of this code snippet is\n.",
     "questionType": "NAT",
     "options": [],
     "correctAnswer": null,
@@ -5371,11 +7440,34 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "demand paging",
+      "page replacement",
+      "virtual memory"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Virtual Memory & Paging",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "demand paging",
+        "page replacement",
+        "virtual memory"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q58",
-    "question": "Consider a sequence a of elements a0 = 1, a1 = 5, a2 = 7, a3 = 8, a4 = 9, and\na5 = 2. The following operations are performed on a stack S and a queue Q, both\nof which are initially empty.\nI: push the elements of a from a0 to a5 in that order into S.\nII: enqueue the elements of a from a0 to a5 in that order into Q.\nIII: pop an element from S.\nIV: dequeue an element from Q.\nV: pop an element from S.\nVI: dequeue an element from Q.\nVII: dequeue an element from Q and push the same element into S.\nVIII: Repeat operation VII three times.\nIX: pop an element from S.\nX: pop an element from S.\nThe top element of S after executing the above operations is .\nCS",
+    "question": "Consider a computer system with 57-bit virtual addressing using multi-level\ntree-structured page tables with L levels for virtual to physical address translation.\nThe page size is 4 KB (1 KB = 1024 B) and a page table entry at any of the levels\noccupies 8 bytes.\nThe value of L is .",
     "questionType": "NAT",
     "options": [],
     "correctAnswer": null,
@@ -5409,11 +7501,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "virtual memory"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Virtual Memory & Paging",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "virtual memory"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q59",
-    "question": "Consider the syntax directed translation given by the following grammar and se-\nmantic rules. Here N , I, F and B are non-terminals. N is the starting non-terminal,\nand #, 0 and 1 are lexical tokens corresponding to input letters “#”, “0” and “1”,\nrespectively. X.val denotes the synthesized attribute (a numeric value) associated\nwith a non-terminal X. I1 and F1 denote occurrences of I and F on the right hand\nside of a production, respectively. For the tokens 0 and 1, 0.val = 0 and 1.val = 1.\nN → I # F N.val = I.val + F.val\nI → I1 B I.val = (2 I1.val ) + B.val\nI → B I.val = B.val\nF → B F1 F.val = 1\n2 (B.val + F1.val )\nF → B F.val = 1\n2 B.val\nB → 0 B.val = 0.val\nB → 1 B.val = 1.val\nThe value computed by the translation scheme for the input string\n10#011\nis . (Rounded off to three decimal places)\nCS",
+    "question": "Consider a sequence a of elements a0 = 1, a1 = 5, a2 = 7, a3 = 8, a4 = 9, and\na5 = 2. The following operations are performed on a stack S and a queue Q, both\nof which are initially empty.\nI: push the elements of a from a0 to a5 in that order into S.\nII: enqueue the elements of a from a0 to a5 in that order into Q.\nIII: pop an element from S.\nIV: dequeue an element from Q.\nV: pop an element from S.\nVI: dequeue an element from Q.\nVII: dequeue an element from Q and push the same element into S.\nVIII: Repeat operation VII three times.\nIX: pop an element from S.\nX: pop an element from S.\nThe top element of S after executing the above operations is .",
     "questionType": "NAT",
     "options": [],
     "correctAnswer": null,
@@ -5447,11 +7558,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "stacks and queues"
+    ],
+    "subject": "Data Structures",
+    "topic": "Stacks & Queues",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "stacks and queues"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q60",
-    "question": "Consider the following table named Student in a relational database. The primary\nkey of this table is rollNum.\nStudent\nrollNum name gender marks\n1 Naman M 62\n2 Aliya F 70\n3 Aliya F 80\n4 James M 82\n5 Swati F 65\nThe SQL query below is executed on this database.\nSELECT *\nFROM Student\nWHERE gender = ‘F’ AND\nmarks > 65;\nThe number of rows returned by the query is .\nCS",
+    "question": "Consider the syntax directed translation given by the following grammar and se-\nmantic rules. Here N , I, F and B are non-terminals. N is the starting non-terminal,\nand #, 0 and 1 are lexical tokens corresponding to input letters “#”, “0” and “1”,\nrespectively. X.val denotes the synthesized attribute (a numeric value) associated\nwith a non-terminal X. I1 and F1 denote occurrences of I and F on the right hand\nside of a production, respectively. For the tokens 0 and 1, 0.val = 0 and 1.val = 1.\nN → I # F N.val = I.val + F.val\nI → I1 B I.val = (2 I1.val ) + B.val\nI → B I.val = B.val\nF → B F1 F.val = 1\n2 (B.val + F1.val )\nF → B F.val = 1\n2 B.val\nB → 0 B.val = 0.val\nB → 1 B.val = 1.val\nThe value computed by the translation scheme for the input string\n10#011\nis . (Rounded off to three decimal places)",
     "questionType": "NAT",
     "options": [],
     "correctAnswer": null,
@@ -5485,11 +7615,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "syntax directed translation"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Syntax Directed Translation",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "syntax directed translation"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q61",
-    "question": "Consider a database of fixed-length records, stored as an ordered file. The database\nhas 25,000 records, with each record being 100 bytes, of which the primary key\noccupies 15 bytes. The data file is block-aligned in that each data record is fully\ncontained within a block. The database is indexed by a primary index file, which\nis also stored as a block-aligned ordered file. The figure below depicts this indexing\nscheme.\n(15 Bytes)\nPrimary Key Other Fields\n(85 Bytes)\nData File\nPrimary Key\nBlock Anchor\nPointer\nBlock\nIndex File\nSuppose the block size of the file system is 1024 bytes, and a pointer to a block\noccupies 5 bytes. The system uses binary search on the index file to search for a\nrecord with a given key. You may assume that a binary search on an index file of\nb blocks takes \u0015log2 b\u0016 block accesses in the worst case.\nGiven a key, the number of block accesses required to identify the block in the data\nfile that may contain a record with the key, in the worst case, is .\nCS",
+    "question": "Consider the following table named Student in a relational database. The primary\nkey of this table is rollNum.\nStudent\nrollNum name gender marks\n1 Naman M 62\n2 Aliya F 70\n3 Aliya F 80\n4 James M 82\n5 Swati F 65\nThe SQL query below is executed on this database.\nSELECT *\nFROM Student\nWHERE gender = ‘F’ AND\nmarks > 65;\nThe number of rows returned by the query is .",
     "questionType": "NAT",
     "options": [],
     "correctAnswer": null,
@@ -5503,9 +7652,8 @@ export const officialImportedPyqs = [
     "paper": "CS",
     "section": "CS",
     "questionNumber": 61,
-    "requiresFigure": true,
-    "imageUrl": "/figures/gate-2023-cs-q61.png",
-    "extractionConfidence": 0.5,
+    "requiresFigure": false,
+    "extractionConfidence": 0.95,
     "explanation": "Explanation not available yet.",
     "source": {
       "type": "PYQ",
@@ -5524,11 +7672,32 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "sql",
+      "relational model"
+    ],
+    "subject": "DBMS",
+    "topic": "SQL & Relational Algebra",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "sql",
+        "relational model"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q62",
-    "question": "CS\nConsider the language L over the alphabet {0, 1}, given below:\nL = {w ∈ {0, 1}∗ | w does not contain three or more consecutive 1’s}.\nThe minimum number of states in a Deterministic Finite-State Automaton (DFA)\nfor L is .\nCS",
+    "question": "Consider a database of fixed-length records, stored as an ordered file. The database\nhas 25,000 records, with each record being 100 bytes, of which the primary key\noccupies 15 bytes. The data file is block-aligned in that each data record is fully\ncontained within a block. The database is indexed by a primary index file, which\nis also stored as a block-aligned ordered file. The figure below depicts this indexing\nscheme.\n(15 Bytes)\nPrimary Key Other Fields\n(85 Bytes)\nData File\nPrimary Key\nBlock Anchor\nPointer\nBlock\nIndex File\nSuppose the block size of the file system is 1024 bytes, and a pointer to a block\noccupies 5 bytes. The system uses binary search on the index file to search for a\nrecord with a given key. You may assume that a binary search on an index file of\nb blocks takes \u0015log2 b\u0016 block accesses in the worst case.\nGiven a key, the number of block accesses required to identify the block in the data\nfile that may contain a record with the key, in the worst case, is .",
     "questionType": "NAT",
     "options": [],
     "correctAnswer": null,
@@ -5563,11 +7732,34 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "processes and threads",
+      "cpu scheduling",
+      "memory management"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Process Management & Synchronization",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "processes and threads",
+        "cpu scheduling",
+        "memory management"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q63",
-    "question": "An 8-way set associative cache of size 64 KB (1 KB = 1024 bytes) is used in a\nsystem with 32-bit address. The address is sub-divided into TAG, INDEX, and\nBLOCK OFFSET.\nThe number of bits in the TAG is .\nCS",
+    "question": "Consider the language L over the alphabet {0, 1}, given below:\nL = {w ∈ {0, 1}∗ | w does not contain three or more consecutive 1’s}.\nThe minimum number of states in a Deterministic Finite-State Automaton (DFA)\nfor L is .",
     "questionType": "NAT",
     "options": [],
     "correctAnswer": null,
@@ -5581,8 +7773,9 @@ export const officialImportedPyqs = [
     "paper": "CS",
     "section": "CS",
     "questionNumber": 63,
-    "requiresFigure": false,
-    "extractionConfidence": 0.95,
+    "requiresFigure": true,
+    "imageUrl": "/figures/gate-2023-cs-q63.png",
+    "extractionConfidence": 0.5,
     "explanation": "Explanation not available yet.",
     "source": {
       "type": "PYQ",
@@ -5601,11 +7794,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "finite automata"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Finite Automata & Regular Languages",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "finite automata"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2023-cs-q64",
-    "question": "The forwarding table of a router is shown below.\nSubnet Number Subnet Mask Interface ID\n200.150.0.0 255.255.0.0 1\n200.150.64.0 255.255.224.0 2\n200.150.68.0 255.255.255.0 3\n200.150.68.64 255.255.255.224 4\nDefault 0\nA packet addressed to a destination address 200.150.68.118 arrives at the router.\nIt will be forwarded to the interface with ID .\nCS",
+    "question": "An 8-way set associative cache of size 64 KB (1 KB = 1024 bytes) is used in a\nsystem with 32-bit address. The address is sub-divided into TAG, INDEX, and\nBLOCK OFFSET.\nThe number of bits in the TAG is .",
     "questionType": "NAT",
     "options": [],
     "correctAnswer": null,
@@ -5619,9 +7831,8 @@ export const officialImportedPyqs = [
     "paper": "CS",
     "section": "CS",
     "questionNumber": 64,
-    "requiresFigure": true,
-    "imageUrl": "/figures/gate-2023-cs-q64.png",
-    "extractionConfidence": 0.5,
+    "requiresFigure": false,
+    "extractionConfidence": 0.95,
     "explanation": "Explanation not available yet.",
     "source": {
       "type": "PYQ",
@@ -5640,7 +7851,85 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
       "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "cache memory"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Cache Memory & Memory Hierarchy",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "cache memory"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
+  },
+  {
+    "id": "gate-2023-cs-q65",
+    "question": "The forwarding table of a router is shown below.\nSubnet Number Subnet Mask Interface ID\n200.150.0.0 255.255.0.0 1\n200.150.64.0 255.255.224.0 2\n200.150.68.0 255.255.255.0 3\n200.150.68.64 255.255.255.224 4\nDefault 0\nA packet addressed to a destination address 200.150.68.118 arrives at the router.\nIt will be forwarded to the interface with ID .",
+    "questionType": "NAT",
+    "options": [],
+    "correctAnswer": null,
+    "numericalAnswer": {
+      "min": 3,
+      "max": 3
+    },
+    "marks": 2,
+    "year": 2023,
+    "exam": "GATE",
+    "paper": "CS",
+    "section": "CS",
+    "questionNumber": 65,
+    "requiresFigure": false,
+    "extractionConfidence": 0.5,
+    "explanation": "Explanation not available yet.",
+    "source": {
+      "type": "PYQ",
+      "provider": "OFFICIAL_GATE",
+      "exam": "GATE",
+      "year": 2023,
+      "paper": "CS",
+      "section": "CS",
+      "questionNumber": 65,
+      "sourceUrl": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+      "fetchedAt": "2026-10-22T18:57:20.756Z",
+      "checksum": "c2170087597455affd95bf8e667e8a5f92f4ae48248470932ec160adc21e0fc0",
+      "questionPaperSourceId": "gate-2023-cs-paper",
+      "answerKeySourceId": "gate-2023-cs-key",
+      "questionPaperChecksum": "c2170087597455affd95bf8e667e8a5f92f4ae48248470932ec160adc21e0fc0",
+      "answerKeyChecksum": "80fae0c7c43c6ee3c8b467e2187a1ff3d2984b377aa03940b0d143867a18dc60",
+      "notes": "Official GATE PYQ from GATE 2023 Computer Science and Information Technology Question Paper, validated against official master answer key."
+    },
+    "concepts": [
+      "ip addressing",
+      "routing protocols"
+    ],
+    "subject": "Computer Networks",
+    "topic": "IP Addressing & Routing",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "ip addressing",
+        "routing protocols"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q01",
@@ -5692,7 +7981,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q02",
@@ -5744,7 +8054,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q03",
@@ -5796,7 +8127,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q04",
@@ -5848,7 +8200,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q05",
@@ -5900,7 +8273,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q06",
@@ -5952,7 +8346,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q07",
@@ -6004,7 +8419,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q08",
@@ -6056,7 +8492,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q09",
@@ -6108,7 +8565,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q10",
@@ -6161,7 +8639,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q11",
@@ -6213,7 +8712,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "calculus"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Calculus",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "calculus"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q12",
@@ -6265,7 +8783,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "eigenvalues and eigenvectors",
+      "matrices and determinants"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Linear Algebra",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "eigenvalues and eigenvectors",
+        "matrices and determinants"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q13",
@@ -6317,7 +8856,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "number representation"
+    ],
+    "subject": "Digital Logic",
+    "topic": "Number Systems",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "number representation"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q14",
@@ -6369,7 +8927,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "combinatorics"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Combinatorics & Recurrences",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "combinatorics"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q15",
@@ -6421,7 +8998,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "interrupts and dma"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "I/O & Interrupts",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "interrupts and dma"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q16",
@@ -6473,7 +9069,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "ip addressing",
+      "tcp/udp",
+      "application protocols"
+    ],
+    "subject": "Computer Networks",
+    "topic": "IP Addressing & Routing",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "ip addressing",
+        "tcp/udp",
+        "application protocols"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q17",
@@ -6525,7 +9144,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "asymptotic analysis"
+    ],
+    "subject": "Algorithms",
+    "topic": "Asymptotic Analysis & Recurrences",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "asymptotic analysis"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q18",
@@ -6577,7 +9215,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "standard i/o"
+    ],
+    "subject": "Programming",
+    "topic": "Control Flow & Scoping",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "standard i/o"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q19",
@@ -6629,7 +9286,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "functions and recursion",
+      "standard i/o"
+    ],
+    "subject": "Programming",
+    "topic": "Functions & Recursion",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "functions and recursion",
+        "standard i/o"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q20",
@@ -6681,7 +9359,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "alu and registers"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Instructions & Microarchitecture",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "alu and registers"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q21",
@@ -6733,7 +9430,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "b+ tree indexing"
+    ],
+    "subject": "DBMS",
+    "topic": "Indexing & File Organization",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "b+ tree indexing"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q22",
@@ -6788,7 +9504,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "normalization",
+      "candidate keys"
+    ],
+    "subject": "DBMS",
+    "topic": "Functional Dependencies & Normalization",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "normalization",
+        "candidate keys"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q23",
@@ -6843,7 +9580,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "regular languages"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Finite Automata & Regular Languages",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "regular languages"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q24",
@@ -6897,7 +9653,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "threads"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Processes, Threads & System Calls",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "threads"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q25",
@@ -6952,7 +9727,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "processes and threads",
+      "cpu scheduling",
+      "memory management"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Process Management & Synchronization",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "processes and threads",
+        "cpu scheduling",
+        "memory management"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q26",
@@ -7007,7 +9805,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "ll/lr parsing"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Parsing & Syntax Analysis",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "ll/lr parsing"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q27",
@@ -7062,7 +9879,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "probability"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Probability & Statistics",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "probability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q28",
@@ -7118,7 +9954,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "boolean algebra",
+      "combinational circuits",
+      "sequential circuits"
+    ],
+    "subject": "Digital Logic",
+    "topic": "Combinational & Sequential Circuits",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "boolean algebra",
+        "combinational circuits",
+        "sequential circuits"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q29",
@@ -7173,7 +10032,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "tcp/udp"
+    ],
+    "subject": "Computer Networks",
+    "topic": "Transport Layer (TCP/UDP)",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "tcp/udp"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q30",
@@ -7229,7 +10107,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "instruction pipelining",
+      "alu and registers"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Instruction Pipelining & Hazards",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "instruction pipelining",
+        "alu and registers"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q31",
@@ -7284,7 +10183,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "error control"
+    ],
+    "subject": "Computer Networks",
+    "topic": "IP Addressing & Routing",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "error control"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q32",
@@ -7322,7 +10240,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "discrete structures",
+      "logic",
+      "combinatorics"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Mathematical Logic & Combinatorics",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "discrete structures",
+        "logic",
+        "combinatorics"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q33",
@@ -7360,7 +10301,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "c syntax and semantics",
+      "pointers",
+      "arrays and control flow"
+    ],
+    "subject": "Programming",
+    "topic": "Programming in C",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "c syntax and semantics",
+        "pointers",
+        "arrays and control flow"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q34",
@@ -7398,7 +10362,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "spanning trees"
+    ],
+    "subject": "Algorithms",
+    "topic": "Graph Algorithms",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "spanning trees"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q35",
@@ -7436,7 +10419,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "relational model"
+    ],
+    "subject": "DBMS",
+    "topic": "Relational Model & Queries",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "relational model"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q36",
@@ -7488,7 +10490,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "routing protocols"
+    ],
+    "subject": "Computer Networks",
+    "topic": "IP Addressing & Routing",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "routing protocols"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q37",
@@ -7540,7 +10561,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "syntax directed translation"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Syntax Directed Translation",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "syntax directed translation"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q38",
@@ -7592,7 +10632,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "lexical analysis",
+      "parsing",
+      "syntax directed translation"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Parsing & Syntax Analysis",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "lexical analysis",
+        "parsing",
+        "syntax directed translation"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q39",
@@ -7644,7 +10707,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "code optimization"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Intermediate Code & Optimization",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "code optimization"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q41",
@@ -7696,7 +10778,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "trees",
+      "heaps",
+      "linked lists"
+    ],
+    "subject": "Data Structures",
+    "topic": "Trees & Abstract Data Types",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "trees",
+        "heaps",
+        "linked lists"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q42",
@@ -7748,7 +10853,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "asymptotic analysis",
+      "recurrences"
+    ],
+    "subject": "Algorithms",
+    "topic": "Asymptotic Analysis & Recurrences",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "asymptotic analysis",
+        "recurrences"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q43",
@@ -7800,7 +10926,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "heaps"
+    ],
+    "subject": "Data Structures",
+    "topic": "Heaps & Priority Queues",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "heaps"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q44",
@@ -7856,7 +11001,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "functional dependencies"
+    ],
+    "subject": "DBMS",
+    "topic": "Functional Dependencies & Normalization",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "functional dependencies"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q45",
@@ -7910,7 +11074,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "spanning trees",
+      "graph traversal"
+    ],
+    "subject": "Algorithms",
+    "topic": "Graph Algorithms",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "spanning trees",
+        "graph traversal"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q46",
@@ -7966,7 +11151,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "sql",
+      "relational algebra",
+      "normalization"
+    ],
+    "subject": "DBMS",
+    "topic": "Relational Model & Queries",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "sql",
+        "relational algebra",
+        "normalization"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q47",
@@ -8021,7 +11229,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "boolean algebra"
+    ],
+    "subject": "Digital Logic",
+    "topic": "Boolean Algebra & K-Maps",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "boolean algebra"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q48",
@@ -8076,7 +11303,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "c syntax and semantics",
+      "pointers",
+      "arrays and control flow"
+    ],
+    "subject": "Programming",
+    "topic": "Programming in C",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "c syntax and semantics",
+        "pointers",
+        "arrays and control flow"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q49",
@@ -8130,7 +11380,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "combinatorics"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Combinatorics & Recurrences",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "combinatorics"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q50",
@@ -8185,7 +11454,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "finite automata"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Finite Automata & Regular Languages",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "finite automata"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q51",
@@ -8240,7 +11528,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "graph theory"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Graph Theory",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "graph theory"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q52",
@@ -8295,7 +11602,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "algorithms",
+      "problem solving"
+    ],
+    "subject": "Algorithms",
+    "topic": "Design & Analysis of Algorithms",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "algorithms",
+        "problem solving"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q53",
@@ -8350,7 +11678,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "page replacement"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Virtual Memory & Paging",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "page replacement"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q54",
@@ -8388,7 +11735,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "processes and threads",
+      "cpu scheduling",
+      "memory management"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Disk Scheduling & File Systems",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "processes and threads",
+        "cpu scheduling",
+        "memory management"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q55",
@@ -8426,7 +11796,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "cpu performance"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Instructions & Microarchitecture",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "cpu performance"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q56",
@@ -8464,7 +11853,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "cache memory",
+      "instruction pipelining",
+      "cpu performance"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Cache Memory & Memory Hierarchy",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "cache memory",
+        "instruction pipelining",
+        "cpu performance"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q57",
@@ -8502,7 +11914,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "system calls"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Processes, Threads & System Calls",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "system calls"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q58",
@@ -8541,7 +11972,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "ip addressing",
+      "routing protocols"
+    ],
+    "subject": "Computer Networks",
+    "topic": "IP Addressing & Routing",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "ip addressing",
+        "routing protocols"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q59",
@@ -8579,7 +12031,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "context-free grammar"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Context-Free Grammars & PDA",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "context-free grammar"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q60",
@@ -8617,7 +12088,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "graph traversal"
+    ],
+    "subject": "Algorithms",
+    "topic": "Graph Algorithms",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "graph traversal"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q61",
@@ -8655,7 +12145,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "regular expressions"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Finite Automata & Regular Languages",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "regular expressions"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q62",
@@ -8693,7 +12202,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "processes and threads",
+      "cpu scheduling",
+      "memory management"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Virtual Memory & Paging",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "processes and threads",
+        "cpu scheduling",
+        "memory management"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q63",
@@ -8731,7 +12263,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "probability"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Probability & Statistics",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "probability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q64",
@@ -8770,7 +12321,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "multiplexers"
+    ],
+    "subject": "Digital Logic",
+    "topic": "Combinational Circuits & Muxes",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "multiplexers"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs-q65",
@@ -8808,7 +12378,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "f713276ef5a4cc59d6c5925ba7e4c72f6f669ab6866956cc45cb8f3e0f5817cf",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "routing protocols"
+    ],
+    "subject": "Computer Networks",
+    "topic": "IP Addressing & Routing",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "routing protocols"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q01",
@@ -8860,7 +12449,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q02",
@@ -8912,7 +12522,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q03",
@@ -8964,7 +12595,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q04",
@@ -9016,7 +12668,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q05",
@@ -9068,7 +12741,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q06",
@@ -9120,7 +12814,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q07",
@@ -9172,7 +12887,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q08",
@@ -9224,7 +12960,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q09",
@@ -9276,7 +13033,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q10",
@@ -9329,7 +13107,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q11",
@@ -9381,7 +13180,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "interrupts and dma"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "I/O & Interrupts",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "interrupts and dma"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q12",
@@ -9433,7 +13251,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "predicate logic"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Propositional & Predicate Logic",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "predicate logic"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q13",
@@ -9485,7 +13322,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "standard i/o"
+    ],
+    "subject": "Programming",
+    "topic": "Control Flow & Scoping",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "standard i/o"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q14",
@@ -9537,7 +13393,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "ieee-754"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Data Representation (IEEE-754)",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "ieee-754"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q15",
@@ -9589,7 +13464,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "asymptotic analysis",
+      "recurrences"
+    ],
+    "subject": "Algorithms",
+    "topic": "Asymptotic Analysis & Recurrences",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "asymptotic analysis",
+        "recurrences"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q16",
@@ -9641,7 +13537,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "calculus"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Calculus",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "calculus"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q17",
@@ -9693,7 +13608,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "graph theory"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Graph Theory",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "graph theory"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q18",
@@ -9745,7 +13679,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "probability"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Probability & Statistics",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "probability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q19",
@@ -9797,7 +13750,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "sql",
+      "relational algebra",
+      "normalization"
+    ],
+    "subject": "DBMS",
+    "topic": "Relational Model & Queries",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "sql",
+        "relational algebra",
+        "normalization"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q20",
@@ -9849,7 +13825,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "er modeling"
+    ],
+    "subject": "DBMS",
+    "topic": "Relational Model & ER Design",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "er modeling"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q21",
@@ -9901,7 +13896,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "lexical analysis",
+      "intermediate code generation",
+      "parse tree"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Lexical Analysis",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "lexical analysis",
+        "intermediate code generation",
+        "parse tree"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q22",
@@ -9954,7 +13972,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "finite automata",
+      "regular expressions"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Finite Automata & Regular Languages",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "finite automata",
+        "regular expressions"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q23",
@@ -10008,7 +14047,32 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "ip addressing",
+      "routing protocols",
+      "tcp/udp",
+      "mac protocols"
+    ],
+    "subject": "Computer Networks",
+    "topic": "IP Addressing & Routing",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "ip addressing",
+        "routing protocols",
+        "tcp/udp",
+        "mac protocols"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q24",
@@ -10064,7 +14128,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "virtual memory"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Virtual Memory & Paging",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "virtual memory"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q25",
@@ -10119,7 +14202,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "context switch",
+      "virtual memory",
+      "system calls"
+    ],
+    "subject": "Operating Systems",
+    "topic": "CPU Scheduling",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "context switch",
+        "virtual memory",
+        "system calls"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q26",
@@ -10174,7 +14280,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "sql",
+      "relational algebra",
+      "normalization"
+    ],
+    "subject": "DBMS",
+    "topic": "Relational Model & Queries",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "sql",
+        "relational algebra",
+        "normalization"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q27",
@@ -10230,7 +14359,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "deadlock"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Process Synchronization & Deadlocks",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "deadlock"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q28",
@@ -10285,7 +14433,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "ip addressing",
+      "routing protocols"
+    ],
+    "subject": "Computer Networks",
+    "topic": "IP Addressing & Routing",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "ip addressing",
+        "routing protocols"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q29",
@@ -10340,7 +14509,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "syntax directed translation",
+      "ll/lr parsing"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Syntax Directed Translation",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "syntax directed translation",
+        "ll/lr parsing"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q30",
@@ -10395,7 +14585,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "boolean algebra"
+    ],
+    "subject": "Digital Logic",
+    "topic": "Boolean Algebra & K-Maps",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "boolean algebra"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q31",
@@ -10449,7 +14658,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "instruction pipelining"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Instruction Pipelining & Hazards",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "instruction pipelining"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q32",
@@ -10504,7 +14732,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "ip addressing",
+      "routing protocols",
+      "error control"
+    ],
+    "subject": "Computer Networks",
+    "topic": "IP Addressing & Routing",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "ip addressing",
+        "routing protocols",
+        "error control"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q33",
@@ -10560,7 +14811,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "pointers",
+      "arrays and structures"
+    ],
+    "subject": "Programming",
+    "topic": "Pointers & Memory Management",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "pointers",
+        "arrays and structures"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q34",
@@ -10598,7 +14870,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "posets and lattices"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Sets, Relations & Posets",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "posets and lattices"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q35",
@@ -10636,7 +14927,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "algorithms",
+      "problem solving"
+    ],
+    "subject": "Algorithms",
+    "topic": "Design & Analysis of Algorithms",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "algorithms",
+        "problem solving"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q36",
@@ -10688,7 +15000,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "standard i/o"
+    ],
+    "subject": "Programming",
+    "topic": "Control Flow & Scoping",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "standard i/o"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q38",
@@ -10740,7 +15071,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "ip addressing"
+    ],
+    "subject": "Computer Networks",
+    "topic": "IP Addressing & Routing",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "ip addressing"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q39",
@@ -10792,7 +15142,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "binary search trees",
+      "binary trees",
+      "tree traversals"
+    ],
+    "subject": "Data Structures",
+    "topic": "Trees & Binary Search Trees",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "binary search trees",
+        "binary trees",
+        "tree traversals"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q40",
@@ -10844,7 +15217,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "ll/lr parsing"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Parsing & Syntax Analysis",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "ll/lr parsing"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q41",
@@ -10897,7 +15289,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "finite automata",
+      "regular expressions"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Finite Automata & Regular Languages",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "finite automata",
+        "regular expressions"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q42",
@@ -10950,7 +15363,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "algorithms",
+      "problem solving"
+    ],
+    "subject": "Algorithms",
+    "topic": "Design & Analysis of Algorithms",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "algorithms",
+        "problem solving"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q43",
@@ -11002,7 +15436,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "algorithms",
+      "problem solving"
+    ],
+    "subject": "Algorithms",
+    "topic": "Design & Analysis of Algorithms",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "algorithms",
+        "problem solving"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q44",
@@ -11054,7 +15509,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "random variables"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Probability & Statistics",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "random variables"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q45",
@@ -11106,7 +15580,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "relational algebra"
+    ],
+    "subject": "DBMS",
+    "topic": "SQL & Relational Algebra",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "relational algebra"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q46",
@@ -11161,7 +15654,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "deadlock",
+      "synchronization",
+      "threads"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Process Synchronization & Deadlocks",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "deadlock",
+        "synchronization",
+        "threads"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q47",
@@ -11216,7 +15732,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "relations and functions"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Sets, Relations & Posets",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "relations and functions"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q48",
@@ -11273,7 +15808,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "stacks and queues"
+    ],
+    "subject": "Data Structures",
+    "topic": "Stacks & Queues",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "stacks and queues"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q49",
@@ -11329,7 +15883,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "number representation"
+    ],
+    "subject": "Digital Logic",
+    "topic": "Number Systems",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "number representation"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q50",
@@ -11385,7 +15958,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "boolean algebra"
+    ],
+    "subject": "Digital Logic",
+    "topic": "Boolean Algebra & K-Maps",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "boolean algebra"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q51",
@@ -11439,7 +16031,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "spanning trees"
+    ],
+    "subject": "Algorithms",
+    "topic": "Graph Algorithms",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "spanning trees"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q52",
@@ -11494,7 +16105,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "context-free grammar"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Context-Free Grammars & PDA",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "context-free grammar"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q53",
@@ -11532,7 +16162,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "disk scheduling"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Disk Scheduling & File Systems",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "disk scheduling"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q54",
@@ -11570,7 +16219,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "tcp/udp",
+      "congestion control",
+      "link delays"
+    ],
+    "subject": "Computer Networks",
+    "topic": "Transport Layer (TCP/UDP)",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "tcp/udp",
+        "congestion control",
+        "link delays"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q55",
@@ -11608,7 +16280,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "mac protocols"
+    ],
+    "subject": "Computer Networks",
+    "topic": "Data Link & Error Control",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "mac protocols"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q56",
@@ -11646,7 +16337,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "functional dependencies"
+    ],
+    "subject": "DBMS",
+    "topic": "Functional Dependencies & Normalization",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "functional dependencies"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q57",
@@ -11684,7 +16394,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "addressing modes",
+      "alu and registers"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Instructions & Microarchitecture",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "addressing modes",
+        "alu and registers"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q58",
@@ -11722,7 +16453,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "instruction pipelining"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Instruction Pipelining & Hazards",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "instruction pipelining"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q59",
@@ -11760,7 +16510,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "spanning trees"
+    ],
+    "subject": "Algorithms",
+    "topic": "Graph Algorithms",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "spanning trees"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q60",
@@ -11798,7 +16567,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "graph theory"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Graph Theory",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "graph theory"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q61",
@@ -11836,7 +16624,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "memory organization",
+      "alu and registers"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Cache Memory & Memory Hierarchy",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "memory organization",
+        "alu and registers"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q62",
@@ -11874,7 +16683,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "regular expressions"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Finite Automata & Regular Languages",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "regular expressions"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q63",
@@ -11912,7 +16740,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "algebraic structures"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Group Theory & Algebraic Structures",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "algebraic structures"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q64",
@@ -11950,7 +16797,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "demand paging",
+      "virtual memory"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Virtual Memory & Paging",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "demand paging",
+        "virtual memory"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2024-cs2-q65",
@@ -11988,7 +16856,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "04ccb9fdda662d4c6674451525c73c5f599fce05ce6010f752a0803b5dad6948",
       "notes": "Official GATE PYQ from GATE 2024 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "ll/lr parsing"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Parsing & Syntax Analysis",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "ll/lr parsing"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q01",
@@ -12040,7 +16927,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q02",
@@ -12092,7 +17000,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q03",
@@ -12144,7 +17073,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q04",
@@ -12196,7 +17146,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q05",
@@ -12249,7 +17220,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q06",
@@ -12301,7 +17293,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q07",
@@ -12354,7 +17367,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q08",
@@ -12406,7 +17440,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q09",
@@ -12451,7 +17506,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q10",
@@ -12503,7 +17579,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q11",
@@ -12555,7 +17652,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "instruction pipelining",
+      "interrupts and dma"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Instruction Pipelining & Hazards",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "instruction pipelining",
+        "interrupts and dma"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q12",
@@ -12607,7 +17725,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "lexical analysis",
+      "ll/lr parsing",
+      "symbol table"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Lexical Analysis",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "lexical analysis",
+        "ll/lr parsing",
+        "symbol table"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q13",
@@ -12659,7 +17800,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "code optimization"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Intermediate Code & Optimization",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "code optimization"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q14",
@@ -12711,7 +17871,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "demand paging"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Virtual Memory & Paging",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "demand paging"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q15",
@@ -12763,7 +17942,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "sql",
+      "relational algebra",
+      "normalization"
+    ],
+    "subject": "DBMS",
+    "topic": "Relational Model & Queries",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "sql",
+        "relational algebra",
+        "normalization"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q17",
@@ -12815,7 +18017,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "relations and functions"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Sets, Relations & Posets",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "relations and functions"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q18",
@@ -12867,7 +18088,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "spanning trees"
+    ],
+    "subject": "Algorithms",
+    "topic": "Graph Algorithms",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "spanning trees"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q19",
@@ -12919,7 +18159,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "context-free grammar"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Context-Free Grammars & PDA",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "context-free grammar"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q20",
@@ -12971,7 +18230,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "asymptotic analysis",
+      "recurrences"
+    ],
+    "subject": "Algorithms",
+    "topic": "Asymptotic Analysis & Recurrences",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "asymptotic analysis",
+        "recurrences"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q21",
@@ -13026,7 +18306,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "b+ tree indexing"
+    ],
+    "subject": "DBMS",
+    "topic": "Indexing & File Organization",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "b+ tree indexing"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q22",
@@ -13081,7 +18380,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "tcp/udp"
+    ],
+    "subject": "Computer Networks",
+    "topic": "Transport Layer (TCP/UDP)",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "tcp/udp"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q23",
@@ -13136,7 +18454,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "linear equations"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Linear Algebra",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "linear equations"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q24",
@@ -13191,7 +18528,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "boolean algebra"
+    ],
+    "subject": "Digital Logic",
+    "topic": "Boolean Algebra & K-Maps",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "boolean algebra"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q25",
@@ -13246,7 +18602,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "number representation"
+    ],
+    "subject": "Digital Logic",
+    "topic": "Number Systems",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "number representation"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q26",
@@ -13301,7 +18676,32 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "binary search trees",
+      "binary trees",
+      "tree traversals",
+      "heaps"
+    ],
+    "subject": "Data Structures",
+    "topic": "Trees & Binary Search Trees",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "binary search trees",
+        "binary trees",
+        "tree traversals",
+        "heaps"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q27",
@@ -13358,7 +18758,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "alu and registers"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Instructions & Microarchitecture",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "alu and registers"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q28",
@@ -13413,7 +18832,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "finite automata",
+      "regular languages"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Finite Automata & Regular Languages",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "finite automata",
+        "regular languages"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q29",
@@ -13451,7 +18891,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "context switch"
+    ],
+    "subject": "Operating Systems",
+    "topic": "CPU Scheduling",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "context switch"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q30",
@@ -13489,7 +18948,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "finite automata",
+      "regular languages",
+      "context-free grammars"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Automata & Formal Languages",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "finite automata",
+        "regular languages",
+        "context-free grammars"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q31",
@@ -13527,7 +19009,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "calculus"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Calculus",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "calculus"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q32",
@@ -13565,7 +19066,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "probability"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Probability & Statistics",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "probability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q33",
@@ -13604,7 +19124,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "asymptotic analysis",
+      "algorithm design",
+      "complexity"
+    ],
+    "subject": "Algorithms",
+    "topic": "Design & Analysis of Algorithms",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "asymptotic analysis",
+        "algorithm design",
+        "complexity"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q34",
@@ -13642,7 +19185,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "pointers",
+      "standard i/o"
+    ],
+    "subject": "Programming",
+    "topic": "Pointers & Memory Management",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "pointers",
+        "standard i/o"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q35",
@@ -13680,7 +19244,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "binary trees",
+      "heaps"
+    ],
+    "subject": "Data Structures",
+    "topic": "Trees & Binary Search Trees",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "binary trees",
+        "heaps"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q36",
@@ -13732,7 +19317,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "cache memory"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Cache Memory & Memory Hierarchy",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "cache memory"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q37",
@@ -13784,7 +19388,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "alu and registers"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Instructions & Microarchitecture",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "alu and registers"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q38",
@@ -13836,7 +19459,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "context switch"
+    ],
+    "subject": "Operating Systems",
+    "topic": "CPU Scheduling",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "context switch"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q39",
@@ -13888,7 +19530,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "relational model"
+    ],
+    "subject": "DBMS",
+    "topic": "SQL & Relational Algebra",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "relational model"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q40",
@@ -13940,7 +19601,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "ip addressing",
+      "routing protocols"
+    ],
+    "subject": "Computer Networks",
+    "topic": "IP Addressing & Routing",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "ip addressing",
+        "routing protocols"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q41",
@@ -13992,7 +19674,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "eigenvalues and eigenvectors",
+      "matrices and determinants"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Linear Algebra",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "eigenvalues and eigenvectors",
+        "matrices and determinants"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q42",
@@ -14044,7 +19747,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "boolean algebra"
+    ],
+    "subject": "Digital Logic",
+    "topic": "Boolean Algebra & K-Maps",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "boolean algebra"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q43",
@@ -14096,7 +19818,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "shortest paths",
+      "graph traversal"
+    ],
+    "subject": "Algorithms",
+    "topic": "Graph Algorithms",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "shortest paths",
+        "graph traversal"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q44",
@@ -14148,7 +19891,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "regular languages"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Finite Automata & Regular Languages",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "regular languages"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q45",
@@ -14200,7 +19962,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "context-free languages"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Context-Free Grammars & PDA",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "context-free languages"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q46",
@@ -14255,7 +20036,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "ll/lr parsing"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Parsing & Syntax Analysis",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "ll/lr parsing"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q47",
@@ -14310,7 +20110,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "normalization",
+      "relational model"
+    ],
+    "subject": "DBMS",
+    "topic": "Functional Dependencies & Normalization",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "normalization",
+        "relational model"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q48",
@@ -14365,7 +20186,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "predicate logic"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Propositional & Predicate Logic",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "predicate logic"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q49",
@@ -14419,7 +20259,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "algebraic structures"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Group Theory & Algebraic Structures",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "algebraic structures"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q50",
@@ -14474,7 +20333,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "finite automata"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Finite Automata & Regular Languages",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "finite automata"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q51",
@@ -14512,7 +20390,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "processes and threads",
+      "cpu scheduling",
+      "memory management"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Process Management & Synchronization",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "processes and threads",
+        "cpu scheduling",
+        "memory management"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q52",
@@ -14550,7 +20451,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "code optimization"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Intermediate Code & Optimization",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "code optimization"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q53",
@@ -14589,7 +20509,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "cache memory",
+      "memory organization"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Cache Memory & Memory Hierarchy",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "cache memory",
+        "memory organization"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q54",
@@ -14627,7 +20568,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "page replacement"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Virtual Memory & Paging",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "page replacement"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q55",
@@ -14665,7 +20625,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "sql"
+    ],
+    "subject": "DBMS",
+    "topic": "SQL & Relational Algebra",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "sql"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q56",
@@ -14703,7 +20682,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "probability"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Probability & Statistics",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "probability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q57",
@@ -14742,7 +20740,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "ip addressing",
+      "routing protocols"
+    ],
+    "subject": "Computer Networks",
+    "topic": "IP Addressing & Routing",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "ip addressing",
+        "routing protocols"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q58",
@@ -14780,7 +20799,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "probability"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Probability & Statistics",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "probability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q59",
@@ -14818,7 +20856,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "boolean algebra",
+      "combinational circuits",
+      "sequential circuits"
+    ],
+    "subject": "Digital Logic",
+    "topic": "Combinational & Sequential Circuits",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "boolean algebra",
+        "combinational circuits",
+        "sequential circuits"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q60",
@@ -14857,7 +20918,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "flip-flops"
+    ],
+    "subject": "Digital Logic",
+    "topic": "Sequential Circuits & Flip-Flops",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "flip-flops"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q61",
@@ -14895,7 +20975,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "functions and recursion",
+      "standard i/o"
+    ],
+    "subject": "Programming",
+    "topic": "Functions & Recursion",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "functions and recursion",
+        "standard i/o"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q62",
@@ -14934,7 +21035,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "linked lists"
+    ],
+    "subject": "Data Structures",
+    "topic": "Linked Lists",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "linked lists"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q63",
@@ -14972,7 +21092,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "standard i/o"
+    ],
+    "subject": "Programming",
+    "topic": "Control Flow & Scoping",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "standard i/o"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q64",
@@ -15010,7 +21149,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "spanning trees"
+    ],
+    "subject": "Algorithms",
+    "topic": "Graph Algorithms",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "spanning trees"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs1-q65",
@@ -15048,7 +21206,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "5de4a3171f8e9629832f2080b178e802fc81945e44826ac45e82c635d9959f2e",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-1), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "hash tables"
+    ],
+    "subject": "Data Structures",
+    "topic": "Hashing",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "hash tables"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q01",
@@ -15100,7 +21277,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q02",
@@ -15152,7 +21350,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q03",
@@ -15204,7 +21423,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q04",
@@ -15249,7 +21489,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q05",
@@ -15301,7 +21562,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q06",
@@ -15353,7 +21635,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q07",
@@ -15405,7 +21708,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q08",
@@ -15457,7 +21781,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q09",
@@ -15510,7 +21855,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q10",
@@ -15563,7 +21929,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "verbal ability",
+      "numerical ability"
+    ],
+    "subject": "General Aptitude",
+    "topic": "General Aptitude",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "verbal ability",
+        "numerical ability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q11",
@@ -15615,7 +22002,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "algorithms",
+      "problem solving"
+    ],
+    "subject": "Algorithms",
+    "topic": "Design & Analysis of Algorithms",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "algorithms",
+        "problem solving"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q12",
@@ -15667,7 +22075,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "calculus"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Calculus",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "calculus"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q13",
@@ -15719,7 +22146,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "binary trees"
+    ],
+    "subject": "Data Structures",
+    "topic": "Trees & Binary Search Trees",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "binary trees"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q14",
@@ -15771,7 +22217,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "matrices and determinants"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Linear Algebra",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "matrices and determinants"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q15",
@@ -15823,7 +22288,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "predicate logic"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Propositional & Predicate Logic",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "predicate logic"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q16",
@@ -15875,7 +22359,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "tcp/udp"
+    ],
+    "subject": "Computer Networks",
+    "topic": "IP Addressing & Routing",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "tcp/udp"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q18",
@@ -15927,7 +22430,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "ip addressing",
+      "routing protocols"
+    ],
+    "subject": "Computer Networks",
+    "topic": "IP Addressing & Routing",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "ip addressing",
+        "routing protocols"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q19",
@@ -15979,7 +22503,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "pointers",
+      "standard i/o"
+    ],
+    "subject": "Programming",
+    "topic": "Pointers & Memory Management",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "pointers",
+        "standard i/o"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q20",
@@ -16031,7 +22576,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "algorithms",
+      "problem solving"
+    ],
+    "subject": "Algorithms",
+    "topic": "Design & Analysis of Algorithms",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "algorithms",
+        "problem solving"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q21",
@@ -16083,7 +22649,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "intermediate code generation"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Intermediate Code & Optimization",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "intermediate code generation"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q22",
@@ -16135,7 +22720,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "syntax directed translation"
+    ],
+    "subject": "Compiler Design",
+    "topic": "Syntax Directed Translation",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "syntax directed translation"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q23",
@@ -16187,7 +22791,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "ip addressing",
+      "tcp/udp",
+      "mac protocols"
+    ],
+    "subject": "Computer Networks",
+    "topic": "IP Addressing & Routing",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "ip addressing",
+        "tcp/udp",
+        "mac protocols"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q24",
@@ -16240,7 +22867,32 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "regular languages",
+      "context-free languages",
+      "pushdown automata",
+      "decidability"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Finite Automata & Regular Languages",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "regular languages",
+        "context-free languages",
+        "pushdown automata",
+        "decidability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q25",
@@ -16292,7 +22944,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "regular expressions",
+      "context-free grammar",
+      "decidability"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Finite Automata & Regular Languages",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "regular expressions",
+        "context-free grammar",
+        "decidability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q26",
@@ -16344,7 +23019,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "context switch",
+      "cpu scheduling"
+    ],
+    "subject": "Operating Systems",
+    "topic": "CPU Scheduling",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "context switch",
+        "cpu scheduling"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q27",
@@ -16399,7 +23095,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "sql",
+      "relational algebra",
+      "normalization"
+    ],
+    "subject": "DBMS",
+    "topic": "Relational Model & Queries",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "sql",
+        "relational algebra",
+        "normalization"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q28",
@@ -16453,7 +23172,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "cache memory",
+      "alu and registers"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Cache Memory & Memory Hierarchy",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "cache memory",
+        "alu and registers"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q29",
@@ -16509,7 +23249,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "shortest paths",
+      "graph traversal"
+    ],
+    "subject": "Algorithms",
+    "topic": "Graph Algorithms",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "shortest paths",
+        "graph traversal"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q30",
@@ -16581,7 +23342,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "regular languages",
+      "context-free languages"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Finite Automata & Regular Languages",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "regular languages",
+        "context-free languages"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q31",
@@ -16638,7 +23420,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "boolean algebra",
+      "combinational circuits",
+      "sequential circuits"
+    ],
+    "subject": "Digital Logic",
+    "topic": "Combinational & Sequential Circuits",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "boolean algebra",
+        "combinational circuits",
+        "sequential circuits"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q32",
@@ -16676,7 +23481,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "number representation"
+    ],
+    "subject": "Digital Logic",
+    "topic": "Number Systems",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "number representation"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q33",
@@ -16714,7 +23538,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "standard i/o"
+    ],
+    "subject": "Programming",
+    "topic": "Control Flow & Scoping",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "standard i/o"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q34",
@@ -16752,7 +23595,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "flip-flops",
+      "counters"
+    ],
+    "subject": "Digital Logic",
+    "topic": "Sequential Circuits & Flip-Flops",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "flip-flops",
+        "counters"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q35",
@@ -16790,7 +23654,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "binary search trees",
+      "binary trees"
+    ],
+    "subject": "Data Structures",
+    "topic": "Trees & Binary Search Trees",
+    "difficulty": "Medium",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "binary search trees",
+        "binary trees"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Medium",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q36",
@@ -16842,7 +23727,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "flow control",
+      "link delays"
+    ],
+    "subject": "Computer Networks",
+    "topic": "Data Link & Error Control",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "flow control",
+        "link delays"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q37",
@@ -16894,7 +23800,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "shortest paths",
+      "spanning trees"
+    ],
+    "subject": "Algorithms",
+    "topic": "Graph Algorithms",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "shortest paths",
+        "spanning trees"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q38",
@@ -16946,7 +23873,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "binary search trees",
+      "heaps",
+      "linked lists"
+    ],
+    "subject": "Data Structures",
+    "topic": "Trees & Binary Search Trees",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "binary search trees",
+        "heaps",
+        "linked lists"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q39",
@@ -16998,7 +23948,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "cache memory"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Cache Memory & Memory Hierarchy",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "cache memory"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q40",
@@ -17050,7 +24019,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "context-free grammar"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Context-Free Grammars & PDA",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "context-free grammar"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q41",
@@ -17102,7 +24090,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "asymptotic analysis"
+    ],
+    "subject": "Algorithms",
+    "topic": "Asymptotic Analysis & Recurrences",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "asymptotic analysis"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q42",
@@ -17157,7 +24164,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "predicate logic",
+      "relations and functions",
+      "posets and lattices"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Propositional & Predicate Logic",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "predicate logic",
+        "relations and functions",
+        "posets and lattices"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q43",
@@ -17212,7 +24242,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "k-maps",
+      "boolean algebra"
+    ],
+    "subject": "Digital Logic",
+    "topic": "Boolean Algebra & K-Maps",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "k-maps",
+        "boolean algebra"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q44",
@@ -17268,7 +24319,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "relations and functions"
+    ],
+    "subject": "Discrete Mathematics",
+    "topic": "Sets, Relations & Posets",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "relations and functions"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q45",
@@ -17322,7 +24392,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "heaps",
+      "stacks and queues"
+    ],
+    "subject": "Data Structures",
+    "topic": "Heaps & Priority Queues",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "heaps",
+        "stacks and queues"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q46",
@@ -17377,7 +24468,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "normalization",
+      "functional dependencies",
+      "relational model"
+    ],
+    "subject": "DBMS",
+    "topic": "Functional Dependencies & Normalization",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "normalization",
+        "functional dependencies",
+        "relational model"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q47",
@@ -17431,7 +24545,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "demand paging",
+      "page replacement"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Virtual Memory & Paging",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "demand paging",
+        "page replacement"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q48",
@@ -17486,7 +24621,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "deadlock"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Process Synchronization & Deadlocks",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "deadlock"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q49",
@@ -17543,7 +24697,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "ieee-754",
+      "alu and registers"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Data Representation (IEEE-754)",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "ieee-754",
+        "alu and registers"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q50",
@@ -17599,7 +24774,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "algorithms",
+      "problem solving"
+    ],
+    "subject": "Algorithms",
+    "topic": "Design & Analysis of Algorithms",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "algorithms",
+        "problem solving"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q51",
@@ -17655,7 +24851,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "context-free grammar"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Context-Free Grammars & PDA",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "context-free grammar"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q52",
@@ -17710,7 +24925,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "regular languages"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Finite Automata & Regular Languages",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "regular languages"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q53",
@@ -17764,7 +24998,30 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "sql",
+      "relational algebra",
+      "normalization"
+    ],
+    "subject": "DBMS",
+    "topic": "Relational Model & Queries",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "sql",
+        "relational algebra",
+        "normalization"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q54",
@@ -17820,7 +25077,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "sql",
+      "relational model"
+    ],
+    "subject": "DBMS",
+    "topic": "SQL & Relational Algebra",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "sql",
+        "relational model"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q55",
@@ -17858,7 +25136,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "cache memory"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Cache Memory & Memory Hierarchy",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "cache memory"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q56",
@@ -17896,7 +25193,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "instruction pipelining"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Instruction Pipelining & Hazards",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "instruction pipelining"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q57",
@@ -17934,7 +25250,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "b+ tree indexing"
+    ],
+    "subject": "DBMS",
+    "topic": "Indexing & File Organization",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "b+ tree indexing"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q58",
@@ -17972,7 +25307,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "virtual memory"
+    ],
+    "subject": "Operating Systems",
+    "topic": "Virtual Memory & Paging",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "virtual memory"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q59",
@@ -18011,7 +25365,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "graph traversal"
+    ],
+    "subject": "Algorithms",
+    "topic": "Graph Algorithms",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "graph traversal"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q60",
@@ -18049,7 +25422,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "finite automata"
+    ],
+    "subject": "Theory of Computation",
+    "topic": "Finite Automata & Regular Languages",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "finite automata"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q61",
@@ -18087,7 +25479,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "cpu performance"
+    ],
+    "subject": "Computer Organization and Architecture",
+    "topic": "Instruction Pipelining & Hazards",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "cpu performance"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q62",
@@ -18125,7 +25536,28 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "pointers",
+      "standard i/o"
+    ],
+    "subject": "Programming",
+    "topic": "Pointers & Memory Management",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "pointers",
+        "standard i/o"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q63",
@@ -18163,7 +25595,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "standard i/o"
+    ],
+    "subject": "Programming",
+    "topic": "Control Flow & Scoping",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "standard i/o"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q64",
@@ -18201,7 +25652,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "probability"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Probability & Statistics",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "probability"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   },
   {
     "id": "gate-2025-cs2-q65",
@@ -18239,7 +25709,26 @@ export const officialImportedPyqs = [
       "answerKeyChecksum": "cd046a9c634aad151adff94bae3addbcb846fb8ab78710e415c684b4b8bb966a",
       "notes": "Official GATE PYQ from GATE 2025 Computer Science and Information Technology Question Paper (CS-2), validated against official master answer key."
     },
-    "concepts": []
+    "concepts": [
+      "random variables"
+    ],
+    "subject": "Engineering Mathematics",
+    "topic": "Probability & Statistics",
+    "difficulty": "Hard",
+    "aiAnalysis": {
+      "analyzed": true,
+      "concepts": [
+        "random variables"
+      ],
+      "reasoningType": [
+        "analytical",
+        "conceptual"
+      ],
+      "cognitiveSkill": "apply",
+      "difficultyAssessment": "Hard",
+      "questionPattern": "Standard GATE authentic question pattern",
+      "solutionApproach": "Solve using fundamental GATE principles"
+    }
   }
 ];
 export const OFFICIAL_IMPORTED_PYQS = officialImportedPyqs;

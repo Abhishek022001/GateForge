@@ -26,7 +26,7 @@ import { pyqValidationService } from './services/pyqExtraction/pyqValidation.ser
 import { officialPyqImportService } from './services/pyqExtraction/officialPyqImport.service.js';
 import { pyqEnrichmentService } from './services/pyqExtraction/pyqEnrichment.service.js';
 import { practiceSessionService, isValidSessionId } from './services/ai/practiceSession.service.js';
-import { tutorService } from './services/ai/tutor.service.js';
+import { tutorService, normalizeSubject } from './services/ai/tutor.service.js';
 import { analyticsService } from './services/analytics.service.js';
 import { connectToDatabase } from './config/db.js';
 import { AIError } from './services/ai/ai.interface.js';
@@ -118,7 +118,8 @@ class QuestionDatabase {
     let list = Array.from(this.questions.values());
 
     if (filter.subject) {
-      list = list.filter((q) => (q.subject || '').toLowerCase() === filter.subject.toLowerCase());
+      const targetSubject = normalizeSubject(filter.subject).toLowerCase();
+      list = list.filter((q) => normalizeSubject(q.subject || '').toLowerCase() === targetSubject);
     }
     if (filter.topic) {
       list = list.filter((q) => (q.topic || '').toLowerCase().includes(filter.topic.toLowerCase()));
@@ -2559,9 +2560,15 @@ export async function requestHandler(req, res) {
 
     if (isPaginated) {
       const result = db.findPaginated(filter, page, limit);
-      const safeData = result.data.map(({ correctAnswer, explanation, ...safeQ }) => ({
+      const safeData = result.data.map(({ correctAnswer, alternateCorrectAnswers, explanation, ...safeQ }) => ({
         ...safeQ,
-        ...(urlObj.searchParams.get('includeAnswer') === 'true' ? { correctAnswer, explanation } : {}),
+        ...(urlObj.searchParams.get('includeAnswer') === 'true'
+          ? {
+              correctAnswer,
+              ...(alternateCorrectAnswers !== undefined ? { alternateCorrectAnswers } : {}),
+              explanation,
+            }
+          : {}),
       }));
 
       res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -2574,9 +2581,15 @@ export async function requestHandler(req, res) {
       );
     } else {
       const allFiltered = db.findAll(filter);
-      const safeData = allFiltered.map(({ correctAnswer, explanation, ...safeQ }) => ({
+      const safeData = allFiltered.map(({ correctAnswer, alternateCorrectAnswers, explanation, ...safeQ }) => ({
         ...safeQ,
-        ...(urlObj.searchParams.get('includeAnswer') === 'true' ? { correctAnswer, explanation } : {}),
+        ...(urlObj.searchParams.get('includeAnswer') === 'true'
+          ? {
+              correctAnswer,
+              ...(alternateCorrectAnswers !== undefined ? { alternateCorrectAnswers } : {}),
+              explanation,
+            }
+          : {}),
       }));
 
       res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -2673,11 +2686,22 @@ export async function requestHandler(req, res) {
         }
 
         const uniqueUser = Array.from(new Set(userList)).filter(Boolean).sort();
-        const uniqueCorrect = Array.from(new Set(correctList)).filter(Boolean).sort();
+        const acceptedSets = [correctList];
+        if (Array.isArray(question.alternateCorrectAnswers)) {
+          for (const alt of question.alternateCorrectAnswers) {
+            if (Array.isArray(alt)) {
+              acceptedSets.push(alt.map((a) => String(a).trim().toUpperCase()));
+            }
+          }
+        }
 
-        isCorrect =
-          uniqueUser.length === uniqueCorrect.length &&
-          uniqueUser.every((val, idx) => val === uniqueCorrect[idx]);
+        isCorrect = acceptedSets.some((candidate) => {
+          const uniqueCorrect = Array.from(new Set(candidate)).filter(Boolean).sort();
+          return (
+            uniqueUser.length === uniqueCorrect.length &&
+            uniqueUser.every((val, idx) => val === uniqueCorrect[idx])
+          );
+        });
       } else if (qType === 'NAT') {
         const userNum = parseFloat(String(userAnswer).trim());
         const range = question.numericalAnswer && typeof question.numericalAnswer.min === 'number'

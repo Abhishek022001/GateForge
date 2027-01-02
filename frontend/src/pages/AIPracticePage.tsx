@@ -30,7 +30,7 @@ import {
 } from '../types/question';
 
 const TECHNICAL_GATE_SUBJECTS = [
-  'Databases',
+  'DBMS',
   'Operating Systems',
   'Algorithms',
   'Data Structures',
@@ -57,7 +57,7 @@ interface AIPracticePageProps {
 
 export const AIPracticePage: React.FC<AIPracticePageProps> = () => {
   // Configuration State
-  const [subject, setSubject] = useState<string>('Databases');
+  const [subject, setSubject] = useState<string>('DBMS');
   const [topic, setTopic] = useState<string>('Any Topic');
   const [availableTopics, setAvailableTopics] = useState<string[]>([]);
   const [difficulty, setDifficulty] = useState<DifficultyLevel>('Medium');

@@ -13,6 +13,11 @@ const STOP_WORDS = new Set([
   'question', 'vs', 'versus',
 ]);
 
+// Retained during BM25F scoring for negation/logical queries, excluded from coverage denominators
+const CONNECTIVE_TOKENS = new Set([
+  'and', 'or', 'not', 'no', 'nor', 'if', 'else', 'between', 'difference', 'without',
+]);
+
 // Canonical subject aliases shared across Node & Python RAG
 const SUBJECT_ALIAS_MAP = new Map([
   ['dbms', 'DBMS'],
@@ -309,6 +314,7 @@ function hasWordBoundaryMatch(haystackLower, term) {
 
 function normalizeTechnicalSyntax(text) {
   return text
+    .replace(/[\u2018\u2019\u02BC]/g, "'")
     .toLowerCase()
     .replace(/c\+\+/g, ' cpp ')
     .replace(/\bb\s*\+\s*-\s*tree\b/g, ' bplus tree ')
@@ -323,15 +329,39 @@ function normalizeTechnicalSyntax(text) {
     .replace(/\blalr\s*\(\s*1\s*\)/g, ' lalr1 ')
     .replace(/\b(?:2's|2s|two's)[\s-]+complement\b/g, ' twoscomp ')
     .replace(/\b(?:k-map|kmap|karnaugh\s+map)\b/g, ' kmap ')
-    .replace(/\bo\s*\(\s*n\s*log\s*n\s*\)/g, ' onlogn ')
-    .replace(/\bo\s*\(\s*n\s*(?:\^2|2)\s*\)/g, ' on2 ')
-    .replace(/\bo\s*\(\s*log\s*n\s*\)/g, ' ologn ')
-    .replace(/\bo\s*\(\s*n\s*\)/g, ' on ')
-    .replace(/\bo\s*\(\s*1\s*\)/g, ' o1 ')
+    // Normalize asymptotic notation (O / \Theta / \Omega / Unicode Θ / Ω) consistently
+    .replace(/\\(?:theta|omega|bigoh|mathcal\{o\}|mathrm\{o\})\b/g, ' asymp ')
+    .replace(/[θω]/g, ' asymp ')
+    .replace(/\\(?:left|right|cdot)\b/g, ' ')
+    .replace(/\\log(?:_\{?[2e10]+\}?)?|\blog(?:_\{?[2e10]+\}?)?|\blg\b|\bln\b/g, ' log ')
+    .replace(/\b(?:asymp|o)\s*\(\s*n\s*\*?\s*log\s*n\s*\)/g, ' onlogn ')
+    .replace(/\b(?:asymp|o)\s*\(\s*n\s*(?:\^2|2)\s*\)/g, ' on2 ')
+    .replace(/\b(?:asymp|o)\s*\(\s*log\s*n\s*\)/g, ' ologn ')
+    .replace(/\b(?:asymp|o)\s*\(\s*n\s*\)/g, ' asympn ')
+    .replace(/\b(?:asymp|o)\s*\(\s*1\s*\)/g, ' asymp1 ')
     .replace(/\bnp[\s-]+complete\b/g, ' npcomplete ')
     // Preserve standalone C language mentions without turning MCQ option "(C)" into a token
     .replace(/\b(programming\s+in|written\s+in|code\s+in)\s+c\b/g, '$1 clang ')
     .replace(/\bc\s+(programming|language|code|program|pointer|pointers|array|arrays|struct|compiler|function|functions)\b/g, ' clang $1 ');
+}
+
+/**
+ * Query-only normalization for standalone/conversational C-language inquiries.
+ * Never applied to corpus documents so "Option C", "Set C", "class C", and "C-SCAN" stay untouched.
+ */
+function normalizeQueryTechnicalSyntax(query) {
+  const base = normalizeTechnicalSyntax(query);
+  const trimmed = base.trim();
+  if (/^c[.?!]*$/i.test(trimmed)) {
+    return 'clang';
+  }
+  return base
+    .replace(
+      /\b(what\s+is|explain|learn|teach|about|understand|define|tutorial\s+on|basics\s+of|intro\s+to|introduction\s+to)\s+c\b(?!\s*(?:-\s*scan|scan|look|\+\+|#|\/|\(|[0-9]|class|set|option))/gi,
+      '$1 clang'
+    )
+    .replace(/\bc\s+(vs\.?|versus|and|or)\s+(cpp|java|python)\b/gi, 'clang $1 $2')
+    .replace(/\b(cpp|java|python)\s+(vs\.?|versus|and|or)\s+c\b/gi, '$1 $2 clang');
 }
 
 function normalizeToken(tok) {
@@ -349,9 +379,9 @@ function normalizeToken(tok) {
   return tok;
 }
 
-function tokenize(text) {
+function tokenize(text, isQuery = false) {
   if (!text || typeof text !== 'string') return [];
-  const cleaned = normalizeTechnicalSyntax(text);
+  const cleaned = isQuery ? normalizeQueryTechnicalSyntax(text) : normalizeTechnicalSyntax(text);
   const raw = cleaned.split(/[^a-z0-9]+/);
   const tokens = [];
   for (const r of raw) {
@@ -627,11 +657,11 @@ export class TutorService {
       return [];
     }
 
-    const baseQueryTokens = new Set(tokenize(query));
+    const baseQueryTokens = new Set(tokenize(query, true));
     if (baseQueryTokens.size === 0) return [];
 
     const aliasQueryTokens = expandDirectedAliases(baseQueryTokens);
-    const queryLower = normalizeTechnicalSyntax(query).replace(/\s+/g, ' ').trim();
+    const queryLower = normalizeQueryTechnicalSyntax(query).replace(/\s+/g, ' ').trim();
     const matchedQueryPhrases = KNOWN_MULTIWORD_PHRASES.filter((p) => hasWordBoundaryMatch(queryLower, p));
 
     let subjectFilter = null;
@@ -644,6 +674,7 @@ export class TutorService {
 
     const N = this.indexedDocs.length;
     const baseTokensArr = Array.from(baseQueryTokens);
+    const nonConnQueryCount = baseTokensArr.filter((t) => !CONNECTIVE_TOKENS.has(t)).length;
     const aliasTokensArr = Array.from(aliasQueryTokens);
 
     // Precompute IDF once per query token
@@ -664,6 +695,8 @@ export class TutorService {
       let bm25fScore = 0;
       let directMatches = 0;
       let contentMatches = 0; // matches inside question, options, or explanation (guards against tag poisoning)
+      let nonConnDirectMatches = 0;
+      let nonConnContentMatches = 0;
       let topicDirectMatches = 0;
 
       for (const tok of baseTokensArr) {
@@ -687,7 +720,11 @@ export class TutorService {
 
         if (weightedTf > 0) {
           directMatches++;
-          if (inContent) contentMatches++;
+          if (!CONNECTIVE_TOKENS.has(tok)) nonConnDirectMatches++;
+          if (inContent) {
+            contentMatches++;
+            if (!CONNECTIVE_TOKENS.has(tok)) nonConnContentMatches++;
+          }
           if (inTopic) topicDirectMatches++;
           const idf = idfMap.get(tok) || 0;
           bm25fScore += idf * ((weightedTf * (K1 + 1)) / (weightedTf + K1));
@@ -695,8 +732,11 @@ export class TutorService {
       }
 
       // Soft directed alias boost (0.35x weight), never counted as direct/content coverage
+      let aliasMatches = 0;
+      let aliasContentMatches = 0;
       for (const tok of aliasTokensArr) {
         let weightedTf = 0;
+        let inContent = false;
         for (const fName of fieldNames) {
           const fData = doc.fields[fName];
           const freq = fData.tf.get(tok) || 0;
@@ -704,14 +744,26 @@ export class TutorService {
           const cfg = BM25F_FIELDS[fName];
           const norm = 1 - cfg.b + cfg.b * (fData.len / this.avgFieldLen[fName]);
           weightedTf += (cfg.weight * freq) / Math.max(0.25, norm);
+          if (fName === 'question' || fName === 'options' || fName === 'explanation') {
+            inContent = true;
+          }
         }
         if (weightedTf > 0) {
+          aliasMatches++;
+          if (inContent) aliasContentMatches++;
           const idf = idfMap.get(tok) || 0;
           bm25fScore += 0.35 * idf * ((weightedTf * (K1 + 1)) / (weightedTf + K1));
         }
       }
 
-      if (bm25fScore <= 0 || directMatches === 0) continue;
+      // Allow single-token CS acronym queries (e.g. "DP", "CN", "OS") to match via >=2 directed alias targets
+      const isSingleAcronymMatch =
+        baseTokensArr.length === 1 &&
+        Object.prototype.hasOwnProperty.call(DIRECTED_ALIASES, baseTokensArr[0]) &&
+        aliasMatches >= 2 &&
+        aliasContentMatches >= 1;
+
+      if (bm25fScore <= 0 || (directMatches === 0 && !isSingleAcronymMatch)) continue;
 
       // Guard against poisoned concept-only tags (e.g., non-recursive C questions tagged "functions and recursion")
       const topicExactPhrase =
@@ -719,7 +771,7 @@ export class TutorService {
         (hasWordBoundaryMatch(doc.topicLower, queryLower) ||
           (doc.topicLower.length >= 4 && hasWordBoundaryMatch(queryLower, doc.topicLower)));
 
-      if (contentMatches === 0 && !topicExactPhrase) {
+      if (contentMatches === 0 && !topicExactPhrase && !isSingleAcronymMatch) {
         continue;
       }
 
@@ -741,24 +793,37 @@ export class TutorService {
         phraseBonus += 0.12;
       }
       if (
-        contentMatches > 0 &&
+        (contentMatches > 0 || isSingleAcronymMatch) &&
         baseTokensArr.some((t) => t.length >= 3 && hasWordBoundaryMatch(doc.conceptsLower, t))
       ) {
         phraseBonus += 0.06;
       }
 
-      const directCoverage = directMatches / baseTokensArr.length;
-      const contentCoverage = contentMatches / baseTokensArr.length;
+      const directCoverage = isSingleAcronymMatch && directMatches === 0
+        ? aliasMatches / Math.max(1, aliasTokensArr.length)
+        : directMatches / baseTokensArr.length;
+      const contentCoverage = isSingleAcronymMatch && contentMatches === 0
+        ? aliasContentMatches / Math.max(1, aliasTokensArr.length)
+        : contentMatches / baseTokensArr.length;
+      const nonConnDirectCoverage = nonConnQueryCount > 0 ? nonConnDirectMatches / nonConnQueryCount : directCoverage;
+      const nonConnContentCoverage = nonConnQueryCount > 0 ? nonConnContentMatches / nonConnQueryCount : contentCoverage;
 
       // For multi-token queries, require real overlap inside question/options/explanation
-      // so boilerplate topic/concept tags cannot ground unrelated queries (e.g. "React virtual DOM state management").
+      // so single stray words (e.g. "quantum" in "quantum entanglement"), sparse ambient hits
+      // (e.g. "React virtual DOM state management"), or boilerplate tags cannot ground unrelated queries.
       if (baseTokensArr.length >= 2) {
-        const strongOverlap = directMatches >= 2 || directCoverage >= 0.5 || questionPhraseHit || topicExactPhrase;
+        const strongOverlap =
+          baseTokensArr.length === 2
+            ? directMatches >= 2 || questionPhraseHit || topicExactPhrase
+            : directMatches >= 2 || directCoverage >= 0.5 || questionPhraseHit || topicExactPhrase;
         if (!strongOverlap) continue;
-        if (baseTokensArr.length >= 3 && contentCoverage < 0.34 && !questionPhraseHit) {
+        if (nonConnQueryCount >= 4 && !questionPhraseHit && nonConnContentCoverage < 0.48 && nonConnDirectCoverage < 0.65) {
           continue;
         }
-      } else if (baseTokensArr.length === 1 && contentMatches === 0 && !topicExactPhrase) {
+        if (nonConnQueryCount === 3 && !questionPhraseHit && nonConnContentCoverage < 0.34) {
+          continue;
+        }
+      } else if (baseTokensArr.length === 1 && contentMatches === 0 && !topicExactPhrase && !isSingleAcronymMatch) {
         continue;
       }
 

@@ -209,7 +209,7 @@ describe('Built-In BM25F RAG Tutor & Vercel Serverless Adapter', () => {
         'React virtual DOM state management',
         'system design microservices load balancer',
         'how to train a dog with positive reinforcement',
-        'recursion',
+        'quantum entanglement',
       ];
       for (const trap of traps) {
         const refs = tutorService.retrieve(db, trap, 3);
@@ -218,6 +218,12 @@ describe('Built-In BM25F RAG Tutor & Vercel Serverless Adapter', () => {
           0,
           `Trap query "${trap}" unexpectedly matched ${refs.length} docs: ${refs.map((r) => r.id).join(', ')}`
         );
+      }
+
+      // Valid CS/programming queries that previously dropped or missed
+      for (const q of ['C', 'recursion', 'O(n log n)', "2's complement"]) {
+        const refs = tutorService.retrieve(db, q, 3);
+        assert.ok(refs.length > 0, `Expected non-empty matches for "${q}"`);
       }
     });
 

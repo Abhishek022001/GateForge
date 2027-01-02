@@ -13,6 +13,8 @@ export const GATE_CS_SUBJECTS = [
   'Compiler Design',
 ];
 
+export const GATE_CS_ALL_SECTIONS = [...GATE_CS_SUBJECTS, 'General Aptitude'];
+
 export const QUESTION_TYPES = ['MCQ', 'MSQ', 'NAT'];
 export const DIFFICULTY_LEVELS = ['Easy', 'Medium', 'Hard'];
 export const SOURCE_TYPES = ['PYQ', 'AI_GENERATED', 'MANUAL', 'PRACTICE'];

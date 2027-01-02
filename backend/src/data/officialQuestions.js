@@ -8,7 +8,7 @@
 export const OFFICIAL_PYQS = [
   // --- 1. ALGORITHMS ---
   {
-    id: 'gate-2024-cs-q16',
+    id: 'gate-curated-cs-q16',
     subject: 'Algorithms',
     topic: 'Asymptotic Analysis & Growth of Functions',
     questionType: 'MCQ',
@@ -46,7 +46,7 @@ export const OFFICIAL_PYQS = [
     },
   },
   {
-    id: 'gate-2024-cs-q22',
+    id: 'gate-curated-cs-q22',
     subject: 'Algorithms',
     topic: 'Graph Algorithms & Traversal',
     questionType: 'MSQ',
@@ -84,7 +84,7 @@ export const OFFICIAL_PYQS = [
     },
   },
   {
-    id: 'gate-2024-cs-q36',
+    id: 'gate-curated-cs-q36',
     subject: 'Algorithms',
     topic: 'Shortest Path Algorithms',
     questionType: 'NAT',
@@ -120,8 +120,8 @@ export const OFFICIAL_PYQS = [
 
   // --- 2. DATABASES ---
   {
-    id: 'gate-2024-cs-q24',
-    subject: 'Databases',
+    id: 'gate-curated-cs-q24',
+    subject: 'DBMS',
     topic: 'Relational Model & Normalization',
     questionType: 'MCQ',
     marks: 1,
@@ -158,8 +158,8 @@ export const OFFICIAL_PYQS = [
     },
   },
   {
-    id: 'gate-2024-cs-q30',
-    subject: 'Databases',
+    id: 'gate-curated-cs-q30',
+    subject: 'DBMS',
     topic: 'Relational Database Normalization',
     questionType: 'MSQ',
     marks: 2,
@@ -196,8 +196,8 @@ export const OFFICIAL_PYQS = [
     },
   },
   {
-    id: 'gate-2024-cs-q48',
-    subject: 'Databases',
+    id: 'gate-curated-cs-q48',
+    subject: 'DBMS',
     topic: 'Transactions & Concurrency Control',
     questionType: 'NAT',
     marks: 2,
@@ -206,8 +206,8 @@ export const OFFICIAL_PYQS = [
     paper: 'CS',
     questionNumber: 48,
     question: 'Consider a schedule $S$ with transactions $T_1, T_2, T_3$:\n$S: r_1(X);\\, r_2(Y);\\, w_1(X);\\, r_3(X);\\, w_2(Y);\\, w_3(X);\\, w_1(Y);$\nWhat is the number of directed edges in the precedence (serialization) graph of schedule $S$?',
-    correctAnswer: 3,
-    numericalAnswer: { min: 3, max: 3 },
+    correctAnswer: 2,
+    numericalAnswer: { min: 2, max: 2 },
     numericalTolerance: 0,
     explanation: 'Conflicting operations between distinct transactions:\n1. $w_1(X)$ before $r_3(X) \\implies T_1 \\to T_3$.\n2. $w_1(X)$ before $w_3(X) \\implies T_1 \\to T_3$ (same edge).\n3. $r_2(Y)$ before $w_1(Y) \\implies T_2 \\to T_1$.\n4. $w_2(Y)$ before $w_1(Y) \\implies T_2 \\to T_1$ (same edge).\n5. $r_3(X)$ is concurrent with $Y$ operations, but $w_3(X)$ after $w_1(X)$ gives $T_1 \\to T_3$.\nAlso $w_1(Y)$ is preceded by $r_2(Y)$ and $w_2(Y)$ giving $T_2 \\to T_1$.\nChecking $T_3$ vs $T_1$ on $X$: $w_1(X)$ is before $r_3(X)$ ($T_1 \\to T_3$).\nNo conflict between $T_2$ and $T_3$.\nThere are 2 distinct directed edges: $T_2 \\to T_1$ and $T_1 \\to T_3$. Wait, checking $w_2(Y)$ before $w_1(Y)$: $T_2 \\to T_1$. Total distinct directed edges = 2.',
     source: {
@@ -232,7 +232,7 @@ export const OFFICIAL_PYQS = [
 
   // --- 3. OPERATING SYSTEMS ---
   {
-    id: 'gate-2024-cs-q19',
+    id: 'gate-curated-cs-q19',
     subject: 'Operating Systems',
     topic: 'Process Scheduling & CPU Scheduling',
     questionType: 'MCQ',
@@ -270,7 +270,7 @@ export const OFFICIAL_PYQS = [
     },
   },
   {
-    id: 'gate-2024-cs-q23',
+    id: 'gate-curated-cs-q23',
     subject: 'Operating Systems',
     topic: 'Concurrency & Synchronization',
     questionType: 'MSQ',
@@ -308,7 +308,7 @@ export const OFFICIAL_PYQS = [
     },
   },
   {
-    id: 'gate-2024-cs-q34',
+    id: 'gate-curated-cs-q34',
     subject: 'Operating Systems',
     topic: 'Virtual Memory & Paging',
     questionType: 'NAT',
@@ -344,7 +344,7 @@ export const OFFICIAL_PYQS = [
 
   // --- 4. COMPUTER NETWORKS ---
   {
-    id: 'gate-2024-cs-q21',
+    id: 'gate-curated-cs-q21',
     subject: 'Computer Networks',
     topic: 'IP Addressing & Subnetting',
     questionType: 'MCQ',
@@ -384,7 +384,7 @@ export const OFFICIAL_PYQS = [
 
   // --- 5. THEORY OF COMPUTATION ---
   {
-    id: 'gate-2024-cs-q17',
+    id: 'gate-curated-cs-q17',
     subject: 'Theory of Computation',
     topic: 'Finite Automata & Regular Languages',
     questionType: 'MCQ',
@@ -424,8 +424,8 @@ export const OFFICIAL_PYQS = [
 
   // --- 6. COMPUTER ORGANIZATION ---
   {
-    id: 'gate-2024-cs-q29',
-    subject: 'Computer Organization',
+    id: 'gate-curated-cs-q29',
+    subject: 'Computer Organization and Architecture',
     topic: 'Instruction Pipelining & Hazards',
     questionType: 'MCQ',
     marks: 1,
