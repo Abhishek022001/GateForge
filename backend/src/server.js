@@ -2346,8 +2346,81 @@ export async function requestHandler(req, res) {
     return;
   }
 
+// Helper: Read optional sessionId from JSON, text/plain sendBeacon JSON, form-encoded body, query param, or header
+async function extractStatsSessionId(req, urlObj) {
+  let sessionId = null;
+
+  const tryParseRaw = (raw) => {
+    if (!raw || typeof raw !== 'string') return null;
+    const trimmed = raw.trim();
+    if (!trimmed) return null;
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (parsed && typeof parsed.sessionId === 'string') return parsed.sessionId;
+    } catch (_) {
+      try {
+        const params = new URLSearchParams(trimmed);
+        const val = params.get('sessionId');
+        if (val) return val;
+      } catch (_) {}
+    }
+    return null;
+  };
+
+  if (req.body !== undefined) {
+    if (typeof req.body === 'string') {
+      sessionId = tryParseRaw(req.body);
+    } else if (Buffer.isBuffer(req.body)) {
+      sessionId = tryParseRaw(req.body.toString('utf8'));
+    } else if (req.body && typeof req.body === 'object' && typeof req.body.sessionId === 'string') {
+      sessionId = req.body.sessionId;
+    }
+  } else {
+    try {
+      const body = await new Promise((resolve) => {
+        const chunks = [];
+        let bytes = 0;
+        let done = false;
+        const finish = (val) => {
+          if (!done) {
+            done = true;
+            resolve(val);
+          }
+        };
+        req.on('data', (chunk) => {
+          const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+          bytes += buf.length;
+          if (bytes > 8192) {
+            finish('');
+            return;
+          }
+          chunks.push(buf);
+        });
+        req.on('end', () => finish(Buffer.concat(chunks).toString('utf8')));
+        req.on('error', () => finish(''));
+      });
+      sessionId = tryParseRaw(body);
+    } catch (_) {}
+  }
+
+  if (!sessionId && urlObj.searchParams.get('sessionId')) {
+    sessionId = urlObj.searchParams.get('sessionId');
+  }
+  if (!sessionId && req.headers['x-session-id']) {
+    sessionId = String(req.headers['x-session-id']);
+  }
+  return sessionId;
+}
+
+function setNoStoreHeaders(res) {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Expires', '0');
+}
+
   // GET /api/stats (Real-Time Dynamic System Statistics & Privacy-Preserving Analytics)
   if (req.method === 'GET' && pathname === '/api/stats') {
+    setNoStoreHeaders(res);
     try {
       await analyticsService.ensureSynced();
       const sessionId = req.headers['x-session-id'] || urlObj.searchParams.get('sessionId') || null;
@@ -2391,18 +2464,10 @@ export async function requestHandler(req, res) {
 
   // POST /api/stats/heartbeat (Active Live-User Presence Heartbeat)
   if (req.method === 'POST' && pathname === '/api/stats/heartbeat') {
+    setNoStoreHeaders(res);
     try {
-      let sessionId = null;
-      try {
-        const body = await parseJsonBody(req, null);
-        sessionId = body?.sessionId;
-      } catch (_) {}
-      if (!sessionId && urlObj.searchParams.get('sessionId')) {
-        sessionId = urlObj.searchParams.get('sessionId');
-      }
-      if (!sessionId && req.headers['x-session-id']) {
-        sessionId = req.headers['x-session-id'];
-      }
+      await analyticsService.ensureSynced();
+      const sessionId = await extractStatsSessionId(req, urlObj);
       const stats = await analyticsService.recordHeartbeatAsync(req, sessionId);
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(
@@ -2426,18 +2491,9 @@ export async function requestHandler(req, res) {
 
   // POST /api/stats/leave (Immediate Unload Live-User Deregistration Beacon)
   if (req.method === 'POST' && pathname === '/api/stats/leave') {
+    setNoStoreHeaders(res);
     try {
-      let sessionId = null;
-      try {
-        const body = await parseJsonBody(req, null);
-        sessionId = body?.sessionId;
-      } catch (_) {}
-      if (!sessionId && urlObj.searchParams.get('sessionId')) {
-        sessionId = urlObj.searchParams.get('sessionId');
-      }
-      if (!sessionId && req.headers['x-session-id']) {
-        sessionId = req.headers['x-session-id'];
-      }
+      const sessionId = await extractStatsSessionId(req, urlObj);
       await analyticsService.recordLeaveAsync(req, sessionId);
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ success: true }));

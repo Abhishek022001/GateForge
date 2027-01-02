@@ -15,9 +15,82 @@ const SNAPSHOT_DIR = IS_VERCEL
 const SNAPSHOT_FILE = path.join(SNAPSHOT_DIR, 'analytics_snapshot.json');
 
 const SESSION_WINDOW_MS = 30 * 60 * 1000; // 30-minute standard session deduplication
-const LIVE_WINDOW_MS = 75 * 1000; // 75-second sliding window for active live users (3 missed 25s heartbeats)
+const LIVE_WINDOW_MS = 75 * 1000; // 75-second sliding window for active live users (tolerates 2 missed 25s heartbeats)
 const MAX_LIVE_SESSIONS = 5000;
+const SESSION_ID_REGEX = /^[a-zA-Z0-9_-]{8,128}$/;
+const INVALID_SESSION_IDS = new Set([
+  'null',
+  'undefined',
+  'nan',
+  'true',
+  'false',
+  'none',
+  'anonymous',
+]);
 const SERVER_SALT = process.env.ANALYTICS_SALT || 'gateforge_prod_analytics_v1';
+
+const ALWAYS_BOT_UA_PATTERNS = [
+  'bot',
+  'crawler',
+  'spider',
+  'slurp',
+  'render/',
+  'vercel',
+  'healthcheck',
+  'uptime',
+  'pingdom',
+  'statuscake',
+  'checkly',
+  'betteruptime',
+  'freshping',
+  'datadog',
+  'newrelic',
+  'curl/',
+  'wget/',
+  'headless',
+  'lighthouse',
+  'gtmetrix',
+  'pagespeed',
+  'whatsapp',
+  'telegram',
+  'discord',
+  'playwright',
+  'puppeteer',
+  'python-requests',
+  'python-urllib',
+  'httpx',
+  'axios',
+  'go-http-client',
+  'java/',
+  'okhttp',
+  'yandex',
+  'bingpreview',
+  'applebot',
+  'facebookexternalhit',
+  'twitterbot',
+  'slackbot',
+  'linkedinbot',
+  'semrush',
+  'ahrefs',
+  'bytespider',
+  'petalbot',
+  'gptbot',
+  'claudebot',
+  'anthropic',
+  'perplexity',
+  'postman',
+  'insomnia',
+  'synthetic',
+  'preview',
+];
+
+function sanitizeSessionId(raw) {
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  if (!trimmed || !SESSION_ID_REGEX.test(trimmed)) return null;
+  if (INVALID_SESSION_IDS.has(trimmed.toLowerCase())) return null;
+  return trimmed;
+}
 
 if (IS_PROD && !process.env.ANALYTICS_SALT) {
   console.warn('[Analytics] ANALYTICS_SALT is not configured in production; using fallback salt.');
@@ -222,20 +295,30 @@ class AnalyticsService {
       clientIp = req.headers?.['x-real-ip'] || req.socket?.remoteAddress || '127.0.0.1';
     }
 
-    const userAgent = req.headers?.['user-agent'] || 'unknown';
-    const lowerAgent = String(userAgent).toLowerCase();
+    const userAgent = String(req.headers?.['user-agent'] || '').trim();
+    const lowerAgent = userAgent.toLowerCase();
 
-    const isBot = (
-      lowerAgent.includes('bot') ||
-      lowerAgent.includes('crawler') ||
-      lowerAgent.includes('spider') ||
-      lowerAgent.includes('render/') ||
-      lowerAgent.includes('healthcheck') ||
-      lowerAgent.includes('uptime') ||
-      lowerAgent.includes('pingdom')
-    );
+    const purpose = String(req.headers?.['purpose'] || '').toLowerCase();
+    const secPurpose = String(req.headers?.['sec-purpose'] || '').toLowerCase();
+    const isPrefetch =
+      purpose.includes('prefetch') ||
+      purpose.includes('prerender') ||
+      secPurpose.includes('prefetch') ||
+      secPurpose.includes('prerender') ||
+      Boolean(req.headers?.['x-middleware-prefetch']) ||
+      Boolean(req.headers?.['x-vercel-cron']);
 
-    return { clientIp, userAgent, isBot };
+    const matchesKnownBot = ALWAYS_BOT_UA_PATTERNS.some((pat) => lowerAgent.includes(pat));
+    const matchesProdOnlyBot =
+      !IS_TEST &&
+      (!userAgent ||
+        lowerAgent === 'unknown' ||
+        /^node(\b|\/)/.test(lowerAgent) ||
+        lowerAgent.includes('undici'));
+
+    const isBot = isPrefetch || matchesKnownBot || matchesProdOnlyBot;
+
+    return { clientIp, userAgent: userAgent || 'unknown', isBot };
   }
 
   generateHash(clientIp, userAgent) {
@@ -245,17 +328,24 @@ class AnalyticsService {
       .digest('hex');
   }
 
+  /**
+   * Derives a strictly session-scoped live presence key.
+   * Returns null when missing/invalid/bot so read-only peeks (e.g. HomePage or uptime checks)
+   * NEVER create phantom ip_<hash> live sessions that double-count real users.
+   */
   deriveSessionKey(req, sessionId = null) {
-    const { clientIp, userAgent, isBot } = this.extractClientInfo(req);
+    const { isBot } = this.extractClientInfo(req);
     if (isBot) return null;
 
-    if (sessionId && typeof sessionId === 'string' && sessionId.trim().length > 0) {
-      const cleanId = sessionId.trim().slice(0, 64);
-      // Hash client-supplied session IDs to keep key format bounded and uniform
-      const keyHash = crypto.createHash('sha256').update(`${cleanId}::${SERVER_SALT}`).digest('hex').slice(0, 32);
-      return `sess_${keyHash}`;
-    }
-    return `ip_${this.generateHash(clientIp, userAgent)}`;
+    const cleanId = sanitizeSessionId(sessionId);
+    if (!cleanId) return null;
+
+    const keyHash = crypto
+      .createHash('sha256')
+      .update(`${cleanId}::${SERVER_SALT}`)
+      .digest('hex')
+      .slice(0, 32);
+    return `sess_${keyHash}`;
   }
 
   capLiveSessions() {
@@ -291,13 +381,21 @@ class AnalyticsService {
     if (!key) return;
     const { LiveSessionModel } = getMongoModels();
     if (LiveSessionModel) {
+      const expiresAt = new Date(Date.now() + LIVE_WINDOW_MS);
       try {
         await LiveSessionModel.updateOne(
           { key },
-          { $set: { key, expiresAt: new Date(Date.now() + LIVE_WINDOW_MS) } },
+          { $set: { key, expiresAt } },
           { upsert: true }
         );
-      } catch (_) {}
+      } catch (err) {
+        if (err?.code === 11000) {
+          // Concurrent upsert race on unique key; retry update without upsert
+          await LiveSessionModel.updateOne({ key }, { $set: { expiresAt } }).catch(() => {});
+        } else {
+          console.warn('[Analytics] LiveSession upsert warning:', err?.message || err);
+        }
+      }
     }
   }
 
@@ -312,34 +410,28 @@ class AnalyticsService {
   }
 
   recordLeave(req, sessionId = null) {
-    if (sessionId && typeof sessionId === 'string' && sessionId.trim().length > 0) {
-      const key = this.deriveSessionKey(req, sessionId);
-      if (key) this.liveSessions.delete(key);
+    const key = this.deriveSessionKey(req, sessionId);
+    if (key) {
+      this.liveSessions.delete(key);
     }
-    const { clientIp, userAgent } = this.extractClientInfo(req);
-    this.liveSessions.delete(`ip_${this.generateHash(clientIp, userAgent)}`);
     return this.getLiveCount();
   }
 
   async recordLeaveAsync(req, sessionId = null) {
-    const keysToDelete = [];
-    if (sessionId && typeof sessionId === 'string' && sessionId.trim().length > 0) {
-      const key = this.deriveSessionKey(req, sessionId);
-      if (key) {
-        this.liveSessions.delete(key);
-        keysToDelete.push(key);
-      }
+    const key = this.deriveSessionKey(req, sessionId);
+    if (!key) {
+      return this.getLiveCountAsync();
     }
-    const { clientIp, userAgent } = this.extractClientInfo(req);
-    const ipKey = `ip_${this.generateHash(clientIp, userAgent)}`;
-    this.liveSessions.delete(ipKey);
-    keysToDelete.push(ipKey);
+
+    this.liveSessions.delete(key);
 
     const { LiveSessionModel } = getMongoModels();
-    if (LiveSessionModel && keysToDelete.length > 0) {
+    if (LiveSessionModel) {
       try {
-        await LiveSessionModel.deleteMany({ key: { $in: keysToDelete } });
-      } catch (_) {}
+        await LiveSessionModel.deleteOne({ key });
+      } catch (err) {
+        console.warn('[Analytics] LiveSession delete warning:', err?.message || err);
+      }
     }
     return this.getLiveCountAsync();
   }
@@ -359,7 +451,9 @@ class AnalyticsService {
     if (LiveSessionModel) {
       try {
         return await LiveSessionModel.countDocuments({ expiresAt: { $gt: new Date() } });
-      } catch (_) {}
+      } catch (err) {
+        console.warn('[Analytics] LiveSession count warning:', err?.message || err);
+      }
     }
     return this.getLiveCount();
   }
@@ -370,7 +464,10 @@ class AnalyticsService {
       return this.getStatsAsync();
     }
 
-    await this.registerLiveAsync(req, sessionId);
+    const cleanSessionId = sanitizeSessionId(sessionId);
+    if (cleanSessionId) {
+      await this.registerLiveAsync(req, cleanSessionId);
+    }
 
     const hash = this.generateHash(clientIp, userAgent);
     const now = Date.now();

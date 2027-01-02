@@ -8,12 +8,48 @@ import { QuestionBankPage } from './pages/QuestionBankPage';
 import { PatternsPage } from './pages/PatternsPage';
 import { AIPracticePage } from './pages/AIPracticePage';
 import { AITutorPage } from './pages/AITutorPage';
-import { api } from './services/api';
+import { api, getOrCreateClientSessionId } from './services/api';
 
-const clientSessionId =
-  typeof crypto !== 'undefined' && crypto.randomUUID
+const ACTIVE_TABS_KEY = 'gateforge_active_tabs';
+const ACTIVE_TAB_TTL_MS = 75_000;
+
+const tabId =
+  typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
     ? crypto.randomUUID()
-    : 'gf_' + Math.random().toString(36).substring(2, 12) + Date.now().toString(36);
+    : 'tab_' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+
+function readPrunedActiveTabs(now: number): Record<string, number> {
+  const raw = window.localStorage.getItem(ACTIVE_TABS_KEY);
+  const parsed: Record<string, unknown> = raw ? JSON.parse(raw) : {};
+  const pruned: Record<string, number> = {};
+  for (const [id, ts] of Object.entries(parsed)) {
+    if (typeof ts === 'number' && now - ts <= ACTIVE_TAB_TTL_MS) {
+      pruned[id] = ts;
+    }
+  }
+  return pruned;
+}
+
+function registerActiveTab(): void {
+  try {
+    const now = Date.now();
+    const tabs = readPrunedActiveTabs(now);
+    tabs[tabId] = now;
+    window.localStorage.setItem(ACTIVE_TABS_KEY, JSON.stringify(tabs));
+  } catch (_) {}
+}
+
+function unregisterTabIsLast(): boolean {
+  try {
+    const now = Date.now();
+    const tabs = readPrunedActiveTabs(now);
+    delete tabs[tabId];
+    window.localStorage.setItem(ACTIVE_TABS_KEY, JSON.stringify(tabs));
+    return Object.keys(tabs).length === 0;
+  } catch (_) {
+    return true;
+  }
+}
 
 function getInitialView(): NavView {
   const path = window.location.pathname;
@@ -73,6 +109,8 @@ export const App: React.FC = () => {
   useEffect(() => {
     let isMounted = true;
     let lastPing = Date.now();
+    let hasLeft = false;
+    const presenceId = getOrCreateClientSessionId();
 
     const checkBackend = async () => {
       try {
@@ -82,57 +120,69 @@ export const App: React.FC = () => {
         if (isMounted) setApiConnected(false);
       }
     };
-    checkBackend();
+    void checkBackend();
+
+    const sendPresenceHeartbeat = async () => {
+      registerActiveTab();
+      try {
+        const stats = await api.sendHeartbeat(presenceId);
+        if (isMounted && stats.liveUsers !== undefined) {
+          setLiveUsers(stats.liveUsers);
+        }
+        lastPing = Date.now();
+      } catch (_) {}
+    };
 
     const fetchInitialStats = async () => {
+      registerActiveTab();
       try {
-        const data = await api.getStats(clientSessionId);
+        const data = await api.getStats(presenceId);
         if (isMounted) {
           setLiveUsers(data.liveUsers ?? null);
         }
+        lastPing = Date.now();
       } catch (_) {}
     };
-    fetchInitialStats();
+    void fetchInitialStats();
 
-    const interval = window.setInterval(async () => {
+    const interval = window.setInterval(() => {
       if (document.visibilityState === 'visible') {
-        try {
-          const stats = await api.sendHeartbeat(clientSessionId);
-          if (isMounted && stats.liveUsers !== undefined) {
-            setLiveUsers(stats.liveUsers);
-          }
-          lastPing = Date.now();
-        } catch (_) {}
+        void sendPresenceHeartbeat();
       }
     }, 25000);
 
-    const handleVisibilityChange = async () => {
+    const handleVisibilityChange = () => {
       if (document.visibilityState === 'visible' && Date.now() - lastPing > 20000) {
-        try {
-          const stats = await api.sendHeartbeat(clientSessionId);
-          if (isMounted && stats.liveUsers !== undefined) {
-            setLiveUsers(stats.liveUsers);
-          }
-          lastPing = Date.now();
-        } catch (_) {}
+        void sendPresenceHeartbeat();
       }
     };
 
-    const handleUnload = () => {
-      api.sendLeaveBeacon(clientSessionId);
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        hasLeft = false;
+        void sendPresenceHeartbeat();
+      }
+    };
+
+    const handlePageHide = () => {
+      if (hasLeft) return;
+      hasLeft = true;
+      if (unregisterTabIsLast()) {
+        api.sendLeaveBeacon(presenceId);
+      }
     };
 
     document.addEventListener('visibilitychange', handleVisibilityChange);
-    window.addEventListener('beforeunload', handleUnload);
-    window.addEventListener('pagehide', handleUnload);
+    window.addEventListener('pageshow', handlePageShow);
+    window.addEventListener('pagehide', handlePageHide);
 
     return () => {
       isMounted = false;
       clearInterval(interval);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
-      window.removeEventListener('beforeunload', handleUnload);
-      window.removeEventListener('pagehide', handleUnload);
-      handleUnload();
+      window.removeEventListener('pageshow', handlePageShow);
+      window.removeEventListener('pagehide', handlePageHide);
+      // Do NOT sendLeaveBeacon on React unmount (avoids StrictMode false leaves and multi-tab drops)
     };
   }, []);
 

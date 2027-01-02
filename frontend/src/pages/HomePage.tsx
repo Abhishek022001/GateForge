@@ -8,7 +8,7 @@ import {
   Users,
   Brain,
 } from 'lucide-react';
-import { api } from '../services/api';
+import { api, getOrCreateClientSessionId } from '../services/api';
 import { formatVisitCount } from '../utils/formatters';
 
 export interface IPracticeFilter {
@@ -168,7 +168,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       try {
         setIsLoadingStats(true);
         setStatsError(false);
-        const data = await api.getStats();
+        const data = await api.getStats(getOrCreateClientSessionId());
         if (isMounted) {
           setStats(data);
         }

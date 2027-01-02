@@ -61,9 +61,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   liveUsersCount: initialLiveUsersCount,
   onSubmitQuizPrompt,
 }) => {
-  const [liveUsersCount, setLiveUsersCount] = useState<number | null>(
-    initialLiveUsersCount ?? null
-  );
+  const liveUsersCount = initialLiveUsersCount ?? null;
 
   // Authentication State
   const [user, setUser] = useState<IUserProfile | null>(() => api.getStoredUser());
@@ -93,12 +91,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   const lastFocusedRef = useRef<HTMLElement | null>(null);
   const googleBtnContainerRef = useRef<HTMLDivElement>(null);
   const authInFlightRef = useRef<boolean>(false);
-
-  useEffect(() => {
-    if (initialLiveUsersCount !== undefined && initialLiveUsersCount !== null) {
-      setLiveUsersCount(initialLiveUsersCount);
-    }
-  }, [initialLiveUsersCount]);
 
   const loadAuthConfig = useCallback(async () => {
     setIsLoadingConfig(true);

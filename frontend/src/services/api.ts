@@ -63,6 +63,42 @@ export const getApiBaseUrl = (): string => {
   return envUrl;
 };
 
+const PRESENCE_STORAGE_KEY = 'gateforge_presence_id';
+let inMemoryPresenceId: string | null = null;
+
+function generatePresenceId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return 'gf_' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+}
+
+/**
+ * Returns a persistent browser-wide presence ID backed by localStorage so
+ * refreshing or opening multiple tabs in the same browser counts as 1 live user.
+ */
+export function getOrCreateClientSessionId(): string {
+  if (typeof window === 'undefined') {
+    if (!inMemoryPresenceId) inMemoryPresenceId = generatePresenceId();
+    return inMemoryPresenceId;
+  }
+
+  try {
+    const existing = window.localStorage.getItem(PRESENCE_STORAGE_KEY);
+    if (existing && existing.length >= 8 && existing.length <= 128) {
+      inMemoryPresenceId = existing;
+      return existing;
+    }
+    const fresh = inMemoryPresenceId || generatePresenceId();
+    window.localStorage.setItem(PRESENCE_STORAGE_KEY, fresh);
+    inMemoryPresenceId = fresh;
+    return fresh;
+  } catch (_) {
+    if (!inMemoryPresenceId) inMemoryPresenceId = generatePresenceId();
+    return inMemoryPresenceId;
+  }
+}
+
 export interface IQuestionFilter {
   subject?: string;
   topic?: string;
@@ -258,7 +294,10 @@ class ApiService {
   }> {
     const url = sessionId ? `/api/stats?sessionId=${encodeURIComponent(sessionId)}` : '/api/stats';
     const headers = sessionId ? { 'x-session-id': sessionId } : undefined;
-    const res = await this.request<{ success: boolean; data: any }>(url, { headers });
+    const res = await this.request<{ success: boolean; data: any }>(url, {
+      headers,
+      cache: 'no-store',
+    });
     return res.data;
   }
 
@@ -275,6 +314,7 @@ class ApiService {
         'Content-Type': 'application/json',
         'x-session-id': sessionId,
       },
+      cache: 'no-store',
     });
     return res.data;
   }
