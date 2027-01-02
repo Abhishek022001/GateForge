@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Brain,
   Send,
@@ -14,9 +14,10 @@ import {
   Copy,
   Check,
 } from 'lucide-react';
+import katex from 'katex';
 import { api, ApiError, IAskResponse, IRetrievedQuestionRef, ITutorHealth } from '../services/api';
-
-declare const katex: any;
+import { MathText } from '../components/MathText';
+import { copyTextSafe, formatReferenceAnswer, isCurrencyPair } from '../utils/formatters';
 
 interface ChatMessage {
   id: string;
@@ -38,131 +39,6 @@ const SUGGESTIONS = [
   { topic: 'Operating Systems', q: 'Explain Belady anomaly in FIFO page replacement with an example.' },
   { topic: 'Compiler Design', q: 'Difference between LL(1) and LR(0) parsers in Compiler Design.' },
 ];
-
-const LATEX_CMD_HINT =
-  /\\(?:frac|sqrt|sum|int|prod|lim|log|ln|sin|cos|tan|Theta|Omega|alpha|beta|gamma|delta|lambda|mu|sigma|pi|infty|le|ge|ne|approx|equiv|in|notin|subset|subseteq|cup|cap|to|rightarrow|leftarrow|Rightarrow|forall|exists|cdot|times|div|oplus|binom|pmod|text|mathrm|mathbf)\b|\\[A-Za-z]{2,}\s*[{_^]/;
-
-function escapeHtml(value: string): string {
-  return String(value)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
-function formatReferenceAnswer(ans: any): string {
-  if (ans === null || ans === undefined) return '';
-  if (typeof ans === 'number' || typeof ans === 'boolean') return String(ans);
-  if (typeof ans === 'string') return ans;
-  if (Array.isArray(ans)) return ans.map((item) => formatReferenceAnswer(item)).join(', ');
-  if (typeof ans === 'object') {
-    if ('min' in ans && 'max' in ans && ans.min !== undefined && ans.max !== undefined) {
-      return `${ans.min} to ${ans.max}`;
-    }
-    if ('value' in ans && ans.value !== undefined) {
-      return String(ans.value);
-    }
-    try {
-      return JSON.stringify(ans);
-    } catch (_) {
-      return String(ans);
-    }
-  }
-  return String(ans);
-}
-
-const MathText: React.FC<{ content?: string; className?: string }> = ({ content, className = '' }) => {
-  const renderedHtml = useMemo(() => {
-    if (!content || typeof content !== 'string') return '';
-    try {
-      let text = content;
-      text = text.replace(/\\\[([\s\S]*?)\\\]/g, (_, inner) => `$$${inner}$$`);
-      text = text.replace(/\\\(([\s\S]*?)\\\)/g, (_, inner) => `$${inner}$`);
-
-      if (!text.includes('$') && LATEX_CMD_HINT.test(text)) {
-        text = `$${text.trim()}$`;
-      }
-
-      const regex = /(\$\$[\s\S]*?\$\$|\$[^\s\$\n](?:[^\$\n]*?[^\s\$\n])?\$)/g;
-      const parts: string[] = [];
-      let lastIdx = 0;
-      let match: RegExpExecArray | null;
-
-      while ((match = regex.exec(text)) !== null) {
-        if (match.index > lastIdx) {
-          parts.push(escapeHtml(text.slice(lastIdx, match.index)).replace(/\n/g, '<br/>'));
-        }
-        const tokenStr = match[0];
-        const isDisplay = tokenStr.startsWith('$$') && tokenStr.endsWith('$$');
-        const mathBody = isDisplay ? tokenStr.slice(2, -2) : tokenStr.slice(1, -1);
-
-        let rendered = '';
-        try {
-          if (typeof katex !== 'undefined' && katex.renderToString) {
-            rendered = katex.renderToString(mathBody, {
-              displayMode: isDisplay,
-              throwOnError: false,
-              output: 'htmlAndMathml',
-            });
-          }
-        } catch (_) {}
-
-        parts.push(rendered || escapeHtml(tokenStr));
-        lastIdx = match.index + tokenStr.length;
-      }
-
-      if (lastIdx < text.length) {
-        parts.push(escapeHtml(text.slice(lastIdx)).replace(/\n/g, '<br/>'));
-      }
-
-      return parts.join('');
-    } catch (_) {
-      return escapeHtml(content).replace(/\n/g, '<br/>');
-    }
-  }, [content]);
-
-  if (!content || typeof content !== 'string') {
-    return <span className={className}>{content || ''}</span>;
-  }
-
-  return (
-    <span
-      className={`katex-math-wrapper inline ${className}`}
-      dangerouslySetInnerHTML={{ __html: renderedHtml }}
-    />
-  );
-};
-
-async function copyTextSafe(text: string): Promise<boolean> {
-  try {
-    if (navigator?.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch (_) {}
-
-  try {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand('copy');
-    document.body.removeChild(ta);
-    return ok;
-  } catch (_) {
-    return false;
-  }
-}
-
-function isCurrencyPair(inner: string, full: string, endIdx: number): boolean {
-  if (!/^\d+(?:\.\d+)?\s+[a-zA-Z]/.test(inner)) return false;
-  const after = full.slice(endIdx);
-  return /^\d/.test(after);
-}
 
 export const AITutorPage: React.FC<{ onBackToHome?: () => void }> = ({ onBackToHome }) => {
   const [messages, setMessages] = useState<ChatMessage[]>([]);

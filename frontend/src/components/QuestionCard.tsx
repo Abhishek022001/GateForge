@@ -2,6 +2,8 @@ import React from 'react';
 import { ChevronLeft, ChevronRight, Send, RefreshCw } from 'lucide-react';
 import { IAnswerEvaluation, IQuestion } from '../types/question';
 import { ExamBadge } from './ExamBadge';
+import { FigureViewer } from './FigureViewer';
+import { MathText } from './MathText';
 import { OptionCard } from './OptionCard';
 import { ExplanationCard } from './ExplanationCard';
 
@@ -41,9 +43,14 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
       {/* Question Metadata Header */}
       <div className="p-5 border-b border-slate-800/80 bg-slate-900/50 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          {question.source?.type === 'PYQ' || (question as any).source?.type === 'OFFICIAL_PYQ' || (question as any).sourceType === 'OFFICIAL_PYQ' ? (
+          {question.source?.type === 'PYQ' ||
+          (question as any).source?.type === 'OFFICIAL_PYQ' ||
+          question.sourceType === 'OFFICIAL_PYQ' ? (
             <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-950 text-emerald-300 border border-emerald-700/60 tracking-wide uppercase">
-              Official GATE PYQ{question.year || question.source?.year ? ` • ${question.year || question.source?.year}` : ''}
+              Official GATE PYQ
+              {question.year || question.source?.year
+                ? ` • ${question.year || question.source?.year}`
+                : ''}
             </span>
           ) : (
             <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-violet-950 text-violet-300 border border-violet-700/60 tracking-wide uppercase">
@@ -52,9 +59,11 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           )}
           <ExamBadge label={question.subject} variant="subject" />
           <ExamBadge label={question.difficulty} variant="difficulty" difficulty={question.difficulty} />
-          <span className="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-slate-800 text-slate-300 border border-slate-700">
-            {question.questionType || 'MCQ'}
-          </span>
+          <ExamBadge
+            label={question.questionType || 'MCQ'}
+            variant="type"
+            questionType={question.questionType || 'MCQ'}
+          />
         </div>
 
         <div className="flex items-center space-x-2 text-xs text-slate-400 font-mono">
@@ -66,23 +75,17 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
 
       {/* Question Content Body */}
       <div className="p-6 md:p-8">
-        <div className="text-base md:text-lg leading-relaxed text-slate-100 font-normal mb-6 whitespace-pre-line tracking-wide">
-          {question.question}
+        <div className="text-base md:text-lg leading-relaxed text-slate-100 font-normal mb-6 tracking-wide">
+          <MathText content={question.question} />
         </div>
 
         {/* Official Figure / Schematic Diagram */}
         {question.imageUrl && (
-          <div className="my-6 flex flex-col items-center justify-center p-4 bg-slate-950/70 rounded-xl border border-slate-800">
-            <img
-              src={question.imageUrl}
-              alt={`Figure for Question ${question.questionNumber || ''}`}
-              className="max-h-[400px] max-w-full rounded-lg object-contain shadow-md border border-slate-700/60 bg-white p-2"
-              loading="lazy"
-            />
-            <span className="text-[11px] font-mono text-slate-400 mt-2">
-              Official Examination Figure • GATE {question.year || question.source?.year || ''}
-            </span>
-          </div>
+          <FigureViewer
+            imageUrl={question.imageUrl}
+            year={question.year || question.source?.year}
+            questionNumber={question.questionNumber || question.id}
+          />
         )}
 
         {/* Options List */}
@@ -90,25 +93,26 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           <div className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold mb-2">
             Select one of the following options:
           </div>
-          {question.options && question.options.map((option) => {
-            const isSelected = selectedOption === option.id;
-            const isUserSelection = evaluation?.userAnswer === option.id;
-            const isCorrectOption =
-              evaluation !== null ? evaluation.correctAnswer === option.id : null;
+          {question.options &&
+            question.options.map((option) => {
+              const isSelected = selectedOption === option.id;
+              const isUserSelection = evaluation?.userAnswer === option.id;
+              const isCorrectOption =
+                evaluation !== null ? evaluation.correctAnswer === option.id : null;
 
-            return (
-              <OptionCard
-                key={option.id}
-                option={option}
-                isSelected={isSelected}
-                isSubmitted={isSubmitted}
-                isCorrectOption={isCorrectOption}
-                isUserSelection={isUserSelection}
-                onSelect={onSelectOption}
-                disabled={isSubmitting}
-              />
-            );
-          })}
+              return (
+                <OptionCard
+                  key={option.id}
+                  option={option}
+                  isSelected={isSelected}
+                  isSubmitted={isSubmitted}
+                  isCorrectOption={isCorrectOption}
+                  isUserSelection={isUserSelection}
+                  onSelect={onSelectOption}
+                  disabled={isSubmitting}
+                />
+              );
+            })}
         </div>
 
         {/* Explanation Card when evaluated */}

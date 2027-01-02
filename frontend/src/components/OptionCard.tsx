@@ -1,19 +1,22 @@
 import React from 'react';
-import { Check, X } from 'lucide-react';
+import { Check, CheckSquare, X } from 'lucide-react';
 import { IOption } from '../types/question';
+import { MathText } from './MathText';
 
 interface OptionCardProps {
   option: IOption;
+  isMSQ?: boolean;
   isSelected: boolean;
   isSubmitted: boolean;
-  isCorrectOption: boolean | null; // True if this option is the correct answer
-  isUserSelection: boolean; // True if user selected this option
+  isCorrectOption: boolean | null;
+  isUserSelection: boolean;
   onSelect: (optionId: string) => void;
   disabled?: boolean;
 }
 
 export const OptionCard: React.FC<OptionCardProps> = ({
   option,
+  isMSQ = false,
   isSelected,
   isSubmitted,
   isCorrectOption,
@@ -21,7 +24,6 @@ export const OptionCard: React.FC<OptionCardProps> = ({
   onSelect,
   disabled = false,
 }) => {
-  // Determine styling state
   let containerStyles =
     'bg-slate-900/60 border-slate-800 hover:border-slate-700 hover:bg-slate-850/80 text-slate-200';
   let badgeStyles = 'bg-slate-800 text-slate-300 border-slate-700';
@@ -33,7 +35,6 @@ export const OptionCard: React.FC<OptionCardProps> = ({
       badgeStyles = 'bg-brand-500 text-white font-bold border-brand-400';
     }
   } else {
-    // When submitted & evaluated:
     if (isCorrectOption) {
       containerStyles =
         'bg-emerald-950/30 border-emerald-500 text-emerald-100 shadow-glow-success ring-1 ring-emerald-500';
@@ -55,7 +56,6 @@ export const OptionCard: React.FC<OptionCardProps> = ({
       onClick={() => onSelect(option.id)}
       className={`w-full text-left p-4 rounded-xl border transition-all duration-200 flex items-start space-x-3.5 group cursor-pointer disabled:cursor-default ${containerStyles}`}
     >
-      {/* Option Key Badge */}
       <div
         className={`w-8 h-8 flex-shrink-0 rounded-lg border flex items-center justify-center font-mono text-sm transition-all duration-200 ${badgeStyles}`}
       >
@@ -63,14 +63,15 @@ export const OptionCard: React.FC<OptionCardProps> = ({
           <Check className="w-4 h-4 stroke-[3]" />
         ) : isSubmitted && isUserSelection && !isCorrectOption ? (
           <X className="w-4 h-4 stroke-[3]" />
+        ) : isMSQ && isSelected ? (
+          <CheckSquare className="w-4 h-4" />
         ) : (
           option.id
         )}
       </div>
 
-      {/* Option Text */}
-      <div className="flex-1 pt-0.5 font-medium leading-relaxed tracking-normal">
-        {option.text}
+      <div className="flex-1 min-w-0 pt-0.5 font-medium leading-relaxed tracking-normal overflow-x-auto break-words">
+        <MathText content={option.text} />
       </div>
     </button>
   );

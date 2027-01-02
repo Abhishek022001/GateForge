@@ -21,6 +21,8 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { api } from '../services/api';
+import { FigureViewer } from '../components/FigureViewer';
+import { MathText } from '../components/MathText';
 import {
   DifficultyLevel,
   IAIPracticeSessionConfig,
@@ -692,23 +694,17 @@ export const AIPracticePage: React.FC<AIPracticePageProps> = () => {
 
           {/* Question Text Body */}
           <div className="p-6 md:p-8">
-            <div className="text-base md:text-lg leading-relaxed text-slate-100 font-normal mb-6 whitespace-pre-line tracking-wide">
-              {currentQ.question}
+            <div className="text-base md:text-lg leading-relaxed text-slate-100 font-normal mb-6 tracking-wide">
+              <MathText content={currentQ.question} />
             </div>
 
             {/* Official Figure / Schematic Diagram */}
             {currentQ.imageUrl && (
-              <div className="my-6 flex flex-col items-center justify-center p-4 bg-slate-950/70 rounded-xl border border-slate-800">
-                <img
-                  src={currentQ.imageUrl}
-                  alt={`Figure for Question ${currentQ.questionNumber || ''}`}
-                  className="max-h-[400px] max-w-full rounded-lg object-contain shadow-md border border-slate-700/60 bg-white p-2"
-                  loading="lazy"
-                />
-                <span className="text-[11px] font-mono text-slate-400 mt-2">
-                  Official Examination Figure • GATE {currentQ.year || ''}
-                </span>
-              </div>
+              <FigureViewer
+                imageUrl={currentQ.imageUrl}
+                year={currentQ.year || currentQ.source?.year}
+                questionNumber={currentQ.questionNumber || currentQ.id}
+              />
             )}
 
             {/* Interactions by Question Type */}
@@ -742,7 +738,7 @@ export const AIPracticePage: React.FC<AIPracticePageProps> = () => {
                         {opt.id}
                       </div>
                       <div className="flex-1 pt-0.5 font-medium leading-relaxed tracking-normal">
-                        {opt.text}
+                        <MathText content={opt.text} />
                       </div>
                     </button>
                   );
@@ -788,7 +784,7 @@ export const AIPracticePage: React.FC<AIPracticePageProps> = () => {
                         {isSelected ? <Check className="w-4 h-4 stroke-[3]" /> : opt.id}
                       </div>
                       <div className="flex-1 pt-0.5 font-medium leading-relaxed tracking-normal">
-                        {opt.text}
+                        <MathText content={opt.text} />
                       </div>
                     </button>
                   );
@@ -1057,8 +1053,8 @@ export const AIPracticePage: React.FC<AIPracticePageProps> = () => {
                   </div>
 
                   {/* Question Stem */}
-                  <div className="text-base text-slate-100 font-normal mb-6 whitespace-pre-line leading-relaxed">
-                    {item.question}
+                  <div className="text-base text-slate-100 font-normal mb-6 leading-relaxed">
+                    <MathText content={item.question} />
                   </div>
 
                   {/* Answers Comparison */}
@@ -1096,8 +1092,8 @@ export const AIPracticePage: React.FC<AIPracticePageProps> = () => {
                       <Lightbulb className="w-4 h-4 text-violet-400" />
                       <span>Verified Step-by-Step Solution</span>
                     </div>
-                    <div className="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line">
-                      {item.explanation}
+                    <div className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                      <MathText content={item.explanation} />
                     </div>
                   </div>
                 </div>

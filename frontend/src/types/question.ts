@@ -20,6 +20,8 @@ export interface IQuestion {
   questionNumber?: number;
   questionType: QuestionType;
   difficulty: DifficultyLevel;
+  marks?: number;
+  sourceType?: string;
   options?: IOption[];
   correctAnswer?: string | string[] | number;
   numericalAnswer?: number;

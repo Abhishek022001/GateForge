@@ -52,7 +52,15 @@ export const getApiBaseUrl = (): string => {
       return 'http://localhost:5000';
     }
   }
-  return import.meta.env.VITE_API_URL || '';
+  const envUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+  if (
+    envUrl &&
+    /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(?::|\/|$)/i.test(envUrl) &&
+    !import.meta.env.DEV
+  ) {
+    return '';
+  }
+  return envUrl;
 };
 
 export interface IQuestionFilter {

@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from 'react';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
-import { Navbar } from './components/Navbar';
-import { HomePage } from './pages/HomePage';
+import { Navbar, NavView } from './components/Navbar';
+import { HomePage, IPracticeFilter } from './pages/HomePage';
 import { PracticePage } from './pages/PracticePage';
+import { QuestionBankPage } from './pages/QuestionBankPage';
+import { PatternsPage } from './pages/PatternsPage';
 import { AIPracticePage } from './pages/AIPracticePage';
 import { AITutorPage } from './pages/AITutorPage';
 import { api } from './services/api';
@@ -12,49 +15,61 @@ const clientSessionId =
     ? crypto.randomUUID()
     : 'gf_' + Math.random().toString(36).substring(2, 12) + Date.now().toString(36);
 
-export const App: React.FC = () => {
-  const getInitialView = (): 'home' | 'practice' | 'ai-practice' | 'ai-tutor' => {
-    const path = window.location.pathname;
-    if (path === '/ai-tutor') return 'ai-tutor';
-    if (path === '/ai-practice') return 'ai-practice';
-    if (path === '/practice') return 'practice';
-    return 'home';
-  };
+function getInitialView(): NavView {
+  const path = window.location.pathname;
+  const search = window.location.search || '';
+  const hash = window.location.hash || '';
+  if (search.includes('session=') || hash.includes('session=')) return 'ai-practice';
+  if (path === '/ai-tutor') return 'ai-tutor';
+  if (path === '/ai-practice') return 'ai-practice';
+  if (path === '/practice') return 'practice';
+  if (path === '/bank') return 'bank';
+  if (path === '/patterns') return 'patterns';
+  return 'home';
+}
 
-  const [currentView, setCurrentView] = useState<'home' | 'practice' | 'ai-practice' | 'ai-tutor'>(getInitialView);
+export const App: React.FC = () => {
+  const [currentView, setCurrentView] = useState<NavView>(getInitialView);
   const [apiConnected, setApiConnected] = useState<boolean>(true);
   const [liveUsers, setLiveUsers] = useState<number | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  const [practiceFilter, setPracticeFilter] = useState<IPracticeFilter | null>(null);
 
-  // Sync view navigation with browser history
-  const handleNavigate = (view: 'home' | 'practice' | 'ai-practice' | 'ai-tutor') => {
+  const handleNavigate = (view: NavView) => {
     setCurrentView(view);
-    const targetPath =
+    const path =
       view === 'ai-tutor'
         ? '/ai-tutor'
         : view === 'ai-practice'
         ? '/ai-practice'
         : view === 'practice'
         ? '/practice'
+        : view === 'bank'
+        ? '/bank'
+        : view === 'patterns'
+        ? '/patterns'
         : '/';
-    if (window.location.pathname !== targetPath) {
-      window.history.pushState({}, '', targetPath);
+    const search = view === 'ai-practice' ? window.location.search : '';
+    const target = path + search;
+    if (window.location.pathname + window.location.search !== target) {
+      window.history.pushState({}, '', target);
     }
+  };
+
+  const handleStartPracticeWithFilter = (filter?: IPracticeFilter | Record<string, any>) => {
+    setPracticeFilter((filter as IPracticeFilter) ?? null);
+    handleNavigate('practice');
   };
 
   useEffect(() => {
     const handlePopState = () => {
-      const path = window.location.pathname;
-      if (path === '/ai-tutor') setCurrentView('ai-tutor');
-      else if (path === '/ai-practice') setCurrentView('ai-practice');
-      else if (path === '/practice') setCurrentView('practice');
-      else setCurrentView('home');
+      setCurrentView(getInitialView());
     };
 
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Periodic health check with backend, load visitor count & live presence
   useEffect(() => {
     let isMounted = true;
     let lastPing = Date.now();
@@ -63,7 +78,7 @@ export const App: React.FC = () => {
       try {
         await api.getHealth();
         if (isMounted) setApiConnected(true);
-      } catch (err) {
+      } catch (_) {
         if (isMounted) setApiConnected(false);
       }
     };
@@ -79,8 +94,7 @@ export const App: React.FC = () => {
     };
     fetchInitialStats();
 
-    // Heartbeat every 25 seconds
-    const interval = setInterval(async () => {
+    const interval = window.setInterval(async () => {
       if (document.visibilityState === 'visible') {
         try {
           const stats = await api.sendHeartbeat(clientSessionId);
@@ -92,7 +106,6 @@ export const App: React.FC = () => {
       }
     }, 25000);
 
-    // Refresh immediately when returning to tab if idle > 20s
     const handleVisibilityChange = async () => {
       if (document.visibilityState === 'visible' && Date.now() - lastPing > 20000) {
         try {
@@ -105,7 +118,6 @@ export const App: React.FC = () => {
       }
     };
 
-    // Immediate unload deregistration beacon
     const handleUnload = () => {
       api.sendLeaveBeacon(clientSessionId);
     };
@@ -126,32 +138,42 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-brand-500/30 selection:text-brand-200">
-      {/* Navigation Bar */}
       <Navbar
         currentView={currentView}
         onNavigate={handleNavigate}
         apiConnected={apiConnected}
         liveUsersCount={liveUsers ?? undefined}
+        onSubmitQuizPrompt={() => setIsModalOpen(true)}
       />
 
-      {/* Main Content Area */}
-      <main className="flex-grow">
-        {currentView === 'home' ? (
-          <HomePage
-            onStartAIPractice={() => handleNavigate('ai-practice')}
-            onExploreQuestionBank={() => handleNavigate('practice')}
-            onOpenAITutor={() => handleNavigate('ai-tutor')}
-          />
-        ) : currentView === 'practice' ? (
-          <PracticePage onBackToHome={() => handleNavigate('home')} />
-        ) : currentView === 'ai-tutor' ? (
-          <AITutorPage onBackToHome={() => handleNavigate('home')} />
-        ) : (
-          <AIPracticePage onBackToHome={() => handleNavigate('home')} />
-        )}
+      <main className="flex-grow flex flex-col min-w-0">
+        <ErrorBoundary key={currentView}>
+          {currentView === 'home' ? (
+            <HomePage
+              onStartAIPractice={() => handleNavigate('ai-practice')}
+              onExploreQuestionBank={() => handleNavigate('bank')}
+              onOpenAITutor={() => handleNavigate('ai-tutor')}
+              onStartPracticeWithFilter={handleStartPracticeWithFilter}
+            />
+          ) : currentView === 'bank' ? (
+            <QuestionBankPage onStartPracticeWithFilter={handleStartPracticeWithFilter} />
+          ) : currentView === 'patterns' ? (
+            <PatternsPage onNavigateToBank={() => handleNavigate('bank')} />
+          ) : currentView === 'ai-practice' ? (
+            <AIPracticePage onBackToHome={() => handleNavigate('home')} />
+          ) : currentView === 'ai-tutor' ? (
+            <AITutorPage onBackToHome={() => handleNavigate('home')} />
+          ) : (
+            <PracticePage
+              onBackToHome={() => handleNavigate('home')}
+              isModalOpen={isModalOpen}
+              setIsModalOpen={setIsModalOpen}
+              initialFilter={practiceFilter}
+            />
+          )}
+        </ErrorBoundary>
       </main>
 
-      {/* Footer */}
       <Footer />
     </div>
   );

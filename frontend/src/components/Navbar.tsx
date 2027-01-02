@@ -3,8 +3,11 @@ import {
   Cpu,
   Terminal,
   Compass,
+  Database,
+  Layers,
   Zap,
   Brain,
+  Flag,
   LogOut,
   ChevronDown,
   Sparkles,
@@ -15,12 +18,16 @@ import {
   Check,
 } from 'lucide-react';
 import { api, ApiError, IUserProfile, IAuthConfig } from '../services/api';
+import { isDemoAccount } from '../utils/formatters';
+
+export type NavView = 'home' | 'practice' | 'bank' | 'patterns' | 'ai-practice' | 'ai-tutor';
 
 interface NavbarProps {
-  currentView: 'home' | 'practice' | 'ai-practice' | 'ai-tutor';
-  onNavigate: (view: 'home' | 'practice' | 'ai-practice' | 'ai-tutor') => void;
+  currentView: NavView;
+  onNavigate: (view: NavView) => void;
   apiConnected?: boolean;
   liveUsersCount?: number;
+  onSubmitQuizPrompt?: () => void;
 }
 
 interface PendingAuthData {
@@ -30,15 +37,6 @@ interface PendingAuthData {
   email: string;
   picture: string;
   defaultGoogleName: string;
-}
-
-function isDemoAccount(user: IUserProfile | null): boolean {
-  if (!user) return false;
-  return Boolean(
-    user.isDemo ||
-      (user.googleId && (user.googleId.startsWith('demo-') || user.googleId.startsWith('demo_'))) ||
-      user.email === 'student@gateforge.ai'
-  );
 }
 
 function decodeJwt(token: string) {
@@ -61,6 +59,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   currentView,
   onNavigate,
   liveUsersCount: initialLiveUsersCount,
+  onSubmitQuizPrompt,
 }) => {
   const [liveUsersCount, setLiveUsersCount] = useState<number | null>(
     initialLiveUsersCount ?? null
@@ -524,6 +523,34 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               <button
                 type="button"
+                onClick={() => onNavigate('bank')}
+                aria-current={currentView === 'bank' ? 'page' : undefined}
+                className={`px-2 lg:px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${
+                  currentView === 'bank'
+                    ? 'bg-slate-800 text-white shadow-sm border border-slate-700/80 font-semibold'
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                }`}
+              >
+                <span className="hidden lg:inline-flex shrink-0"><Database className="w-3.5 h-3.5" /></span>
+                <span>Bank</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('patterns')}
+                aria-current={currentView === 'patterns' ? 'page' : undefined}
+                className={`px-2 lg:px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${
+                  currentView === 'patterns'
+                    ? 'bg-slate-800 text-white shadow-sm border border-slate-700/80 font-semibold'
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                }`}
+              >
+                <span className="hidden lg:inline-flex shrink-0"><Layers className="w-3.5 h-3.5" /></span>
+                <span>Patterns</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={() => onNavigate('ai-practice')}
                 aria-current={currentView === 'ai-practice' ? 'page' : undefined}
                 className={`px-2 lg:px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${
@@ -550,6 +577,18 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span>AI Tutor</span>
               </button>
             </nav>
+
+            {currentView === 'practice' && onSubmitQuizPrompt && (
+              <button
+                type="button"
+                onClick={onSubmitQuizPrompt}
+                className="px-2 sm:px-2.5 lg:px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 transition flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+              >
+                <Flag className="w-3.5 h-3.5 shrink-0 hidden sm:inline-block" />
+                <span className="hidden lg:inline">Submit Quiz</span>
+                <span className="lg:hidden">Submit</span>
+              </button>
+            )}
 
             {/* Authentication Pill / User Capsule */}
             <div className="relative shrink-0" ref={dropdownRef}>
@@ -1057,6 +1096,30 @@ export const Navbar: React.FC<NavbarProps> = ({
         >
           <Terminal className="w-4 h-4 shrink-0" />
           <span className="text-[10px] leading-none mt-1 font-medium tracking-tight">Practice</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onNavigate('bank')}
+          aria-current={currentView === 'bank' ? 'page' : undefined}
+          className={`flex flex-col items-center justify-center flex-1 min-w-0 min-h-[44px] px-0.5 py-1 rounded-lg whitespace-nowrap transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${
+            currentView === 'bank' ? 'text-brand-400 font-bold bg-brand-500/10' : 'text-slate-400 hover:text-slate-200'
+          }`}
+        >
+          <Database className="w-4 h-4 shrink-0" />
+          <span className="text-[10px] leading-none mt-1 font-medium tracking-tight">Bank</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onNavigate('patterns')}
+          aria-current={currentView === 'patterns' ? 'page' : undefined}
+          className={`flex flex-col items-center justify-center flex-1 min-w-0 min-h-[44px] px-0.5 py-1 rounded-lg whitespace-nowrap transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${
+            currentView === 'patterns' ? 'text-purple-400 font-bold bg-purple-500/10' : 'text-slate-400 hover:text-slate-200'
+          }`}
+        >
+          <Layers className="w-4 h-4 shrink-0" />
+          <span className="text-[10px] leading-none mt-1 font-medium tracking-tight">Patterns</span>
         </button>
 
         <button
